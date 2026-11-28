@@ -1,0 +1,8 @@
+# Служебные файлы: на сайте не публикуются, живут только локально
+README.md
+leads-watch.py
+leads-watch.json
+direct-report.mjs
+ya-browser.sh
+DIRECT-RULES.md
+*.log
