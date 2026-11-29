@@ -135,7 +135,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header>
   <div class="hd">
     <div class="logo"><i>🔧</i><span>Компьютерный мастер · СПб</span></div>
-    <a class="tel" href="tel:+79523658031">+7 952 365-80-31</a>
+    <a class="tel" href="#zayavka">Оставить заявку</a>
   </div>
 </header>
 
@@ -155,10 +155,10 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </ul>
 
       <div class="cta">
-        <a class="btn main" href="tel:+79523658031">📞 Позвонить мастеру</a>
-        <a class="btn ghost" href="#zayavka">Оставить заявку</a>
+        <a class="btn main" href="#zayavka">📝 Оставить заявку</a>
+        <a class="btn ghost" href="#kak">Как я работаю</a>
       </div>
-      <p class="sm muted" style="margin-top:14px">Ежедневно 09:00–21:00 · Отвечаю на звонки и сообщения сам, без диспетчеров</p>
+      <p class="sm muted" style="margin-top:14px">Ежедневно 09:00–21:00 · Перезваниваю сам, без диспетчеров</p>
     </div>
 
     <div class="card" id="zayavka">
@@ -282,7 +282,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap faq">
     <h2 class="center">Частые вопросы</h2>
     <div style="height:22px"></div>
-    <details open><summary>Сколько стоит ремонт?</summary><p>Зависит от поломки и модели. Опишите проблему в заявке или по телефону — сориентирую по стоимости и объясню, из чего она складывается.</p></details>
+    <details open><summary>Сколько стоит ремонт?</summary><p>Зависит от поломки и модели. Опишите проблему в заявке — перезвоню, сориентирую по стоимости и объясню, из чего она складывается.</p></details>
     <details>
       <summary>Как быстро вы приедете?</summary><p>Обычно в день обращения. Ежедневно с 09:00 до 21:00.</p>
     </details>
@@ -307,7 +307,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="card">
       <h3>Оставьте заявку — перезвоню в течение 15 минут</h3>
-      <p class="sub">Или позвоните: <a href="tel:+79523658031">+7 952 365-80-31</a></p>
+      <p class="sub">Перезваниваю сам, без диспетчеров и колл-центра</p>
       <form action="https://formsubmit.co/31c86593449f0321cdfbf691aa93c26f" method="POST">
         <input type="hidden" name="_subject" value="Заявка с лендинга (низ): ремонт ноутбука/ПК">
         <input type="hidden" name="_template" value="table">
@@ -329,19 +329,18 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="row">
       <div>
         <b style="color:#c3d2e4">Ремонт ноутбуков и компьютеров в Санкт-Петербурге</b><br>
-        Частный мастер · Бестужевская ул., 10 · ежедневно 09:00–21:00<br>
-        <a href="tel:+79523658031">+7 952 365-80-31</a>
+        Частный мастер · Бестужевская ул., 10 · ежедневно 09:00–21:00
       </div>
       <div style="max-width:420px">
         <b style="color:#c3d2e4">Политика конфиденциальности</b><br>
-        Данные из формы (имя, телефон, описание проблемы) используются только для обратной связи по заявке. Не передаются третьим лицам. Вы можете запросить удаление данных, написав на <a href="tel:+79523658031">телефон</a>.
+        Данные из формы (имя, телефон, описание проблемы) используются только для обратной связи по заявке. Не передаются третьим лицам. Удалить данные можно по просьбе: оставьте заявку с пометкой «удалить мои данные».
       </div>
     </div>
     <p class="sm" style="margin-top:18px;opacity:.72">© 2026 Мастер по ремонту ноутбуков и ПК в СПб. Информация на сайте не является публичной офертой.</p>
   </div>
 </footer>
 
-<div class="float"><a class="btn main" href="tel:+79523658031">📞 Позвонить · +7 952 365-80-31</a></div>
+<div class="float"><a class="btn main" href="#zayavka">📝 Оставить заявку</a></div>
 
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -355,13 +354,24 @@ ym(114639802, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 <noscript><div><img src="https://mc.yandex.ru/watch/114639802" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 <script>
-// цели Метрики: звонок и отправка формы
-document.addEventListener("click", function (e) {
-  var a = e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
-  if (a && window.ym) ym(114639802, "reachGoal", "phone_click");
+// Форма: номер проверяется до отправки, иначе не будет оплаченной «пустой» заявки (цель Метрики «Отправка формы»)
+function telCheck(el) {
+  var d = el.value.replace(/\D/g, "");
+  el.setCustomValidity(d.length >= 10 && d.length <= 12 ? "" : "Укажите номер полностью, например +7 921 123-45-67");
+}
+document.addEventListener("input", function (e) {
+  if (e.target && e.target.type === "tel") telCheck(e.target);
 }, true);
+document.querySelectorAll('input[type="tel"]').forEach(function (el) {
+  el.setAttribute("inputmode", "tel");
+  el.setAttribute("autocomplete", "tel");
+  el.addEventListener("invalid", function () { telCheck(el); });
+});
 document.addEventListener("submit", function (e) {
-  if (window.ym) ym(114639802, "reachGoal", "lead_form");
+  var f = e.target, b = f.querySelector('button[type="submit"]');
+  if (f.dataset.sent) { e.preventDefault(); return; }
+  f.dataset.sent = "1";
+  if (b) { b.disabled = true; b.textContent = "Отправляю…"; }
 }, true);
 </script>
 </body>
