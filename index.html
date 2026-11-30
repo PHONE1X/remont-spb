@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ремонт ноутбуков, ПК и телефонов в СПб — мастер приедет к вам">
+<meta property="og:description" content="Частный мастер, опыт больше 10 лет. Выезд на дом по СПб и ближним районам Ленобласти. Цену называю до начала работ.">
+<meta property="og:url" content="https://remont-spb-master.ru/">
+<meta property="og:site_name" content="Ремонт ноутбуков и ПК в СПб">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b0f14'/%3E%3Ctext y='72' x='50' font-size='56' text-anchor='middle' fill='%2325d07a'%3E%F0%9F%94%A7%3C/text%3E%3C/svg%3E">
+
 <title>Ремонт ноутбуков, компьютеров и телефонов в СПб — мастер приедет к вам</title>
 <meta name="description" content="Ремонт ноутбуков, компьютеров и телефонов на дому в Санкт-Петербурге. Частный мастер, выезд на дом, гарантия на работу.">
 <style>
@@ -117,6 +126,21 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #slowbox p{color:var(--muted);margin:10px 0 16px;line-height:1.55}
 #slowbox .btn{width:100%}
 
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600}
+.chip b{color:#fff}
+.price{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
+.price th,.price td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.price th{color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.price td:last-child,.price th:last-child{text-align:right;white-space:nowrap;font-weight:700;color:#eaf3ff}
+.price tr:last-child td{border-bottom:0}
+.price-note{margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.brands{margin-top:16px;color:var(--muted);font-size:14px;line-height:1.7}
+.brands b{color:#cfe3f5}
+.honest{display:grid;gap:12px;margin-top:6px}
+.honest div{padding:15px 17px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.honest b{display:block;margin-bottom:5px}
+.honest p{color:var(--muted);font-size:14.5px;line-height:1.6}
 /* флоат-кнопка на телефоне */
 .float{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(11,15,20,.98),rgba(11,15,20,.86));border-top:1px solid var(--line);display:none}
 .float .btn{flex:1;padding:14px 10px}
@@ -151,7 +175,13 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h1>Ремонт ноутбуков, ПК и телефонов в СПб. Приеду, разберусь и скажу честно, что делать</h1>
       <p class="lead">Не включается, тормозит, перегревается, залили, разбили экран, не заряжается? Меня зовут Артур, я частный мастер, опыт больше 10 лет. Вы говорите напрямую с тем, кто чинит, а не с диспетчером.</p>
 
-      <ul class="bullets">
+            <div class="chips">
+        <span class="chip">🚗 <b>Выезд</b> по СПб и ближайшим районам ЛО</span>
+        <span class="chip">🛠 <b>10+ лет</b> практики</span>
+        <span class="chip">💬 <b>Цену</b> называю до начала работ</span>
+      </div>
+
+<ul class="bullets">
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25d07a" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Выезд по Санкт-Петербургу и ближним районам Ленобласти — в удобное вам время</li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25d07a" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Опыт более 10 лет: ноутбуки, ПК, моноблоки, телефоны</li>
         <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25d07a" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Объясняю простыми словами, что сломалось и стоит ли чинить</li>
@@ -163,6 +193,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn main" href="tel:+79523658031">📞 Позвонить мастеру</a>
         <a class="btn ghost" href="#zayavka">Перезвоните мне</a>
       </div>
+      <p class="sm" style="margin-top:10px"><a class="btn ghost" style="display:inline-flex;padding:11px 16px;font-size:14px" href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D1%81%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%BC%20%E2%80%94%20%D0%B2%D0%BE%D1%82%20%D1%84%D0%BE%D1%82%D0%BE" target="_blank" rel="noopener">🟢 Написать в WhatsApp и приложить фото</a></p>
       <p class="sm muted" style="margin-top:14px">Ежедневно 09:00–21:00 · Отвечаю на звонки и перезваниваю сам, без диспетчеров</p>
     </div>
 
@@ -243,13 +274,39 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+<section id="ceny">
+  <div class="wrap">
+    <div class="center">
+      <h2>Сколько это стоит</h2>
+      <p class="lead-c">Цены — за работу, без стоимости запчастей. Точную сумму называю после осмотра и до начала работ: никаких «потом досчитаем».</p>
+    </div>
+    <div class="card" style="max-width:760px;margin:0 auto">
+      <table class="price">
+        <tr><th>Работа</th><th>Цена</th></tr>
+        <tr><td>Выезд и диагностика</td><td>0 ₽ при ремонте</td></tr>
+        <tr><td>Чистка от пыли + замена термопасты</td><td>от 1 500 ₽</td></tr>
+        <tr><td>Установка Windows с драйверами и программами</td><td>от 1 200 ₽</td></tr>
+        <tr><td>Замена матрицы (работа)</td><td>от 1 900 ₽</td></tr>
+        <tr><td>Замена SSD с переносом системы</td><td>от 1 000 ₽</td></tr>
+        <tr><td>Замена клавиатуры</td><td>от 1 500 ₽</td></tr>
+        <tr><td>Замена аккумулятора</td><td>от 1 500 ₽</td></tr>
+        <tr><td>Замена разъёма питания</td><td>от 1 800 ₽</td></tr>
+        <tr><td>Восстановление данных</td><td>от 2 000 ₽</td></tr>
+      </table>
+      <p class="price-note">Если диагностика показала, что ремонт не имеет смысла, я скажу об этом до того, как вы что-то заплатите. Запчасти — по себестоимости, чек показываю.</p>
+    </div>
+  </div>
+</section>
+
 <section id="master">
   <div class="wrap faq">
     <h2 class="center">Кто к вам приедет</h2>
     <div style="height:18px"></div>
     <div class="card"><h3>Артур, частный мастер</h3>
     <p class="sub" style="margin-top:8px">Занимаюсь ремонтом ноутбуков, компьютеров и телефонов больше 10 лет. Работаю сам, без посредников: вы общаетесь с тем, кто чинит. Сначала разбираюсь в причине и объясняю, что с техникой, потом договариваемся о работах и стоимости. Не навязываю лишнего. Если ремонт не имеет смысла, скажу об этом прямо.</p>
-    <p class="sub">Выезжаю по всему Санкт-Петербургу и ближним районам Ленобласти: Приморский, Калининский, Выборгский, Невский, Красногвардейский районы, Мурино, Кудрово, Всеволожск, Шушары, Колпино и другие.</p></div>
+    <p class="sub">Выезжаю по всему Санкт-Петербургу и ближним районам Ленобласти: Приморский, Калининский, Выборгский, Невский, Красногвардейский районы, Мурино, Кудрово, Всеволожск, Шушары, Колпино и другие. За КАД — по договорённости, скажу по телефону.</p>
+    <p class="brands"><b>Ремонтирую:</b> ASUS, Acer, Lenovo, HP, Dell, MSI, Samsung, Huawei, Xiaomi, Apple/MacBook, Toshiba, Sony, DEPO, iRU и другие.</p>
+    <p class="brands"><b>Работаю с частными лицами, ИП и организациями:</b> договор, акт, счёт для бухгалтерии, оплата по безналу.</p></div>
   </div>
 </section>
 <section id="kak">
@@ -261,20 +318,35 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="steps">
       <div class="step">
         <h3>Звонок или заявка</h3>
-        <p>Опишите проблему и модель. По симптомам подскажу, что можно сделать, и договоримся о времени.</p>
+        <p>Опишите проблему и модель. По симптомам подскажу, что можно сделать, и договоримся о времени. Перезваниваю в течение 15 минут.</p>
       </div>
       <div class="step">
         <h3>Приезд и диагностика</h3>
-        <p>Приеду в удобное время, найду причину и объясню, что нужно сделать.</p>
+        <p>Приеду в согласованное время, найду причину и объясню, что нужно сделать. Обычно осмотр занимает 20–30 минут.</p>
       </div>
       <div class="step">
         <h3>Ремонт при вас</h3>
-        <p>Чиню на месте, ничего не увожу. Если нужна запчасть — привезу или скажу, где взять.</p>
+        <p>Чиню на месте, ничего не увожу: чистка, Windows, SSD, клавиатура, экран — обычно 1–2 часа. Если нужна запчасть — привезу или скажу, где взять.</p>
       </div>
       <div class="step">
         <h3>Проверка и оплата</h3>
-        <p>Вы проверяете результат при мне. На выполненную работу даю гарантию.</p>
+        <p>Вы проверяете результат при мне и платите после проверки. На выполненную работу даю гарантию; если что-то пойдёт не так — приеду и разберусь.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="chestno">
+  <div class="wrap">
+    <div class="center">
+      <h2>Когда я скажу «не чините»</h2>
+      <p class="lead-c">Это не продающая фраза, а правило работы. Иногда честнее отказаться, чем взять деньги.</p>
+    </div>
+    <div class="honest">
+      <div><b>Ремонт дороже новой техники</b><p>Скажу сразу и покажу расклад: сколько стоит работа с запчастями и сколько — аналогичная вещь. Решать вам.</p></div>
+      <div><b>Плату повело после перегрева или залития</b><p>Объясню, почему такой ремонт — лотерея, и что можно сделать с данными.</p></div>
+      <div><b>Нужен официальный гарантийный ремонт</b><p>Если техника на гарантии производителя — отправлю в сервис, чтобы вы не потеряли гарантию.</p></div>
+      <div><b>Проблема не в железе</b><p>Бывает, что «тормозит» — это настройки, а не поломка. Тогда возьму только за работу, без «замены всего подряд».</p></div>
     </div>
   </div>
 </section>
@@ -283,7 +355,8 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap faq">
     <h2 class="center">Частые вопросы</h2>
     <div style="height:22px"></div>
-    <details open><summary>Сколько стоит ремонт?</summary><p>Зависит от поломки и модели. Позвоните или оставьте номер — сориентирую по стоимости и объясню, из чего она складывается.</p></details>
+    <details open><summary>Сколько стоит ремонт?</summary><p>Ориентиры — в блоке «Сколько это стоит» выше. Точную сумму называю после осмотра и до начала работ: цена не меняется по ходу ремонта, если не найдётся ещё одна поломка — тогда сначала спрошу согласие.</p></details>
+    <details><summary>Сколько стоит выезд и диагностика?</summary><p>Выезд и диагностика бесплатны, если вы соглашаетесь на ремонт. Если от ремонта отказываетесь — 500 ₽ за осмотр. Скажу об этом заранее, по телефону.</p></details>
     <details>
       <summary>Как быстро вы приедете?</summary><p>Время согласуем, когда перезвоню, — по возможности в тот же день. Работаю ежедневно с 09:00 до 21:00.</p>
     </details>
@@ -292,7 +365,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>Да, почти всё делаю на месте: чистка, термопаста, Windows, SSD, вирусы, клавиатура, экран, разъёмы. В мастерскую забираю только сложные случаи — пайку платы и восстановление данных, с вашего согласия.</p>
     </details>
     <details>
-      <summary>Есть ли гарантия?</summary><p>Да, на выполненную работу даю гарантию. На запчасти действует гарантия поставщика.</p>
+      <summary>Есть ли гарантия?</summary><p>Да, на выполненную работу даю гарантию. На запчасти действует гарантия поставщика. Гарантийный случай — приеду и разберусь, отдельно за это не беру.</p>
     </details>
     <details>
       <summary>Работаете с организациями?</summary>
@@ -342,8 +415,20 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </footer>
 
-<div class="float"><a class="btn main" href="tel:+79523658031">📞 Позвонить</a><a class="btn ghost" href="#zayavka">Перезвоните мне</a></div>
+<div class="float"><a class="btn main" href="tel:+79523658031">📞 Позвонить</a><a class="btn ghost" href="https://wa.me/79523658031" target="_blank" rel="noopener">🟢 WhatsApp</a></div>
 
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Частный мастер Артур — ремонт ноутбуков и ПК","description":"Ремонт ноутбуков, компьютеров, моноблоков и телефонов с выездом на дом по Санкт-Петербургу и ближайшим районам Ленинградской области. Частный мастер, опыт больше 10 лет.","url":"https://remont-spb-master.ru/","telephone":"+7-952-365-80-31","priceRange":"от 1000 ₽","areaServed":[{"@type":"City","name":"Санкт-Петербург"},{"@type":"AdministrativeArea","name":"Ленинградская область"}],"address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","addressCountry":"RU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"21:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Чистка ноутбука от пыли и замена термопасты"},"price":"1500","priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Установка Windows"},"price":"1200","priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Замена матрицы ноутбука"},"price":"1900","priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Замена SSD с переносом системы"},"price":"1000","priceCurrency":"RUB"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Сколько стоит ремонт?","acceptedAnswer":{"@type":"Answer","text":"Ориентиры указаны на странице. Точную сумму мастер называет после осмотра и до начала работ."}},
+{"@type":"Question","name":"Сколько стоит выезд и диагностика?","acceptedAnswer":{"@type":"Answer","text":"Выезд и диагностика бесплатны при согласии на ремонт. При отказе от ремонта осмотр стоит 500 ₽."}},
+{"@type":"Question","name":"Как быстро вы приедете?","acceptedAnswer":{"@type":"Answer","text":"Время согласуется по телефону, по возможности в тот же день. Работаю ежедневно с 09:00 до 21:00."}},
+{"@type":"Question","name":"Есть ли гарантия?","acceptedAnswer":{"@type":"Answer","text":"Да, на выполненную работу даётся гарантия, на запчасти действует гарантия поставщика."}},
+{"@type":"Question","name":"Можно ли починить при мне, не увозя технику?","acceptedAnswer":{"@type":"Answer","text":"Да, почти всё делается на месте: чистка, термопаста, Windows, SSD, вирусы, клавиатура, экран, разъёмы."}}
+]}
+</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
