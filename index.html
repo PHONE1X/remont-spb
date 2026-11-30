@@ -369,29 +369,38 @@ document.querySelectorAll('input[type="tel"]').forEach(function (el) {
   el.setAttribute("autocomplete", "tel");
   el.addEventListener("invalid", function () { telCheck(el); });
 });
+function slowBox(title, text) {
+  var d = document.getElementById("slowbox");
+  if (!d) { d = document.createElement("div"); d.id = "slowbox"; document.body.appendChild(d); }
+  d.innerHTML = '<div class="slowcard"><b>' + title + '</b><p>' + text + '</p><a class="btn main" href="tel:+79523658031">📞 +7 952 365-80-31</a></div>';
+}
+// Отправка заявки: ждём подтверждения от сервиса форм и только потом открываем «Спасибо»
+// (там цель Метрики lead_ok — оплата только за дошедшие заявки). Если сервис медлит — предлагаем позвонить.
 document.addEventListener("submit", function (e) {
   var f = e.target, b = f.querySelector('button[type="submit"]');
-  if (f.dataset.sent) { e.preventDefault(); return; }
+  if (!window.fetch || !window.URLSearchParams || !window.FormData) return; // старый браузер — обычная отправка
+  e.preventDefault();
+  if (f.dataset.sent) return;
   f.dataset.sent = "1";
   if (b) { b.disabled = true; b.textContent = "Отправляю…"; }
-  // Сервис форм отвечает медленно (до 1–2 минут). Отправляем заявку в фоне: keepalive-запрос
-  // доживает до ответа сервера даже после ухода со страницы, а человек сразу видит «Спасибо».
-  try {
-    if (window.fetch && window.Request && "keepalive" in Request.prototype) {
-      fetch(f.action, { method: "POST", body: new URLSearchParams(new FormData(f)), mode: "no-cors", keepalive: true, credentials: "omit" });
-      e.preventDefault();
-      setTimeout(function () { location.href = "/thanks.html"; }, 400);
-      return;
-    }
-  } catch (err) { /* старый браузер — обычная отправка ниже */ }
-  // запасной путь: обычная отправка, а если долго — предлагаем позвонить
-  setTimeout(function () {
-    if (document.getElementById("slowbox")) return;
-    var d = document.createElement("div");
-    d.id = "slowbox";
-    d.innerHTML = '<div class="slowcard"><b>Отправляем заявку…</b><p>Сервер отвечает дольше обычного. Не закрывайте страницу — или позвоните мастеру прямо сейчас:</p><a class="btn main" href="tel:+79523658031">📞 +7 952 365-80-31</a></div>';
-    document.body.appendChild(d);
-  }, 6000);
+  var done = false;
+  var slow = setTimeout(function () { if (!done) slowBox("⏳ Отправляем заявку…", "Сервер отвечает дольше обычного, это может занять до минуты. Не закрывайте страницу — или позвоните мастеру прямо сейчас:"); }, 4000);
+  var fail = function () {
+    if (done) return; done = true; clearTimeout(slow);
+    slowBox("Не получилось отправить заявку", "Пожалуйста, позвоните мастеру — отвечу сам, без диспетчеров:");
+    if (b) { b.disabled = false; b.textContent = "Перезвоните мне"; }
+    f.dataset.sent = "";
+  };
+  var limit = setTimeout(fail, 150000);
+  fetch(f.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body: new URLSearchParams(new FormData(f)), headers: { Accept: "application/json" } })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (done) return;
+      if (String(j && j.success) !== "true") return fail();
+      done = true; clearTimeout(slow); clearTimeout(limit);
+      location.href = "/thanks.html";
+    })
+    .catch(fail);
 }, true);
 </script>
 </body>
