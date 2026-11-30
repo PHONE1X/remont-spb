@@ -177,7 +177,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <input type="text" name="_honey" style="display:none">
         <div class="field">
           <label for="t">Телефон</label>
-          <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" required>
+          <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" title="Введите номер целиком: 10–12 цифр" required autocomplete="tel" inputmode="tel">
         </div>
         <div class="field">
           <label for="n">Имя <span class="muted">(необязательно)</span></label>
@@ -315,7 +315,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
         <input type="text" name="_honey" style="display:none">
-        <div class="field"><label for="t2">Телефон</label><input id="t2" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" required></div>
+        <div class="field"><label for="t2">Телефон</label><input id="t2" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" title="Введите номер целиком: 10–12 цифр" required autocomplete="tel" inputmode="tel"></div>
         <div class="field"><label for="n2">Имя <span class="muted">(необязательно)</span></label><input id="n2" name="Имя" type="text" placeholder="Как к вам обращаться"></div>
         <div class="field"><label for="d2">Что случилось <span class="muted">(необязательно)</span></label><textarea id="d2" name="Проблема" placeholder="Модель техники и что с ней"></textarea></div>
         <button class="btn main" type="submit">Перезвоните мне</button>
@@ -357,9 +357,10 @@ ym(114639802, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true,
 <!-- /Yandex.Metrika counter -->
 <script>
 // Форма: номер проверяется до отправки, иначе не будет оплаченной «пустой» заявки (цель Метрики «Отправка формы»)
+function telDigits(s) { return String(s || "").replace(/\D/g, ""); }
+function telOk(s) { var d = telDigits(s); return d.length >= 10 && d.length <= 12; }
 function telCheck(el) {
-  var d = el.value.replace(/\D/g, "");
-  el.setCustomValidity(d.length >= 10 && d.length <= 12 ? "" : "Укажите номер полностью, например +7 921 123-45-67");
+  el.setCustomValidity(telOk(el.value) ? "" : "Без телефона заявку не примем: укажите номер целиком, например +7 921 123-45-67");
 }
 document.addEventListener("input", function (e) {
   if (e.target && e.target.type === "tel") telCheck(e.target);
@@ -378,6 +379,9 @@ function slowBox(title, text) {
 // (там цель Метрики lead_ok — оплата только за дошедшие заявки). Если сервис медлит — предлагаем позвонить.
 document.addEventListener("submit", function (e) {
   var f = e.target, b = f.querySelector('button[type="submit"]');
+  // страховка: без полноценного номера заявку не отправляем (каждая заявка стоит 1 000 ₽)
+  var tel = f.querySelector('input[type="tel"]');
+  if (tel) { telCheck(tel); if (!telOk(tel.value)) { e.preventDefault(); if (tel.reportValidity) tel.reportValidity(); else alert("Укажите номер телефона целиком — без него заявку не примем."); tel.focus(); return; } }
   if (!window.fetch || !window.URLSearchParams || !window.FormData) return; // старый браузер — обычная отправка
   e.preventDefault();
   if (f.dataset.sent) return;
