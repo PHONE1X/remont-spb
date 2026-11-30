@@ -374,7 +374,17 @@ document.addEventListener("submit", function (e) {
   if (f.dataset.sent) { e.preventDefault(); return; }
   f.dataset.sent = "1";
   if (b) { b.disabled = true; b.textContent = "Отправляю…"; }
-  // сервис форм иногда отвечает долго — не держим человека в неведении, даём позвонить сразу
+  // Сервис форм отвечает медленно (до 1–2 минут). Отправляем заявку в фоне: keepalive-запрос
+  // доживает до ответа сервера даже после ухода со страницы, а человек сразу видит «Спасибо».
+  try {
+    if (window.fetch && window.Request && "keepalive" in Request.prototype) {
+      fetch(f.action, { method: "POST", body: new URLSearchParams(new FormData(f)), mode: "no-cors", keepalive: true, credentials: "omit" });
+      e.preventDefault();
+      setTimeout(function () { location.href = "/thanks.html"; }, 400);
+      return;
+    }
+  } catch (err) { /* старый браузер — обычная отправка ниже */ }
+  // запасной путь: обычная отправка, а если долго — предлагаем позвонить
   setTimeout(function () {
     if (document.getElementById("slowbox")) return;
     var d = document.createElement("div");
