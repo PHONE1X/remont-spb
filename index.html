@@ -114,14 +114,14 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* флоат-кнопка на телефоне */
 .float{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(11,15,20,.98),rgba(11,15,20,.86));border-top:1px solid var(--line);display:none}
-.float .btn{width:100%}
+.float .btn{flex:1;padding:14px 10px}
 
 @media(max-width:860px){
   .hero .grid{grid-template-columns:1fr;gap:26px}
   .hero{padding:34px 0 26px}
   .hd .tel{font-size:15px}
   section{padding:40px 0}
-  .float{display:block}
+  .float{display:flex;gap:8px}
   body{padding-bottom:74px}
 }
 @media(max-width:420px){
@@ -135,7 +135,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header>
   <div class="hd">
     <div class="logo"><i>🔧</i><span>Компьютерный мастер · СПб</span></div>
-    <a class="tel" href="#zayavka">Оставить заявку</a>
+    <a class="tel" href="tel:+79523658031">+7 952 365-80-31</a>
   </div>
 </header>
 
@@ -155,10 +155,10 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </ul>
 
       <div class="cta">
-        <a class="btn main" href="#zayavka">📝 Оставить заявку</a>
-        <a class="btn ghost" href="#kak">Как я работаю</a>
+        <a class="btn main" href="tel:+79523658031">📞 Позвонить мастеру</a>
+        <a class="btn ghost" href="#zayavka">Перезвоните мне</a>
       </div>
-      <p class="sm muted" style="margin-top:14px">Ежедневно 09:00–21:00 · Перезваниваю сам, без диспетчеров</p>
+      <p class="sm muted" style="margin-top:14px">Ежедневно 09:00–21:00 · Отвечаю на звонки и перезваниваю сам, без диспетчеров</p>
     </div>
 
     <div class="card" id="zayavka">
@@ -171,19 +171,15 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
         <input type="text" name="_honey" style="display:none">
         <div class="field">
-          <label for="n">Имя</label>
-          <input id="n" name="Имя" type="text" placeholder="Как к вам обращаться" required>
-        </div>
-        <div class="field">
           <label for="t">Телефон</label>
           <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" required>
         </div>
         <div class="field">
-          <label for="d">Что случилось с техникой</label>
-          <textarea id="d" name="Проблема" placeholder="Например: ноутбук не включается; разбит экран телефона; нужна чистка и Windows"></textarea>
+          <label for="n">Имя <span class="muted">(необязательно)</span></label>
+          <input id="n" name="Имя" type="text" placeholder="Как к вам обращаться">
         </div>
-        <button class="btn main" type="submit">Отправить заявку</button>
-        <p class="policy">Нажимая кнопку, вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>. Данные нужны только для обратной связи.</p>
+        <button class="btn main" type="submit">Перезвоните мне</button>
+        <p class="policy">Нажимая кнопку, вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>. Номер нужен только чтобы перезвонить.</p>
       </form>
     </div>
   </div>
@@ -282,7 +278,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap faq">
     <h2 class="center">Частые вопросы</h2>
     <div style="height:22px"></div>
-    <details open><summary>Сколько стоит ремонт?</summary><p>Зависит от поломки и модели. Опишите проблему в заявке — перезвоню, сориентирую по стоимости и объясню, из чего она складывается.</p></details>
+    <details open><summary>Сколько стоит ремонт?</summary><p>Зависит от поломки и модели. Позвоните или оставьте номер — сориентирую по стоимости и объясню, из чего она складывается.</p></details>
     <details>
       <summary>Как быстро вы приедете?</summary><p>Время согласуем, когда перезвоню, — по возможности в тот же день. Работаю ежедневно с 09:00 до 21:00.</p>
     </details>
@@ -307,17 +303,17 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="card">
       <h3>Оставьте заявку — перезвоню в течение 15 минут</h3>
-      <p class="sub">Перезваниваю сам, без диспетчеров и колл-центра</p>
+      <p class="sub">Или позвоните: <a href="tel:+79523658031">+7 952 365-80-31</a></p>
       <form action="https://formsubmit.co/31c86593449f0321cdfbf691aa93c26f" method="POST">
         <input type="hidden" name="_subject" value="Заявка с лендинга (низ): ремонт ноутбука/ПК">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
         <input type="text" name="_honey" style="display:none">
-        <div class="field"><label for="n2">Имя</label><input id="n2" name="Имя" type="text" placeholder="Как к вам обращаться" required></div>
         <div class="field"><label for="t2">Телефон</label><input id="t2" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" required></div>
-        <div class="field"><label for="d2">Что случилось</label><textarea id="d2" name="Проблема" placeholder="Модель техники и что с ней"></textarea></div>
-        <button class="btn main" type="submit">Отправить заявку</button>
+        <div class="field"><label for="n2">Имя <span class="muted">(необязательно)</span></label><input id="n2" name="Имя" type="text" placeholder="Как к вам обращаться"></div>
+        <div class="field"><label for="d2">Что случилось <span class="muted">(необязательно)</span></label><textarea id="d2" name="Проблема" placeholder="Модель техники и что с ней"></textarea></div>
+        <button class="btn main" type="submit">Перезвоните мне</button>
         <p class="policy">Нажимая кнопку, вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>.</p>
       </form>
     </div>
@@ -329,7 +325,8 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="row">
       <div>
         <b style="color:#c3d2e4">Ремонт ноутбуков и компьютеров в Санкт-Петербурге</b><br>
-        Частный мастер · Бестужевская ул., 10 · ежедневно 09:00–21:00
+        Частный мастер · выезд по СПб и ближним районам Ленобласти · ежедневно 09:00–21:00<br>
+        <a href="tel:+79523658031">+7 952 365-80-31</a>
       </div>
       <div style="max-width:420px">
         <b style="color:#c3d2e4">Политика конфиденциальности</b><br>
@@ -340,7 +337,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </footer>
 
-<div class="float"><a class="btn main" href="#zayavka">📝 Оставить заявку</a></div>
+<div class="float"><a class="btn main" href="tel:+79523658031">📞 Позвонить</a><a class="btn ghost" href="#zayavka">Перезвоните мне</a></div>
 
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
