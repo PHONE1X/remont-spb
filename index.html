@@ -112,6 +112,11 @@ details p{color:var(--muted);font-size:15px;margin-top:10px}
 footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+#slowbox{position:fixed;inset:0;z-index:90;background:rgba(5,8,12,.72);display:grid;place-items:center;padding:18px}
+#slowbox .slowcard{background:var(--panel,#121922);border:1px solid var(--line);border-radius:18px;padding:24px 22px;max-width:420px;text-align:center}
+#slowbox p{color:var(--muted);margin:10px 0 16px;line-height:1.55}
+#slowbox .btn{width:100%}
+
 /* флоат-кнопка на телефоне */
 .float{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(11,15,20,.98),rgba(11,15,20,.86));border-top:1px solid var(--line);display:none}
 .float .btn{flex:1;padding:14px 10px}
@@ -369,6 +374,14 @@ document.addEventListener("submit", function (e) {
   if (f.dataset.sent) { e.preventDefault(); return; }
   f.dataset.sent = "1";
   if (b) { b.disabled = true; b.textContent = "Отправляю…"; }
+  // сервис форм иногда отвечает долго — не держим человека в неведении, даём позвонить сразу
+  setTimeout(function () {
+    if (document.getElementById("slowbox")) return;
+    var d = document.createElement("div");
+    d.id = "slowbox";
+    d.innerHTML = '<div class="slowcard"><b>Отправляем заявку…</b><p>Сервер отвечает дольше обычного. Не закрывайте страницу — или позвоните мастеру прямо сейчас:</p><a class="btn main" href="tel:+79523658031">📞 +7 952 365-80-31</a></div>';
+    document.body.appendChild(d);
+  }, 6000);
 }, true);
 </script>
 </body>
