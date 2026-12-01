@@ -143,6 +143,11 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .honest p{color:var(--muted);font-size:14.5px;line-height:1.6}
 .price td,.price th{padding:10px 12px}
 @media(max-width:860px){#ceny .card{padding:18px 14px}.price{font-size:14px}.price td,.price th{padding:9px 8px}}
+.btn.msg{padding:12px 18px;font-size:14.5px;white-space:normal;line-height:1.1;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.btn.msg .msg-ico{font-size:15px;line-height:1}
+.btn.msg.wa{border-color:rgba(37,208,122,.45)}
+.btn.msg.tg{border-color:rgba(62,166,255,.45)}
+@media(max-width:420px){.btn.msg{flex:1 1 calc(50% - 6px);padding:12px 10px}}
 /* флоат-кнопка на телефоне */
 .float{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b0f14;border-top:1px solid var(--line);display:none;box-shadow:0 -10px 24px rgba(0,0,0,.35)}
 .float .btn{flex:1;padding:13px 8px;font-size:14px;min-width:0}
@@ -195,7 +200,11 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn main" href="tel:+79523658031">📞 Позвонить мастеру</a>
         <a class="btn ghost" href="#zayavka">Перезвоните мне</a>
       </div>
-      <p class="sm" style="margin-top:10px"><a class="btn ghost" style="display:inline-flex;padding:11px 16px;font-size:14px" href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D1%81%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%BC%20%E2%80%94%20%D0%B2%D0%BE%D1%82%20%D1%84%D0%BE%D1%82%D0%BE" target="_blank" rel="noopener">🟢 Написать в WhatsApp и приложить фото</a> <a class="btn ghost" style="display:inline-flex;padding:11px 16px;font-size:14px;margin-left:8px" href="https://t.me/VoidSuperNova?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D1%81%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%BC" target="_blank" rel="noopener">✈️ Написать в Telegram</a></p>
+      <div class="cta" style="margin-top:10px">
+        <a class="btn msg wa" href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D1%81%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%BC%20%E2%80%94%20%D0%B2%D0%BE%D1%82%20%D1%84%D0%BE%D1%82%D0%BE" target="_blank" rel="noopener"><span class="msg-ico">🟢</span> WhatsApp</a>
+        <a class="btn msg tg" href="https://t.me/VoidSuperNova?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D1%81%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%BC" target="_blank" rel="noopener"><span class="msg-ico">✈️</span> Telegram</a>
+      </div>
+      <p class="sm muted" style="margin-top:8px">В мессенджер можно сразу приложить фото поломки — так быстрее.</p>
       <p class="sm muted" style="margin-top:14px">Ежедневно 09:00–21:00 · Отвечаю на звонки и перезваниваю сам, без диспетчеров</p>
     </div>
 
