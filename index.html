@@ -129,6 +129,12 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600}
 .chip b{color:#fff}
+.areas{font-size:13.5px;color:#cfe3f5;margin:0 0 8px;line-height:1.5}
+.miniprice{font-size:14px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.miniprice b{color:#eaf3ff}
+.miniprice a{color:var(--acc2,#3ea6ff)}
+.bigtel{display:block;font-size:26px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:.01em}
+.float .btn.call{flex:2}
 .price{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
 .price th,.price td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .price th{color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
@@ -180,26 +186,21 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <div class="kicker">Выезд на дом · <b>СПб и ближние пригороды</b></div>
       <h1>Ремонт ноутбуков и компьютеров на дому в СПб. Приеду, разберусь и скажу честно, что делать</h1>
-      <p class="lead">Не включается, тормозит, перегревается, залили, разбили экран, не заряжается? Меня зовут Артур, я частный мастер, опыт больше 10 лет. Вы говорите напрямую с тем, кто чинит, а не с диспетчером.</p>
+      <p class="lead">Не включается, тормозит, залили, перегревается? Приеду сам — частный мастер, опыт 10+ лет.</p>
       <div class="me" style="display:flex;align-items:center;gap:14px;margin:4px 0 18px">
         <img src="master.jpg" alt="Мастер Артур" width="72" height="72" loading="eager" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(37,208,122,.6);flex:none">
         <div class="sm"><b>Артур</b>, частный мастер<br><span class="muted">Приезжаю сам — без диспетчеров и посредников</span></div>
       </div>
 
-            <div class="chips">
-        <span class="chip">🚗 <b>Выезд</b> по СПб и ближайшим районам ЛО</span>
-        <span class="chip">🛠 <b>10+ лет</b> практики</span>
+      <div class="chips">
+        <span class="chip">🚗 <b>Выезд и диагностика — 0 ₽</b> при ремонте</span>
+        <span class="chip">🕑 Приеду <b>сегодня или завтра</b> · 9–21</span>
+        <span class="chip">🛡 <b>Гарантия</b> на работу</span>
         <span class="chip">💬 <b>Цену</b> называю до начала работ</span>
-        <span class="chip">💚 <b>Скидки</b> пенсионерам и людям с инвалидностью</span>
       </div>
+      <p class="areas">📍 Приморский · Калининский · Выборгский · Московский · Мурино · Девяткино · Кудрово · Сертолово</p>
+      <p class="miniprice">Windows — <b>от 1 200 ₽</b> · Чистка — <b>от 1 500 ₽</b> · SSD — <b>от 1 000 ₽</b> · <a href="#ceny">все цены ↓</a></p>
 
-<ul class="bullets">
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25d07a" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Выезд по Санкт-Петербургу и ближним районам Ленобласти — в удобное вам время</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25d07a" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Опыт более 10 лет: ноутбуки, ПК, моноблоки</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25d07a" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Объясняю простыми словами, что сломалось и стоит ли чинить</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25d07a" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Гарантия на выполненную работу</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#25d07a" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Работаю с частными лицами, ИП и организациями</li>
-      </ul>
 
       <div class="cta">
         <a class="btn main" href="tel:+79523658031">📞 Позвонить мастеру</a>
@@ -207,16 +208,16 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="perk" style="margin-top:8px;font-size:14px;opacity:.85">💚 Пенсионерам и людям с инвалидностью — скидка. Скажите о льготе при звонке, учту в стоимости.</div>
       <div class="cta" style="margin-top:10px">
-        <a class="btn msg wa" href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D1%81%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%BC%20%E2%80%94%20%D0%B2%D0%BE%D1%82%20%D1%84%D0%BE%D1%82%D0%BE" target="_blank" rel="noopener"><span class="msg-ico">🟢</span> WhatsApp</a>
         <a class="btn msg tg" href="https://t.me/VoidSuperNova?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D1%81%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%BC" target="_blank" rel="noopener"><span class="msg-ico">✈️</span> Telegram</a>
       </div>
-      <p class="sm muted" style="margin-top:8px">В мессенджер можно сразу приложить фото поломки — так быстрее.</p>
+      <p class="sm muted" style="margin-top:8px">В Telegram можно сразу приложить фото поломки — так быстрее.</p>
       <p class="sm muted" style="margin-top:14px">Ежедневно 09:00–21:00 · Отвечаю на звонки и перезваниваю сам, без диспетчеров</p>
     </div>
 
     <div class="card" id="zayavka">
+      <a class="bigtel" href="tel:+79523658031">📞 +7 952 365-80-31</a>
+      <p class="sub" style="margin-top:4px">Отвечаю сам, 9–21. Или оставьте номер — перезвоню за 15 минут</p>
       <h3>Вызвать мастера</h3>
-      <p class="sub">Перезвоню в течение 15 минут и подскажу, что делать</p>
       <form action="https://formsubmit.co/31c86593449f0321cdfbf691aa93c26f" method="POST" id="leadform">
         <input type="hidden" name="_subject" value="Заявка с лендинга: ремонт ноутбука/ПК">
         <input type="hidden" name="_template" value="table">
@@ -435,7 +436,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </footer>
 
-<div class="float"><a class="btn main" href="tel:+79523658031">📞 Позвонить</a><a class="btn ghost" href="https://wa.me/79523658031" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="https://t.me/VoidSuperNova" target="_blank" rel="noopener">Telegram</a></div>
+<div class="float"><a class="btn main call" href="tel:+79523658031">📞 Позвонить Артуру</a><a class="btn ghost" href="https://t.me/VoidSuperNova" target="_blank" rel="noopener">Telegram</a></div>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Частный мастер Артур — ремонт ноутбуков и ПК","description":"Ремонт ноутбуков, компьютеров и моноблоков с выездом на дом по Санкт-Петербургу и ближайшим районам Ленинградской области. Частный мастер, опыт больше 10 лет.","url":"https://remont-spb-master.ru/","telephone":"+7-952-365-80-31","sameAs":["https://t.me/VoidSuperNova","https://wa.me/79523658031"],"priceRange":"от 1000 ₽","areaServed":[{"@type":"City","name":"Санкт-Петербург"},{"@type":"AdministrativeArea","name":"Ленинградская область"}],"address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","addressCountry":"RU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"21:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Чистка ноутбука от пыли и замена термопасты"},"price":"1500","priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Установка Windows"},"price":"1200","priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Замена матрицы ноутбука"},"price":"1900","priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Замена SSD с переносом системы"},"price":"1000","priceCurrency":"RUB"}]}
