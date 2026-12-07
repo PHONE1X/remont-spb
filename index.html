@@ -504,15 +504,35 @@ document.addEventListener("submit", function (e) {
     f.dataset.sent = "";
   };
   var limit = setTimeout(fail, 150000);
-  fetch(f.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body: new URLSearchParams(new FormData(f)), headers: { Accept: "application/json" } })
+  var ok = function () {
+    if (done) return;
+    done = true; clearTimeout(slow); clearTimeout(limit); clearTimeout(backupTimer);
+    location.href = "/thanks.html";
+  };
+  // Запасной канал: Web3Forms. Включается, если FormSubmit ответил ошибкой или молчит 15 с.
+  // lid — общий номер заявки в обоих каналах, по нему бот отсекает дубль.
+  var fd = new FormData(f);
+  var lid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  fd.append("lid", lid);
+  var backupStarted = false, mainFailed = false, backupFailed = false;
+  var bothFailed = function () { if (mainFailed && backupFailed) fail(); };
+  var backup = function () {
+    if (backupStarted || done) return; backupStarted = true;
+    var data = { access_key: "9bc6a6e0-b199-4059-8c6d-c00255a810b6", subject: (fd.get("_subject") || "Заявка с лендинга") + " [запасной канал]", from_name: "remont-spb-master.ru", botcheck: "" };
+    fd.forEach(function (v, k) { if (k.charAt(0) !== "_") data[k] = v; });
+    fetch("https://api.web3forms.com/submit", { method: "POST", body: JSON.stringify(data), headers: { "Content-Type": "application/json", Accept: "application/json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.success) ok(); else { backupFailed = true; bothFailed(); } })
+      .catch(function () { backupFailed = true; bothFailed(); });
+  };
+  var backupTimer = setTimeout(backup, 15000);
+  fetch(f.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body: new URLSearchParams(fd), headers: { Accept: "application/json" } })
     .then(function (r) { return r.json(); })
     .then(function (j) {
-      if (done) return;
-      if (String(j && j.success) !== "true") return fail();
-      done = true; clearTimeout(slow); clearTimeout(limit);
-      location.href = "/thanks.html";
+      if (String(j && j.success) === "true") return ok();
+      mainFailed = true; backup(); bothFailed();
     })
-    .catch(fail);
+    .catch(function () { mainFailed = true; backup(); bothFailed(); });
 }, true);
 </script>
 </body>
