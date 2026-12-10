@@ -614,5 +614,34 @@ document.addEventListener("click", function (e) {
   if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
 });
 </script>
+<script>
+// Глубина прокрутки: сообщаем Метрике, до какого блока дошёл человек (цели scroll_25 / 50 / 75 / 100)
+(function () {
+  var marks = [25, 50, 75, 100], fired = {};
+  function maxPct() {
+    var d = document.documentElement, b = document.body;
+    var st = window.pageYOffset || d.scrollTop || b.scrollTop || 0;
+    var sh = Math.max(d.scrollHeight, b.scrollHeight) - window.innerHeight;
+    if (sh <= 0) return 100;
+    return Math.min(100, Math.round(st / sh * 100));
+  }
+  function tick() {
+    var p = maxPct();
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      if (p >= m && !fired[m]) {
+        fired[m] = 1;
+        try { if (window.ym) window.ym(114639802, "reachGoal", "scroll_" + m); } catch (e) {}
+      }
+    }
+  }
+  var t = null;
+  window.addEventListener("scroll", function () {
+    if (!t) t = setTimeout(function () { t = null; tick(); }, 150);
+  }, { passive: true });
+  window.addEventListener("load", tick);
+  window.addEventListener("resize", tick);
+})();
+</script>
 </body>
 </html>
