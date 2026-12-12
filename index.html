@@ -145,7 +145,8 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #slowbox .btn{width:100%}
 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600;white-space:nowrap}
+@media(max-width:430px){.chip{font-size:11.8px;padding:7px 10px;gap:5px}.chip b{white-space:nowrap}}
 .chip b{color:#fff}
 .areas{font-size:13.5px;color:#cfe3f5;margin:0 0 8px;line-height:1.5}
 .areas b{color:#fff}
