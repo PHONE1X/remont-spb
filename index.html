@@ -191,6 +191,8 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:560px){.price{font-size:13px}.price td s{font-size:11.5px;display:block;margin-bottom:1px}}
 .price tr:last-child td{border-bottom:0}
 .price-note{margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.tel-hint{margin:6px 0 0;font-size:13px;color:#ff7b72;line-height:1.4}
+.tel-bad{border-color:#ff7b72 !important}
 .price-cta{margin-top:18px;padding:16px;border-radius:16px;background:rgba(37,208,122,.06);border:1px solid rgba(37,208,122,.25)}
 .price-cta .quick-t{margin-bottom:10px}
 .price-cta .quick-form{flex-direction:column;gap:10px}
@@ -304,6 +306,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <input id="n" name="Имя" type="text" placeholder="Как к вам обращаться">
         </div>
         <button class="btn main" type="submit">Перезвоните мне</button>
+        <p class="sm muted" style="margin:8px 0 0">Не любите звонки? Напишите в <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82" target="_blank" rel="noopener" style="color:#25d07a">WhatsApp</a> или <a href="https://t.me/VoidSuperNova" target="_blank" rel="noopener" style="color:#3ea6ff">Telegram</a> — ответлю тем же.</p>
         <p class="policy">Нажимая кнопку, вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>. Номер нужен только чтобы перезвонить.</p>
       </form>
     </div>
@@ -651,7 +654,14 @@ function telCheck(el) {
   el.setCustomValidity(telOk(el.value) ? "" : "Без телефона заявку не примем: укажите номер целиком, например +7 921 123-45-67");
 }
 document.addEventListener("input", function (e) {
-  if (e.target && e.target.type === "tel") telCheck(e.target);
+  if (e.target && e.target.type === "tel") {
+    telCheck(e.target);
+    if (telOk(e.target.value)) {
+      e.target.classList.remove("tel-bad");
+      var h = e.target.parentElement.querySelector(".tel-hint");
+      if (h) h.textContent = "";
+    }
+  }
 }, true);
 document.querySelectorAll('input[type="tel"]').forEach(function (el) {
   el.setAttribute("inputmode", "tel");
@@ -669,7 +679,24 @@ document.addEventListener("submit", function (e) {
   var f = e.target, b = f.querySelector('button[type="submit"]');
   // страховка: без полноценного номера заявку не отправляем (каждая заявка стоит 1 000 ₽)
   var tel = f.querySelector('input[type="tel"]');
-  if (tel) { telCheck(tel); if (!telOk(tel.value)) { e.preventDefault(); if (tel.reportValidity) tel.reportValidity(); else alert("Укажите номер телефона целиком — без него заявку не примем."); tel.focus(); return; } }
+  if (tel) {
+    telCheck(tel);
+    if (!telOk(tel.value)) {
+      e.preventDefault();
+      // Не пугаем браузерным пузырём: подсвечиваем поле и пишем подсказку рядом.
+      var hint = tel.parentElement.querySelector(".tel-hint");
+      if (!hint) {
+        hint = document.createElement("p");
+        hint.className = "tel-hint";
+        tel.parentElement.appendChild(hint);
+      }
+      hint.textContent = "Введите номер целиком — перезвоню и всё уточню";
+      tel.classList.add("tel-bad");
+      tel.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { tel.focus({ preventScroll: true }); }, 250);
+      return;
+    }
+  }
   if (!window.fetch || !window.URLSearchParams || !window.FormData) return; // старый браузер — обычная отправка
   e.preventDefault();
   if (f.dataset.sent) return;
