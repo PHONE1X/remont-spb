@@ -590,7 +590,14 @@ m[i].l=1*new Date();
 for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
 k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
 (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-// тестовые прогоны агента (?form-check=1 или ?nocount=1) не считаем в статистике
+// тестовые прогоны агента (?form-check=1 или ?nocount=1) не считаем в статистике:
+// не инициализируем счётчик и тащим параметр в редирект на «Спасибо»
+if (/[?&](nocount|form-check)=1/.test(location.search)) {
+  document.querySelectorAll('input[name="_next"]').forEach(function (i) {
+    if (i.value.indexOf("nocount=1") < 0) i.value += (i.value.indexOf("?") < 0 ? "?" : "&") + "nocount=1";
+  });
+}
+
 if (!/[?&](nocount|form-check)=1/.test(location.search)) {
   ym(114639802, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
 }
