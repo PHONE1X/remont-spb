@@ -651,7 +651,7 @@ document.addEventListener("submit", function (e) {
   f.dataset.sent = "1";
   if (b) { b.disabled = true; b.textContent = "Отправляю…"; }
   var done = false;
-  var slow = setTimeout(function () { if (!done) slowBox("⏳ Отправляем заявку…", "Сервер отвечает дольше обычного, это может занять до минуты. Не закрывайте страницу — или позвоните мастеру прямо сейчас:"); }, 4000);
+  var slow = setTimeout(function () { if (!done) slowBox("⏳ Отправляем заявку…", "Сервер отвечает дольше обычного, это может занять до 40 секунд. Не закрывайте страницу — или позвоните мастеру прямо сейчас:"); }, 4000);
   var fail = function () {
     if (done) return; done = true; clearTimeout(slow);
     slowBox("Не получилось отправить заявку", "Пожалуйста, позвоните мастеру — отвечу сам, без диспетчеров:");
@@ -661,7 +661,7 @@ document.addEventListener("submit", function (e) {
   var limit = setTimeout(fail, 150000);
   var ok = function () {
     if (done) return;
-    done = true; clearTimeout(slow); clearTimeout(limit); clearTimeout(backupTimer);
+    done = true; clearTimeout(slow); clearTimeout(limit);
     location.href = "/thanks.html";
   };
   // Основной канал — Web3Forms (отвечает за секунды). Если он молчит 8 с или
@@ -687,8 +687,11 @@ document.addEventListener("submit", function (e) {
       .then(function (j) { if (j && j.success) return ok(); mainFailed = true; sendFormSubmit(); bothFailed(); })
       .catch(function () { mainFailed = true; sendFormSubmit(); bothFailed(); });
   };
-  var backupTimer = setTimeout(function () { if (!done) { mainFailed = true; sendFormSubmit(); } }, 8000);
+  // Оба канала запускаем сразу, параллельно: кто ответит первым — тот и закрывает
+  // заявку, второй отсечётся ботом по общему lid. Так заявка не теряется, даже если
+  // один сервис лежит или недоступен в сети клиента.
   sendWeb3();
+  sendFormSubmit();
 }, true);
 </script>
 <script>
