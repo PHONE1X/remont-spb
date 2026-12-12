@@ -144,6 +144,15 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #slowbox p{color:var(--muted);margin:10px 0 16px;line-height:1.55}
 #slowbox .btn{width:100%}
 
+.quick{display:none}
+@media(max-width:860px){
+  .quick{display:block;margin:12px 0 6px;padding:12px;border-radius:16px;background:rgba(37,208,122,.07);border:1px solid rgba(37,208,122,.3)}
+  .quick-t{font-size:13.5px;font-weight:700;margin-bottom:8px;color:#eaf3ff}
+  .quick-form{display:flex;gap:8px;align-items:stretch}
+  .quick-form input[type=tel]{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1620;color:#eaf3ff;font-size:16px}
+  .quick-form .btn{flex:none;padding:12px 14px;white-space:nowrap;font-size:14px}
+}
+@media(max-width:400px){.quick-form{flex-direction:column}.quick-form .btn{width:100%}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600;white-space:nowrap}
 @media(max-width:430px){.chip{font-size:11.8px;padding:7px 10px;gap:5px}.chip b{white-space:nowrap}}
@@ -212,6 +221,18 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="kicker">Выезд на дом · <b>СПб и Ленобласть</b></div>
       <h1>Ремонт ноутбуков и ПК в СПб — мастер приедет за 1 час</h1>
       <p class="lead">Не включается, тормозит, залили, перегревается? Приеду сам — частный мастер Артур, опыт 10+ лет. Выезд и диагностика — 0 ₽. Оплата после проверки, гарантия пожизненная.</p>
+      <div class="quick">
+        <div class="quick-t">Оставьте номер — перезвоню за 15 минут</div>
+        <form action="https://formsubmit.co/31c86593449f0321cdfbf691aa93c26f" method="POST" class="quick-form">
+          <input type="hidden" name="_subject" value="Заявка с лендинга (мобильная, первый экран): ремонт ноутбука/ПК">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
+          <input type="text" name="_honey" style="display:none">
+          <input type="tel" name="Телефон" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" required autocomplete="tel" inputmode="tel" aria-label="Телефон">
+          <button class="btn main" type="submit">Перезвоните мне</button>
+        </form>
+      </div>
       <p class="miniprice">Windows — <b>от 790 ₽</b> · Чистка — <b>от 990 ₽</b> · SSD — <b>от 650 ₽</b> · <a href="#ceny">все цены ↓</a></p>
 
       <div class="chips">
@@ -665,29 +686,36 @@ document.addEventListener("click", function (e) {
 <script>
 // Глубина прокрутки: сообщаем Метрике, до какого блока дошёл человек (цели scroll_25 / 50 / 75 / 100)
 (function () {
-  var marks = [25, 50, 75, 100], fired = {};
-  function maxPct() {
-    var d = document.documentElement, b = document.body;
-    var st = window.pageYOffset || d.scrollTop || b.scrollTop || 0;
-    var sh = Math.max(d.scrollHeight, b.scrollHeight) - window.innerHeight;
-    if (sh <= 0) return 100;
-    return Math.min(100, Math.round(st / sh * 100));
-  }
-  function tick() {
-    var p = maxPct();
-    for (var i = 0; i < marks.length; i++) {
-      var m = marks[i];
-      if (p >= m && !fired[m]) {
-        fired[m] = 1;
-        try { if (window.ym) window.ym(114639802, "reachGoal", "scroll_" + m); } catch (e) {}
+  // Глубина по смысловым блокам, а не по пикселям: 25 — услуги, 50 — цены,
+  // 75 — отзывы, 100 — форма/подвал. Так видно, дошёл ли человек до цены.
+  (function () {
+    var fired = {};
+    function hit(goal) {
+      if (fired[goal]) return; fired[goal] = 1;
+      try { if (window.ym) window.ym(114639802, "reachGoal", "scroll_" + goal); } catch (e) {}
+    }
+    function watch(id, goal) {
+      var el = document.getElementById(id);
+      if (!el || !("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { hit(goal); io.disconnect(); } });
+      }, { threshold: 0.15 });
+      io.observe(el);
+    }
+    function init() {
+      watch("uslugi", 25); watch("ceny", 50); watch("otzyvy", 75);
+      watch("faq", 100);
+      var fin = document.querySelector(".final");
+      if (fin && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { hit(100); io.disconnect(); } });
+        }, { threshold: 0.15 });
+        io.observe(fin);
       }
     }
-  }
-  var t = null;
-  window.addEventListener("scroll", function () {
-    if (!t) t = setTimeout(function () { t = null; tick(); }, 150);
-  }, { passive: true });
-  window.addEventListener("load", tick);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+    else init();
+  })();
   window.addEventListener("resize", tick);
 })();
 </script>

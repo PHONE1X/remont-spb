@@ -34,8 +34,16 @@ for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src =
 k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
 (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 ym(114639802, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true});
-// цель «Заявка дошла»: сюда попадают только после того, как сервис форм принял заявку
-ym(114639802, "reachGoal", "lead_ok");
+// цель «Заявка дошла»: сюда попадают только после того, как сервис форм принял заявку.
+// Отправляем с задержкой и на load — иначе переход со страницы «спасибо» обрывает запрос.
+var leadSent = false;
+function leadGoal() {
+  if (leadSent) return; leadSent = true;
+  try { ym(114639802, "reachGoal", "lead_ok"); } catch (e) {}
+}
+setTimeout(leadGoal, 400);
+window.addEventListener("load", leadGoal);
+window.addEventListener("pagehide", leadGoal);
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114639802" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
