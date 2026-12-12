@@ -159,6 +159,11 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .svc{cursor:pointer;transition:border-color .15s,transform .15s}
 .svc:hover,.svc:focus-visible{border-color:rgba(37,208,122,.55);transform:translateY(-2px);outline:none}
 .svc-cta{display:block;margin-top:10px;color:#25d07a;font-weight:700;font-size:14px}
+.svc-form{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.svc-form form{display:flex;flex-direction:column;gap:8px}
+.svc-form input[type=tel]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1620;color:#eaf3ff;font-size:16px}
+.svc-form .btn{width:100%}
+.svc-form .policy{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600;white-space:nowrap}
 @media(max-width:430px){.chip{font-size:11.8px;padding:7px 10px;gap:5px}.chip b{white-space:nowrap}}
@@ -714,27 +719,68 @@ document.addEventListener("click", function (e) {
   me.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 })();
 
-// Карточки услуг кликабельны: ведут к форме и подставляют услугу в заявку
+// Карточки услуг кликабельны: раскрывают маленькую форму прямо под карточкой,
+// чтобы человек не терял место на странице и не прыгал к форме наверху.
 (function () {
+  function closeAll(except) {
+    document.querySelectorAll(".svc-form").forEach(function (f) {
+      if (f !== except) f.remove();
+    });
+  }
+  function buildForm(card, title) {
+    var wrap = document.createElement("div");
+    wrap.className = "svc-form";
+    var form = document.createElement("form");
+    form.action = "https://formsubmit.co/31c86593449f0321cdfbf691aa93c26f";
+    form.method = "POST";
+    function hidden(name, value) {
+      var i = document.createElement("input");
+      i.type = "hidden"; i.name = name; i.value = value; form.appendChild(i);
+    }
+    hidden("_subject", "Заявка с лендинга (карточка услуги)");
+    hidden("_template", "table");
+    hidden("_captcha", "false");
+    hidden("_next", "https://remont-spb-master.ru/thanks.html");
+    hidden("Услуга", title);
+    var tel = document.createElement("input");
+    tel.type = "tel"; tel.name = "Телефон"; tel.placeholder = "+7 ___ ___-__-__";
+    tel.required = true; tel.autocomplete = "tel"; tel.inputMode = "tel";
+    tel.setAttribute("aria-label", "Телефон");
+    var btn = document.createElement("button");
+    btn.type = "submit"; btn.className = "btn main"; btn.textContent = "Перезвоните мне";
+    form.appendChild(tel); form.appendChild(btn);
+    var note = document.createElement("p");
+    note.className = "policy";
+    note.textContent = "Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности. Номер нужен только чтобы перезвонить.";
+    form.appendChild(note);
+    form.addEventListener("click", function (e) { e.stopPropagation(); });
+    wrap.appendChild(form);
+    return { wrap: wrap, tel: tel };
+  }
   document.querySelectorAll(".svc").forEach(function (card) {
     var h = card.querySelector("h3");
     var cta = document.createElement("span");
     cta.className = "svc-cta";
-    cta.textContent = "Вызвать мастера →";
+    cta.textContent = "Оставить номер →";
     card.appendChild(cta);
-    card.setAttribute("role", "link");
+    card.setAttribute("role", "button");
     card.setAttribute("tabindex", "0");
     function go() {
-      var f = document.getElementById("leadform");
-      var field = f && f.querySelector('input[name="Услуга"]');
-      if (field && h) field.value = h.textContent.trim();
-      var z = document.getElementById("zayavka");
-      if (z) z.scrollIntoView({ behavior: "smooth", block: "center" });
-      var tel = document.getElementById("t");
-      if (tel) setTimeout(function () { tel.focus({ preventScroll: true }); }, 450);
+      var open = card.querySelector(".svc-form");
+      if (open) { open.remove(); return; }
+      closeAll();
+      var title = h ? h.textContent.trim() : "";
+      var built = buildForm(card, title);
+      card.appendChild(built.wrap);
+      built.wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      setTimeout(function () { built.tel.focus({ preventScroll: true }); }, 250);
     }
-    card.addEventListener("click", go);
+    card.addEventListener("click", function (e) {
+      if (e.target.closest(".svc-form")) return;
+      go();
+    });
     card.addEventListener("keydown", function (e) {
+      if (e.target.closest(".svc-form")) return;
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
     });
   });
