@@ -147,18 +147,27 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #slowbox .btn{width:100%}
 
 .quick{display:none}
-.quick-form{display:flex;gap:8px;align-items:stretch}
+.quick-form{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
 .quick-form input[type=tel]{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1620;color:#eaf3ff;font-size:16px}
+.quick-form select{flex:1 0 100%;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1620;color:#eaf3ff;font-size:16px;font-family:inherit}
 .quick-form .btn{flex:none;padding:12px 14px;white-space:nowrap;font-size:14px}
 @media(max-width:860px){
   .quick{display:block;margin:12px 0 6px;padding:12px;border-radius:16px;background:rgba(37,208,122,.07);border:1px solid rgba(37,208,122,.3)}
   .quick-t{font-size:13.5px;font-weight:700;margin-bottom:8px;color:#eaf3ff}
-  .quick-form{display:flex;gap:8px;align-items:stretch}
+  .quick-form{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
   .quick-form input[type=tel]{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1620;color:#eaf3ff;font-size:16px}
   .quick-form .btn{flex:none;padding:12px 14px;white-space:nowrap;font-size:14px}
 }
 .quick-alt{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
 .quick-alt a{color:#25d07a;font-weight:600}
+.form-trust{display:flex;align-items:center;gap:9px;margin:10px 0 12px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.form-trust img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid rgba(37,208,122,.5);flex:none}
+.form-trust b{display:block;font-size:13.5px}
+.form-trust span{display:block;font-size:11.8px;color:var(--muted);line-height:1.35}
+.form-trust a{color:#ffd27a;font-weight:700}
+.form-note{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.send-status{margin:8px 0 0;font-size:12.5px;color:#ffd27a;line-height:1.45}
+.send-status a{color:#25d07a;font-weight:700;text-decoration:underline}
 .shop{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 .shop-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .shop-imgs img{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
@@ -212,6 +221,11 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:560px){.price{font-size:13px}.price td s{font-size:11.5px;display:block;margin-bottom:1px}}
 .price tr:last-child td{border-bottom:0}
 .price-note{margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.55}
+.price-examples{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+.price-examples b{display:block;margin-bottom:6px}
+.price-examples ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.price-examples li{margin-bottom:5px}
+.price-examples p{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
 .price-reviews{margin-top:14px}
 .tel-hint{margin:6px 0 0;font-size:13px;color:#ff7b72;line-height:1.4}
 .tel-bad{border-color:#ff7b72 !important}
@@ -267,21 +281,39 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div>
       <div class="kicker">Выезд на дом · <b>СПб и Ленобласть</b></div>
       <h1>Ремонт ноутбуков и ПК в СПб — мастер приедет за 1 час</h1>
-      <p class="lead">Не включается, тормозит, залили, перегревается? Приеду сам — частный мастер Артур, опыт 10+ лет, <a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener" style="color:#ffd27a;font-weight:700;white-space:nowrap">4,7 ★ на Яндекс Картах</a>. Выезд и диагностика — 0 ₽. Оплата после проверки, гарантия на работу.</p>
+      <p class="lead">Не включается, тормозит, залили, перегревается, пропадает изображение на мониторе? Приеду сам — частный мастер Артур, опыт 10+ лет, <a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener" style="color:#ffd27a;font-weight:700;white-space:nowrap">4,7 ★ на Яндекс Картах</a>. Выезд и диагностика — 0 ₽. Оплата после проверки, гарантия на работу.</p>
+      <p class="miniprice">Диагностика — <b>0 ₽</b> · Чистка — <b>от 990 ₽</b> · Windows — <b>от 790 ₽</b> · SSD — <b>от 650 ₽</b> · <a href="#ceny">все цены ↓</a></p>
       <div class="quick">
         <div class="quick-t">Оставьте номер — перезвоню за 15 минут</div>
+        <div class="form-trust">
+          <img src="master.jpg" alt="Мастер Артур" width="40" height="40">
+          <div><b>Артур, частный мастер</b><span><a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener">4,7 ★ · 39 отзывов</a> · «Быстро, чётко, профессионально»</span></div>
+        </div>
         <form action="https://formsubmit.co/31c86593449f0321cdfbf691aa93c26f" method="POST" class="quick-form">
           <input type="hidden" name="_subject" value="Заявка с лендинга (мобильная, первый экран): ремонт ноутбука/ПК">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
           <input type="text" name="_honey" style="display:none">
-          <input type="tel" name="Телефон" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" required autocomplete="tel" inputmode="tel" aria-label="Телефон">
+          <select name="Что случилось" aria-label="Что случилось">
+            <option value="">Что случилось? (необязательно)</option>
+            <option>Не включается</option>
+            <option>Залили жидкостью</option>
+            <option>Перегревается / шумит</option>
+            <option>Тормозит</option>
+            <option>Разбит экран</option>
+            <option>Не заряжается</option>
+            <option>Не работает клавиатура</option>
+            <option>Пропали данные</option>
+            <option>Нет изображения</option>
+            <option>Другое</option>
+          </select>
+          <input type="tel" name="Телефон" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" required autocomplete="tel" inputmode="tel" aria-label="Телефон">
           <button class="btn main" type="submit">Перезвоните мне</button>
         </form>
+        <p class="form-note">Диагностика 0 ₽. Перезвоню за 15 минут. Можно не соглашаться на ремонт — скажу, если чинить невыгодно.</p>
         <p class="quick-alt">Не хотите оставлять номер? <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D1%86%D0%B5%D0%BD%D0%B5" target="_blank" rel="noopener">Напишите в WhatsApp</a> — отвечу без звонка.</p>
       </div>
-      <p class="miniprice">Windows — <b>от 790 ₽</b> · Чистка — <b>от 990 ₽</b> · SSD — <b>от 650 ₽</b> · <a href="#ceny">все цены ↓</a></p>
 
       <div class="chips">
         <span class="chip">🚗 <b>Выезд и диагностика — 0 ₽</b></span>
@@ -291,7 +323,6 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
       <div class="cta" style="margin:14px 0 4px">
         <a class="btn main" href="tel:+79523658031">📞 Позвонить мастеру</a>
-        <a class="btn ghost" href="#zayavka">Перезвоните мне</a>
       </div>
       <a class="me" href="#master" style="display:flex;align-items:center;gap:14px;margin:14px 0 12px">
         <img src="master.jpg" alt="Мастер Артур" width="72" height="72" loading="eager" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(37,208,122,.6);flex:none">
@@ -313,6 +344,10 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a class="bigtel" href="tel:+79523658031">📞 +7 952 365-80-31</a>
       <p class="sub" style="margin-top:4px">Отвечаю сам, 9–21. Или оставьте номер — перезвоню за 15 минут</p>
       <h3>Вызвать мастера</h3>
+      <div class="form-trust">
+        <img src="master.jpg" alt="Мастер Артур" width="40" height="40">
+        <div><b>Артур, частный мастер</b><span><a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener">4,7 ★ · 39 отзывов</a> · «Быстро, чётко, профессионально»</span></div>
+      </div>
       <form action="https://formsubmit.co/31c86593449f0321cdfbf691aa93c26f" method="POST" id="leadform">
         <input type="hidden" name="_subject" value="Заявка с лендинга: ремонт ноутбука/ПК">
         <input type="hidden" name="_template" value="table">
@@ -320,6 +355,22 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
         <input type="text" name="_honey" style="display:none">
         <input type="hidden" name="Услуга" value="">
+        <div class="field">
+          <label for="what">Что случилось? <span class="muted">(необязательно)</span></label>
+          <select id="what" name="Что случилось">
+            <option value="">Выберите, если хотите</option>
+            <option>Не включается</option>
+            <option>Залили жидкостью</option>
+            <option>Перегревается / шумит</option>
+            <option>Тормозит</option>
+            <option>Разбит экран</option>
+            <option>Не заряжается</option>
+            <option>Не работает клавиатура</option>
+            <option>Пропали данные</option>
+            <option>Нет изображения</option>
+            <option>Другое</option>
+          </select>
+        </div>
         <div class="field">
           <label for="t">Телефон</label>
           <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" title="Введите номер целиком: 10–12 цифр" required autocomplete="tel" inputmode="tel">
@@ -329,6 +380,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <input id="n" name="Имя" type="text" placeholder="Как к вам обращаться">
         </div>
         <button class="btn main" type="submit">Перезвоните мне</button>
+        <p class="form-note">Диагностика 0 ₽. Перезвоню за 15 минут. Можно не соглашаться на ремонт — скажу, если чинить невыгодно.</p>
         <p class="sm muted" style="margin:8px 0 0">Не любите звонки? Напишите в <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82" target="_blank" rel="noopener" style="color:#25d07a">WhatsApp</a> или <a href="https://t.me/VoidSuperNova" target="_blank" rel="noopener" style="color:#3ea6ff">Telegram</a> — ответлю тем же.</p>
         <p class="policy">Нажимая кнопку, вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>. Номер нужен только чтобы перезвонить.</p>
       </form>
@@ -362,6 +414,15 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <tr><td>Ремонт приставок PS5 и Xbox</td><td>от 1 950 ₽</td></tr>
         <tr><td>Нет изображения на мониторе, артефакты</td><td>от 990 ₽</td></tr>
       </table>
+      <div class="price-examples">
+        <b>Примеры итогового чека</b>
+        <ul>
+          <li><b>Чистка + термопаста — 990 ₽.</b> Запчасти не нужны, делаю при вас.</li>
+          <li><b>Замена матрицы — 1 890 ₽ работа + матрица по модели.</b> Стоимость матрицы назову до выезда.</li>
+          <li><b>Windows 10/11 — 790 ₽ работа + лицензия, если нужна.</b> SSD — 650 ₽ работа + диск по себестоимости.</li>
+        </ul>
+        <p>Запчасти — по себестоимости, чек показываю. Точную сумму называю после осмотра и до начала работ.</p>
+      </div>
       <div class="price-cta">
         <div class="quick-t">Оставьте номер — перезвоню за 15 минут</div>
         <form action="https://formsubmit.co/31c86593449f0321cdfbf691aa93c26f" method="POST" class="quick-form">
@@ -370,6 +431,19 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
           <input type="text" name="_honey" style="display:none">
+          <select name="Что случилось" aria-label="Что случилось">
+            <option value="">Что случилось? (необязательно)</option>
+            <option>Не включается</option>
+            <option>Залили жидкостью</option>
+            <option>Перегревается / шумит</option>
+            <option>Тормозит</option>
+            <option>Разбит экран</option>
+            <option>Не заряжается</option>
+            <option>Не работает клавиатура</option>
+            <option>Пропали данные</option>
+            <option>Нет изображения</option>
+            <option>Другое</option>
+          </select>
           <input type="tel" name="Телефон" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" required autocomplete="tel" inputmode="tel" aria-label="Телефон">
           <button class="btn main" type="submit">Перезвоните мне</button>
         </form>
@@ -757,12 +831,22 @@ document.addEventListener("submit", function (e) {
   if (f.dataset.sent) return;
   f.dataset.sent = "1";
   if (b) { b.disabled = true; b.textContent = "Отправляю…"; }
+  var status = f.querySelector(".send-status");
+  if (!status) {
+    status = document.createElement("p");
+    status.className = "send-status";
+    status.setAttribute("aria-live", "polite");
+    if (b && b.parentNode) b.parentNode.insertBefore(status, b.nextSibling);
+    else f.appendChild(status);
+  }
+  status.innerHTML = 'Отправляю заявку… 5–20 секунд, не закрывайте страницу. <a href="tel:+79523658031">Позвонить сейчас</a>';
   var done = false;
   var slow = setTimeout(function () { if (!done) slowBox("⏳ Отправляем заявку…", "Сервер отвечает дольше обычного, это может занять до 40 секунд. Не закрывайте страницу — или позвоните мастеру прямо сейчас:"); }, 4000);
   var fail = function () {
     if (done) return; done = true; clearTimeout(slow);
     slowBox("Не получилось отправить заявку", "Пожалуйста, позвоните мастеру — отвечу сам, без диспетчеров:");
     if (b) { b.disabled = false; b.textContent = "Перезвоните мне"; }
+    if (status) status.innerHTML = 'Не получилось отправить. <a href="tel:+79523658031">Позвоните мастеру</a> — отвечу сам.';
     f.dataset.sent = "";
   };
   var limit = setTimeout(fail, 150000);
@@ -850,6 +934,7 @@ document.addEventListener("click", function (e) {
     hidden("_captcha", "false");
     hidden("_next", "https://remont-spb-master.ru/thanks.html");
     hidden("Услуга", title);
+    hidden("Что случилось", title);
     var tel = document.createElement("input");
     tel.type = "tel"; tel.name = "Телефон"; tel.placeholder = "+7 ___ ___-__-__";
     tel.required = true; tel.autocomplete = "tel"; tel.inputMode = "tel";
