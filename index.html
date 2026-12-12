@@ -160,9 +160,10 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .price th,.price td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .price th{color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
 .price td:last-child,.price th:last-child{text-align:right;white-space:nowrap;font-weight:700;color:#eaf3ff}
-.price td:nth-child(2),.price th:nth-child(2){text-align:right;white-space:nowrap;color:var(--muted)}
+.price td:nth-child(2){white-space:nowrap;padding-left:8px}
 .price s{opacity:.65;font-weight:500}
-.price td[colspan]{text-align:left !important;color:#25d07a;font-weight:700}
+.price td.free{color:#25d07a;font-weight:700}
+@media(max-width:560px){.price{font-size:13px}.price td s{font-size:11.5px;display:block}
 .price tr:last-child td{border-bottom:0}
 .price-note{margin-top:14px;color:var(--muted);font-size:13.5px;line-height:1.55}
 .brands{margin-top:16px;color:var(--muted);font-size:14px;line-height:1.7}
@@ -340,22 +341,22 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
     <div class="card" style="max-width:820px;margin:0 auto">
       <table class="price">
-        <tr><th>Работа</th><th>Обычная</th><th>С сайта −35%</th></tr>
-        <tr><td>Выезд и диагностика</td><td colspan="2"><b>0 ₽ в любом случае</b></td></tr>
-        <tr><td>Чистка от пыли + замена термопасты</td><td><s>1 520 ₽</s></td><td><b>от 990 ₽</b></td></tr>
-        <tr><td>Установка Windows 10/11 с драйверами</td><td><s>1 210 ₽</s></td><td><b>от 790 ₽</b></td></tr>
-        <tr><td>Замена термопасты без чистки</td><td><s>1 210 ₽</s></td><td><b>от 790 ₽</b></td></tr>
-        <tr><td>Замена SSD или жёсткого диска с переносом системы</td><td><s>1 000 ₽</s></td><td><b>от 650 ₽</b></td></tr>
-        <tr><td>Замена матрицы (работа)</td><td><s>2 900 ₽</s></td><td><b>от 1 890 ₽</b></td></tr>
-        <tr><td>Замена клавиатуры</td><td><s>1 520 ₽</s></td><td><b>от 990 ₽</b></td></tr>
-        <tr><td>Замена аккумулятора</td><td><s>1 400 ₽</s></td><td><b>от 910 ₽</b></td></tr>
-        <tr><td>Замена разъёма питания или контроллера заряда</td><td><s>1 520 ₽</s></td><td><b>от 990 ₽</b></td></tr>
-        <tr><td>Замена корпуса или петель</td><td><s>1 520 ₽</s></td><td><b>от 990 ₽</b></td></tr>
-        <tr><td>Восстановление данных</td><td><s>2 000 ₽</s></td><td><b>от 1 300 ₽</b></td></tr>
-        <tr><td>Ремонт после залития</td><td><s>3 000 ₽</s></td><td><b>от 1 950 ₽</b></td></tr>
-        <tr><td>Ремонт материнской платы</td><td><s>3 000 ₽</s></td><td><b>от 1 950 ₽</b></td></tr>
-        <tr><td>Восстановление или перепрошивка BIOS</td><td><s>2 500 ₽</s></td><td><b>от 1 630 ₽</b></td></tr>
-        <tr><td>Ремонт приставок PS5 и Xbox</td><td><s>3 000 ₽</s></td><td><b>от 1 950 ₽</b></td></tr>
+        <tr><th>Работа</th><th>Цена с сайта</th></tr>
+        <tr><td>Выезд и диагностика</td><td class="free">0 ₽ в любом случае</td></tr>
+        <tr><td>Чистка от пыли + замена термопасты</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
+        <tr><td>Установка Windows 10/11 с драйверами</td><td><s>1 210 ₽</s> <b>от 790 ₽</b></td></tr>
+        <tr><td>Замена термопасты без чистки</td><td><s>1 210 ₽</s> <b>от 790 ₽</b></td></tr>
+        <tr><td>Замена SSD или жёсткого диска с переносом системы</td><td><s>1 000 ₽</s> <b>от 650 ₽</b></td></tr>
+        <tr><td>Замена матрицы (работа)</td><td><s>2 900 ₽</s> <b>от 1 890 ₽</b></td></tr>
+        <tr><td>Замена клавиатуры</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
+        <tr><td>Замена аккумулятора</td><td><s>1 400 ₽</s> <b>от 910 ₽</b></td></tr>
+        <tr><td>Замена разъёма питания или контроллера заряда</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
+        <tr><td>Замена корпуса или петель</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
+        <tr><td>Восстановление данных</td><td><s>2 000 ₽</s> <b>от 1 300 ₽</b></td></tr>
+        <tr><td>Ремонт после залития</td><td><s>3 000 ₽</s> <b>от 1 950 ₽</b></td></tr>
+        <tr><td>Ремонт материнской платы</td><td><s>3 000 ₽</s> <b>от 1 950 ₽</b></td></tr>
+        <tr><td>Восстановление или перепрошивка BIOS</td><td><s>2 500 ₽</s> <b>от 1 630 ₽</b></td></tr>
+        <tr><td>Ремонт приставок PS5 и Xbox</td><td><s>3 000 ₽</s> <b>от 1 950 ₽</b></td></tr>
       </table>
       <p class="price-note">Скидка 35% действует при заказе через сайт до 31 января 2027. Выезд и диагностика — 0 ₽ в любом случае: если ремонт нецелесообразен, я скажу об этом до того, как вы что-то заплатите, и за осмотр вы не платите. Запчасти — по себестоимости, чек показываю.</p>
     </div>
