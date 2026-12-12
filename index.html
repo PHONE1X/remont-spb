@@ -674,8 +674,7 @@ document.addEventListener("submit", function (e) {
   var sendFormSubmit = function () {
     if (backupStarted || done) return; backupStarted = true;
     fetch(f.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body: new URLSearchParams(fd), headers: { Accept: "application/json" } })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (String(j && j.success) === "true") return ok(); backupFailed = true; bothFailed(); })
+      .then(function (r) { if (r.ok) return ok(); backupFailed = true; bothFailed(); })
       .catch(function () { backupFailed = true; bothFailed(); });
   };
   var sendWeb3 = function () {
