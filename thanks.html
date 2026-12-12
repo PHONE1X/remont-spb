@@ -21,11 +21,22 @@ p{color:var(--muted);font-size:16px;line-height:1.6}
 <div class="card">
   <div class="ok">✓</div>
   <h1>Заявка принята</h1>
-  <p>Перезвоню в течение 15 минут в рабочее время (ежедневно с 09:00 до 21:00). Если срочно — звоните сами, отвечу сразу.</p>
+  <p id="leadWhen">Перезвоню в течение 15 минут в рабочее время (ежедневно с 09:00 до 21:00).</p>
+  <p style="margin-top:8px">Если срочно — звоните сами, отвечу сразу. Можно прислать фото поломки в <a href="https://wa.me/79523658031" style="color:#25d07a">WhatsApp</a> или <a href="https://t.me/VoidSuperNova" style="color:#3ea6ff">Telegram</a>.</p>
   <a class="btn" href="tel:+79523658031">Позвонить мастеру</a>
   <a class="tel" href="tel:+79523658031">+7 952 365-80-31</a>
   <p style="margin-top:22px;font-size:14px"><a href="/" style="color:#8fa2b8">← На главную</a></p>
 </div>
+<script>
+(function () {
+  var el = document.getElementById("leadWhen");
+  if (!el) return;
+  var now = new Date();
+  var hm = now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" });
+  var until = new Date(now.getTime() + 15 * 60000).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" });
+  el.textContent = "Заявка принята в " + hm + ". Перезвоню до " + until + " (ежедневно 09:00–21:00).";
+})();
+</script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
