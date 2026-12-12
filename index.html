@@ -691,6 +691,16 @@ document.addEventListener("submit", function (e) {
   // один сервис лежит или недоступен в сети клиента.
   sendWeb3();
   sendFormSubmit();
+  // Страховка: если оба AJAX-канала молчат 12 секунд, отправляем форму обычным
+  // POST на FormSubmit — браузер сам перейдёт на «Спасибо», заявка точно уйдёт.
+  setTimeout(function () {
+    if (done) return;
+    done = true; clearTimeout(slow); clearTimeout(limit);
+    var lidInput = document.createElement("input");
+    lidInput.type = "hidden"; lidInput.name = "lid"; lidInput.value = lid;
+    f.appendChild(lidInput);
+    f.submit();
+  }, 12000);
 }, true);
 </script>
 <script>
