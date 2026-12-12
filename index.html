@@ -675,6 +675,28 @@ function slowBox(title, text) {
 }
 // Отправка заявки: ждём подтверждения от сервиса форм и только потом открываем «Спасибо»
 // (там цель Метрики lead_ok — оплата только за дошедшие заявки). Если сервис медлит — предлагаем позвонить.
+function showTelHint(tel) {
+  var hint = tel.parentElement.querySelector(".tel-hint");
+  if (!hint) {
+    hint = document.createElement("p");
+    hint.className = "tel-hint";
+    tel.parentElement.appendChild(hint);
+  }
+  hint.textContent = "Введите номер целиком — перезвоню и всё уточню";
+  tel.classList.add("tel-bad");
+  tel.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(function () { tel.focus({ preventScroll: true }); }, 250);
+}
+// Клик по кнопке проверяем раньше встроенной валидации браузера:
+// иначе пузырь «заполните поле» перекрывает нашу подсказку.
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest && e.target.closest('button[type="submit"]');
+  if (!btn || !btn.form) return;
+  var tel = btn.form.querySelector('input[type="tel"]');
+  if (!tel) return;
+  telCheck(tel);
+  if (!telOk(tel.value)) { e.preventDefault(); showTelHint(tel); }
+}, true);
 document.addEventListener("submit", function (e) {
   var f = e.target, b = f.querySelector('button[type="submit"]');
   // страховка: без полноценного номера заявку не отправляем (каждая заявка стоит 1 000 ₽)
@@ -683,17 +705,7 @@ document.addEventListener("submit", function (e) {
     telCheck(tel);
     if (!telOk(tel.value)) {
       e.preventDefault();
-      // Не пугаем браузерным пузырём: подсвечиваем поле и пишем подсказку рядом.
-      var hint = tel.parentElement.querySelector(".tel-hint");
-      if (!hint) {
-        hint = document.createElement("p");
-        hint.className = "tel-hint";
-        tel.parentElement.appendChild(hint);
-      }
-      hint.textContent = "Введите номер целиком — перезвоню и всё уточню";
-      tel.classList.add("tel-bad");
-      tel.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(function () { tel.focus({ preventScroll: true }); }, 250);
+      showTelHint(tel);
       return;
     }
   }
