@@ -153,6 +153,9 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .quick-form .btn{flex:none;padding:12px 14px;white-space:nowrap;font-size:14px}
 }
 @media(max-width:400px){.quick-form{flex-direction:column}.quick-form .btn{width:100%}}
+.svc{cursor:pointer;transition:border-color .15s,transform .15s}
+.svc:hover,.svc:focus-visible{border-color:rgba(37,208,122,.55);transform:translateY(-2px);outline:none}
+.svc-cta{display:block;margin-top:10px;color:#25d07a;font-weight:700;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600;white-space:nowrap}
 @media(max-width:430px){.chip{font-size:11.8px;padding:7px 10px;gap:5px}.chip b{white-space:nowrap}}
@@ -272,6 +275,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
         <input type="text" name="_honey" style="display:none">
+        <input type="hidden" name="Услуга" value="">
         <div class="field">
           <label for="t">Телефон</label>
           <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" title="Введите номер целиком: 10–12 цифр" required autocomplete="tel" inputmode="tel">
@@ -286,6 +290,36 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </div>
 </div>
+
+<section id="ceny">
+  <div class="wrap">
+    <div class="center">
+      <h2>Сколько это стоит</h2>
+      <p class="lead-c">Цены — за работу, без стоимости запчастей. Цена с сайта — <b>со скидкой 35%</b> от обычной. Точную сумму называю после осмотра и до начала работ: никаких «потом досчитаем».</p>
+    </div>
+    <div class="card" style="max-width:820px;margin:0 auto">
+      <table class="price">
+        <tr><th>Работа</th><th>Цена с сайта</th></tr>
+        <tr><td>Выезд и диагностика</td><td class="free">0 ₽</td></tr>
+        <tr><td>Чистка от пыли + замена термопасты</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
+        <tr><td>Установка Windows 10/11 с драйверами</td><td><s>1 210 ₽</s> <b>от 790 ₽</b></td></tr>
+        <tr><td>Замена термопасты без чистки</td><td><s>1 210 ₽</s> <b>от 790 ₽</b></td></tr>
+        <tr><td>Замена SSD или жёсткого диска с переносом системы</td><td><s>1 000 ₽</s> <b>от 650 ₽</b></td></tr>
+        <tr><td>Замена матрицы (работа)</td><td><s>2 900 ₽</s> <b>от 1 890 ₽</b></td></tr>
+        <tr><td>Замена клавиатуры</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
+        <tr><td>Замена аккумулятора</td><td><s>1 400 ₽</s> <b>от 910 ₽</b></td></tr>
+        <tr><td>Замена разъёма питания или контроллера заряда</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
+        <tr><td>Замена корпуса или петель</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
+        <tr><td>Восстановление данных</td><td><s>2 000 ₽</s> <b>от 1 300 ₽</b></td></tr>
+        <tr><td>Ремонт после залития</td><td><s>3 000 ₽</s> <b>от 1 950 ₽</b></td></tr>
+        <tr><td>Ремонт материнской платы</td><td><s>3 000 ₽</s> <b>от 1 950 ₽</b></td></tr>
+        <tr><td>Восстановление или перепрошивка BIOS</td><td><s>2 500 ₽</s> <b>от 1 630 ₽</b></td></tr>
+        <tr><td>Ремонт приставок PS5 и Xbox</td><td><s>3 000 ₽</s> <b>от 1 950 ₽</b></td></tr>
+      </table>
+      <p class="price-note">Скидка 35% действует при заказе через сайт. Выезд и диагностика — 0 ₽. Если ремонт нецелесообразен, скажу об этом до начала работ. Запчасти — по себестоимости, чек показываю.</p>
+    </div>
+  </div>
+</section>
 
 <section id="uslugi">
   <div class="wrap">
@@ -354,35 +388,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="ceny">
-  <div class="wrap">
-    <div class="center">
-      <h2>Сколько это стоит</h2>
-      <p class="lead-c">Цены — за работу, без стоимости запчастей. Цена с сайта — <b>со скидкой 35%</b> от обычной. Точную сумму называю после осмотра и до начала работ: никаких «потом досчитаем».</p>
-    </div>
-    <div class="card" style="max-width:820px;margin:0 auto">
-      <table class="price">
-        <tr><th>Работа</th><th>Цена с сайта</th></tr>
-        <tr><td>Выезд и диагностика</td><td class="free">0 ₽</td></tr>
-        <tr><td>Чистка от пыли + замена термопасты</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
-        <tr><td>Установка Windows 10/11 с драйверами</td><td><s>1 210 ₽</s> <b>от 790 ₽</b></td></tr>
-        <tr><td>Замена термопасты без чистки</td><td><s>1 210 ₽</s> <b>от 790 ₽</b></td></tr>
-        <tr><td>Замена SSD или жёсткого диска с переносом системы</td><td><s>1 000 ₽</s> <b>от 650 ₽</b></td></tr>
-        <tr><td>Замена матрицы (работа)</td><td><s>2 900 ₽</s> <b>от 1 890 ₽</b></td></tr>
-        <tr><td>Замена клавиатуры</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
-        <tr><td>Замена аккумулятора</td><td><s>1 400 ₽</s> <b>от 910 ₽</b></td></tr>
-        <tr><td>Замена разъёма питания или контроллера заряда</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
-        <tr><td>Замена корпуса или петель</td><td><s>1 520 ₽</s> <b>от 990 ₽</b></td></tr>
-        <tr><td>Восстановление данных</td><td><s>2 000 ₽</s> <b>от 1 300 ₽</b></td></tr>
-        <tr><td>Ремонт после залития</td><td><s>3 000 ₽</s> <b>от 1 950 ₽</b></td></tr>
-        <tr><td>Ремонт материнской платы</td><td><s>3 000 ₽</s> <b>от 1 950 ₽</b></td></tr>
-        <tr><td>Восстановление или перепрошивка BIOS</td><td><s>2 500 ₽</s> <b>от 1 630 ₽</b></td></tr>
-        <tr><td>Ремонт приставок PS5 и Xbox</td><td><s>3 000 ₽</s> <b>от 1 950 ₽</b></td></tr>
-      </table>
-      <p class="price-note">Скидка 35% действует при заказе через сайт. Выезд и диагностика — 0 ₽. Если ремонт нецелесообразен, скажу об этом до начала работ. Запчасти — по себестоимости, чек показываю.</p>
-    </div>
-  </div>
-</section>
+
 
 <section id="raboty">
   <div class="wrap">
@@ -693,7 +699,33 @@ document.addEventListener("click", function (e) {
 <script>
 // Глубина прокрутки: сообщаем Метрике, до какого блока дошёл человек (цели scroll_25 / 50 / 75 / 100)
 (function () {
-  // Глубина по смысловым блокам, а не по пикселям: 25 — услуги, 50 — цены,
+  // Карточки услуг кликабельны: ведут к форме и подставляют услугу в заявку
+(function () {
+  document.querySelectorAll(".svc").forEach(function (card) {
+    var h = card.querySelector("h3");
+    var cta = document.createElement("span");
+    cta.className = "svc-cta";
+    cta.textContent = "Вызвать мастера →";
+    card.appendChild(cta);
+    card.setAttribute("role", "link");
+    card.setAttribute("tabindex", "0");
+    function go() {
+      var f = document.getElementById("leadform");
+      var field = f && f.querySelector('input[name="Услуга"]');
+      if (field && h) field.value = h.textContent.trim();
+      var z = document.getElementById("zayavka");
+      if (z) z.scrollIntoView({ behavior: "smooth", block: "center" });
+      var tel = document.getElementById("t");
+      if (tel) setTimeout(function () { tel.focus({ preventScroll: true }); }, 450);
+    }
+    card.addEventListener("click", go);
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  });
+})();
+
+// Глубина по смысловым блокам, а не по пикселям: 25 — услуги, 50 — цены,
   // 75 — отзывы, 100 — форма/подвал. Так видно, дошёл ли человек до цены.
   (function () {
     var fired = {};
