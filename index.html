@@ -157,8 +157,17 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .quick-form input[type=tel]{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1620;color:#eaf3ff;font-size:16px}
   .quick-form .btn{flex:none;padding:12px 14px;white-space:nowrap;font-size:14px}
 }
+.quick-alt{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.quick-alt a{color:#25d07a;font-weight:600}
+.shop{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.shop-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shop-imgs img{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.shop-txt b{font-size:16px}
+.shop-txt p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:5px 0 8px}
+.shop-rating{font-weight:700;color:#25d07a}
+@media(max-width:700px){.shop{grid-template-columns:1fr;gap:12px}.shop-imgs img{height:140px}}
 @media(max-width:400px){.quick-form{flex-direction:column}.quick-form .btn{width:100%}}
-.me{cursor:pointer;border-radius:14px;padding:6px;margin-left:-6px;transition:background .15s}
+.me{cursor:pointer;border-radius:14px;padding:6px;margin-left:-6px;transition:background .15s;text-decoration:none;color:inherit}
 .me:hover,.me:focus-visible{background:rgba(255,255,255,.04);outline:none}
 .me .more{color:#25d07a;font-weight:700}
 .svc{cursor:pointer;transition:border-color .15s,transform .15s}
@@ -169,6 +178,8 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .svc-form input[type=tel]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1620;color:#eaf3ff;font-size:16px}
 .svc-form .btn{width:100%}
 .svc-form .policy{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+.svc-alt{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.svc-alt a{color:#25d07a;font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600;white-space:nowrap;font-family:inherit;line-height:1.2}
 .chips-faults .chip{cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,transform .15s}
@@ -263,6 +274,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <input type="tel" name="Телефон" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" required autocomplete="tel" inputmode="tel" aria-label="Телефон">
           <button class="btn main" type="submit">Перезвоните мне</button>
         </form>
+        <p class="quick-alt">Не хотите оставлять номер? <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D1%86%D0%B5%D0%BD%D0%B5" target="_blank" rel="noopener">Напишите в WhatsApp</a> — отвечу без звонка.</p>
       </div>
       <p class="miniprice">Windows — <b>от 790 ₽</b> · Чистка — <b>от 990 ₽</b> · SSD — <b>от 650 ₽</b> · <a href="#ceny">все цены ↓</a></p>
 
@@ -276,10 +288,10 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn main" href="tel:+79523658031">📞 Позвонить мастеру</a>
         <a class="btn ghost" href="#zayavka">Перезвоните мне</a>
       </div>
-      <div class="me" style="display:flex;align-items:center;gap:14px;margin:14px 0 12px">
+      <a class="me" href="#master" style="display:flex;align-items:center;gap:14px;margin:14px 0 12px">
         <img src="master.jpg" alt="Мастер Артур" width="72" height="72" loading="eager" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(37,208,122,.6);flex:none">
         <div class="sm"><b>Артур</b>, частный мастер<br><span class="muted">Приезжаю сам — без диспетчеров и посредников</span><br><span class="more">Подробнее о мастере →</span></div>
-      </div>
+      </a>
       <p class="areas">📍 <b>Весь Санкт-Петербург и Ленобласть</b></p>
 
 
@@ -374,6 +386,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <button type="button" class="chip" data-card="heat">Перегревается и шумит</button>
         <button type="button" class="chip" data-card="slow">Тормозит</button>
         <button type="button" class="chip" data-card="screen">Разбит экран</button>
+        <button type="button" class="chip" data-card="video">Нет изображения</button>
         <button type="button" class="chip" data-card="screen">Не заряжается</button>
         <button type="button" class="chip" data-card="screen">Не работает клавиатура</button>
         <button type="button" class="chip" data-card="data">Пропали данные</button>
@@ -415,7 +428,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>Залили жидкостью</h3>
         <p>Ремонт после воды и залития: чистка платы, восстановление после чая, кофе, пролитого дождя.</p>
       </div>
-            <div class="svc"><span class="ico">🎮</span><h3>Видеокарта и нет изображения</h3><p>Нет изображения на мониторе, картинка пропадает, артефакты, перегрев, видеокарта не определяется.</p></div>
+            <div class="svc" data-key="video"><span class="ico">🎮</span><h3>Видеокарта и нет изображения</h3><p>Нет изображения на мониторе, картинка пропадает, артефакты, перегрев, видеокарта не определяется.</p></div>
       <div class="svc"><span class="ico">📶</span><h3>Wi-Fi, роутер, принтер</h3><p>Подключу и настрою роутер, интернет, принтер, чтобы всё работало.</p></div>
       <div class="svc"><span class="ico">🎮</span><h3>Ремонт приставок PS5 и Xbox</h3><p>Не включается, перегревается, шумит, пропал HDMI, нет изображения, отвал чипа. Перепайка и реболл процессора.</p></div>
       <div class="svc"><span class="ico">🧩</span><h3>Замена корпуса ноутбука</h3><p>Треснул корпус, сломаны петли или крепёж — меняю корпус и петли, аккуратно переставляю всё внутреннее.</p></div>
@@ -464,35 +477,52 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="sub">Выезжаю по всему Санкт-Петербургу и Ленинградской области. Позвоните — скажу, когда смогу приехать.</p>
     <p class="brands"><b>Ремонтирую:</b> ASUS, Acer, Lenovo, HP, Dell, MSI, Samsung, Huawei, Xiaomi, Toshiba, Sony, DEPO, iRU и другие.</p>
     <p class="brands"><b>Работаю с частными лицами, ИП и организациями:</b> договор, акт, счёт для бухгалтерии, оплата по безналу.</p>
-    <p class="brands"><b>Гарантия на работу:</b> если что-то сломается по моей вине или я что-то недосмотрю — приеду и исправлю бесплатно.</p></div>
+    <p class="brands"><b>Гарантия на работу:</b> если что-то сломается по моей вине или я что-то недосмотрю — приеду и исправлю бесплатно.</p>
+    <div class="cta" style="margin-top:16px">
+      <a class="btn main" href="tel:+79523658031">📞 Позвонить Артуру</a>
+      <a class="btn ghost" href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D1%86%D0%B5%D0%BD%D0%B5" target="_blank" rel="noopener">💬 Написать в WhatsApp</a>
+    </div>
+    <p class="sm muted" style="margin-top:8px">Сложные ремонты — пайку плат и восстановление данных — делаю в мастерской на Бестужевской, 10. Туда можно привезти технику самому.</p>
+    </div>
+    <div class="shop">
+      <div class="shop-imgs">
+        <img src="shop-1.webp" alt="Мастерская на Бестужевской, 10 — вход" width="800" height="533" loading="lazy">
+        <img src="shop-2.webp" alt="Мастерская на Бестужевской, 10 — приёмка техники" width="800" height="533" loading="lazy">
+      </div>
+      <div class="shop-txt">
+        <b>Мастерская на Бестужевской, 10</b>
+        <p>Здесь принимаю сложные ремонты: пайка плат, восстановление данных, чистка после залития. Можно привезти технику самому или передать со мной.</p>
+        <a class="shop-rating" href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener">4,7 ★ · 39 отзывов на Яндекс Картах →</a>
+      </div>
+    </div>
   </div>
 </section>
 <section id="otzyvy">
   <div class="wrap">
     <div class="center">
       <h2>Отзывы</h2>
-      <p class="lead-c">Клиенты из разных районов — от Мурино до Невского. Имена изменил по просьбе клиентов.</p>
+      <p class="lead-c">Реальные отзывы клиентов мастерской на Бестужевской, 10 — <a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener" style="color:#ffd27a;font-weight:700">4,7 ★ · 39 отзывов на Яндекс Картах</a></p>
     </div>
     <div class="rev">
       <div class="card">
         <div class="stars">★★★★★</div>
-        <p>Залила чай на ноутбук — думала, всё, придётся покупать новый. Артур приехал в тот же день, разобрал, почистил плату. Цену сказал сразу и взял ровно столько, сколько назвал. Ноутбук работает уже месяц.</p>
-        <div class="who"><div class="av">И</div><div class="sm"><b>Ирина</b><br><span class="muted">Приморский район · чистка после залития</span></div></div>
+        <p>«Обращалась к мастеру не один раз (с ноутбуками, станцией Алиса) и еще буду обращаться при необходимости — все быстро, четко, профессионально! Мастер ответственно относится к каждому заказу, цены невысокие. Рекомендую!»</p>
+        <div class="who"><div class="av">А</div><div class="sm"><b>Альбина Б.</b><br><span class="muted">Яндекс Карты · 14 апреля 2025</span></div></div>
       </div>
       <div class="card">
         <div class="stars">★★★★★</div>
-        <p>В двух сервисах за замену матрицы просили ждать две недели. Артур приехал на следующий день и поменял при мне за час. Показал, что старый экран уже не спасти. Теперь его номер у меня на всякий случай.</p>
-        <div class="who"><div class="av">М</div><div class="sm"><b>Максим</b><br><span class="muted">Калининский район · замена матрицы</span></div></div>
+        <p>«Отличный сервис, делали не раз уже у Вас компьютеры и телефоны. Все отлично работает, спасибо большое за компетентных сотрудников в своей области! Всем советую обращаться сюда за любыми вопросами!»</p>
+        <div class="who"><div class="av">А</div><div class="sm"><b>Анастасия А.</b><br><span class="muted">Яндекс Карты · 15 октября 2022</span></div></div>
       </div>
       <div class="card">
         <div class="stars">★★★★★</div>
-        <p>Ноутбук 2015 года еле дышал, думала выкидывать. Поставил SSD, перенёс все файлы и программы, объяснил, что менять не нужно. Работает шустро, как новый, только вышло дешевле.</p>
-        <div class="who"><div class="av">О</div><div class="sm"><b>Ольга</b><br><span class="muted">Мурино · SSD и Windows</span></div></div>
+        <p>«Годный мастер! Приходил по совету друга с дохленьким айфоном — за 10 минут все посмотрел и объяснил. Цену за ремонт назначили демократичную и ничего дополнительно впаривать не стали.»</p>
+        <div class="who"><div class="av">А</div><div class="sm"><b>Александр А.</b><br><span class="muted">Яндекс Карты · 27 января 2025</span></div></div>
       </div>
       <div class="card">
         <div class="stars">★★★★★</div>
-        <p>С внешнего диска пропали фото за несколько лет, в сервисе сказали «данных нет». Артур вытащил почти всё. Объяснил, почему так вышло и как больше не потерять. Спасибо, что не взялся «за деньги ради денег».</p>
-        <div class="who"><div class="av">Д</div><div class="sm"><b>Дмитрий</b><br><span class="muted">Невский район · восстановление данных</span></div></div>
+        <p>«Отличные спецы. Всегда чиню технику тут, демократичные цены и супер сотрудники. Не разводят и не накручивают. Всё быстро, чётко и недорого)»</p>
+        <div class="who"><div class="av">О</div><div class="sm"><b>Ольга О.</b><br><span class="muted">Яндекс Карты · 10 октября 2025</span></div></div>
       </div>
     </div>
   </div>
@@ -790,19 +820,7 @@ document.addEventListener("click", function (e) {
 <script>
 // Глубина прокрутки: сообщаем Метрике, до какого блока дошёл человек (цели scroll_25 / 50 / 75 / 100)
 (function () {
-  // Блок мастера в первом экране кликабелен: ведёт к разделу «Кто к вам приедет»
-(function () {
-  var me = document.querySelector(".me");
-  var target = document.getElementById("master");
-  if (!me || !target) return;
-  me.setAttribute("role", "link");
-  me.setAttribute("tabindex", "0");
-  function go() { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
-  me.addEventListener("click", go);
-  me.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
-})();
-
-// Карточки услуг кликабельны: раскрывают маленькую форму прямо под карточкой,
+  // Карточки услуг кликабельны: раскрывают маленькую форму прямо под карточкой,
 // чтобы человек не терял место на странице и не прыгал к форме наверху.
 (function () {
   function closeAll(except) {
@@ -836,6 +854,9 @@ document.addEventListener("click", function (e) {
     note.className = "policy";
     note.textContent = "Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности. Номер нужен только чтобы перезвонить.";
     form.appendChild(note);
+    var alt = document.createElement("p");
+    alt.className = "svc-alt";
+    alt.innerHTML = 'Не хотите оставлять номер? <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D1%86%D0%B5%D0%BD%D0%B5" target="_blank" rel="noopener">Напишите в WhatsApp</a> — отвечу без звонка.';
     form.addEventListener("click", function (e) { e.stopPropagation(); });
     wrap.appendChild(form);
     return { wrap: wrap, tel: tel };
