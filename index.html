@@ -170,8 +170,14 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .svc-form .btn{width:100%}
 .svc-form .policy{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600;white-space:nowrap}
-@media(max-width:430px){.chip{font-size:11.8px;padding:7px 10px;gap:5px}.chip b{white-space:nowrap}}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600;white-space:nowrap;font-family:inherit;line-height:1.2}
+.chips-faults .chip{cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,transform .15s}
+.chips-faults .chip:hover,.chips-faults .chip:focus-visible{background:rgba(37,208,122,.17);border-color:rgba(37,208,122,.6);transform:translateY(-1px);outline:none}
+.chips-faults .chip:active{transform:translateY(0)}
+.chips-faults .chip.is-active{background:rgba(37,208,122,.22);border-color:#25d07a;color:#fff}
+.chips-faults{justify-content:center;margin:10px 0 22px}
+.svc.flash{border-color:rgba(37,208,122,.7);box-shadow:0 0 0 3px rgba(37,208,122,.16)}
+@media(max-width:430px){.chip{font-size:11.8px;padding:7px 10px;gap:5px}.chip b{white-space:nowrap}.chips-faults{margin:8px 0 18px}}
 .chip b{color:#fff}
 .areas{font-size:13.5px;color:#cfe3f5;margin:0 0 8px;line-height:1.5}
 .areas b{color:#fff}
@@ -362,24 +368,24 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="center">
       <h2>Что ремонтирую</h2>
       <p class="lead-c">Ноутбуки, компьютеры, моноблоки, приставки — на дому, в офисе или с выездом по адресу.</p>
-      <div class="chips" style="justify-content:center;margin:16px 0 0">
-        <span class="chip">Не включается</span>
-        <span class="chip">Залили</span>
-        <span class="chip">Перегревается и шумит</span>
-        <span class="chip">Тормозит</span>
-        <span class="chip">Разбит экран</span>
-        <span class="chip">Не заряжается</span>
-        <span class="chip">Не работает клавиатура</span>
-        <span class="chip">Пропали данные</span>
+      <div class="chips chips-faults">
+        <button type="button" class="chip" data-card="power">Не включается</button>
+        <button type="button" class="chip" data-card="liquid">Залили</button>
+        <button type="button" class="chip" data-card="heat">Перегревается и шумит</button>
+        <button type="button" class="chip" data-card="slow">Тормозит</button>
+        <button type="button" class="chip" data-card="screen">Разбит экран</button>
+        <button type="button" class="chip" data-card="screen">Не заряжается</button>
+        <button type="button" class="chip" data-card="screen">Не работает клавиатура</button>
+        <button type="button" class="chip" data-card="data">Пропали данные</button>
       </div>
     </div>
     <div class="cards">
-      <div class="svc">
+      <div class="svc" data-key="power">
         <span class="ico">💻</span>
         <h3>Ноутбук не включается</h3>
         <p>Нет реакции на кнопку, не выходит изображение, выключается сам, «синий экран».</p>
       </div>
-      <div class="svc">
+      <div class="svc" data-key="heat">
         <span class="ico">🌬️</span>
         <h3>Чистка и термопаста</h3>
         <p>Греется, шумит, вентилятор ревёт, троттлинг в играх и при работе.</p>
@@ -389,7 +395,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>Установка и активация Windows</h3>
         <p>Windows 10 и 11, активация лицензией, драйверы, программы, с сохранением ваших файлов.</p>
       </div>
-      <div class="svc">
+      <div class="svc" data-key="slow">
         <span class="ico">⚡</span>
         <h3>SSD и апгрейд</h3>
         <p>Замена диска на SSD с переносом системы и данных, добавление памяти.</p>
@@ -399,12 +405,12 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <h3>Вирусы и реклама</h3>
         <p>Всплывающие баннеры, «накупитесь у нас», майнеры, слетевшая система.</p>
       </div>
-      <div class="svc">
+      <div class="svc" data-key="screen">
         <span class="ico">🖥️</span>
         <h3>Экран, клавиатура, разъём</h3>
         <p>Разбита матрица, не работают клавиши, не держит разъём зарядки, вышел из строя контроллер заряда.</p>
       </div>
-      <div class="svc">
+      <div class="svc" data-key="liquid">
         <span class="ico">💧</span>
         <h3>Залили жидкостью</h3>
         <p>Ремонт после воды и залития: чистка платы, восстановление после чая, кофе, пролитого дождя.</p>
@@ -415,7 +421,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="svc"><span class="ico">🧩</span><h3>Замена корпуса ноутбука</h3><p>Треснул корпус, сломаны петли или крепёж — меняю корпус и петли, аккуратно переставляю всё внутреннее.</p></div>
       <div class="svc"><span class="ico">🔌</span><h3>Материнская плата и BIOS</h3><p>Не стартует плата, нет питания, слетел BIOS — перепрошивка, ремонт цепи питания, пайка компонентов.</p></div>
       <div class="svc"><span class="ico">⚙️</span><h3>Блок питания</h3><p>Компьютер выключается под нагрузкой или уходит в защиту — проверю и заменю блок питания.</p></div>
-      <div class="svc">
+      <div class="svc" data-key="data">
         <span class="ico">🗂️</span>
         <h3>Восстановление данных</h3>
         <p>Фото и документы с неработающего жёсткого диска, SSD, флешки, карты памяти.</p>
@@ -859,6 +865,24 @@ document.addEventListener("click", function (e) {
     card.addEventListener("keydown", function (e) {
       if (e.target.closest(".svc-form")) return;
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  });
+})();
+
+// Плашки «что случилось»: клик ведёт к нужной карточке услуги и сразу раскрывает
+// в ней форму заявки — человек видит, что его случай понимают, и не ищет форму по странице.
+(function () {
+  var chips = document.querySelectorAll(".chips-faults .chip");
+  if (!chips.length) return;
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.classList.toggle("is-active", c === chip); });
+      var card = document.querySelector('.svc[data-key="' + chip.getAttribute("data-card") + '"]');
+      if (!card) return;
+      if (!card.querySelector(".svc-form")) card.click();
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.add("flash");
+      setTimeout(function () { card.classList.remove("flash"); }, 1600);
     });
   });
 })();
