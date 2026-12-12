@@ -153,6 +153,9 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .quick-form .btn{flex:none;padding:12px 14px;white-space:nowrap;font-size:14px}
 }
 @media(max-width:400px){.quick-form{flex-direction:column}.quick-form .btn{width:100%}}
+.me{cursor:pointer;border-radius:14px;padding:6px;margin-left:-6px;transition:background .15s}
+.me:hover,.me:focus-visible{background:rgba(255,255,255,.04);outline:none}
+.me .more{color:#25d07a;font-weight:700}
 .svc{cursor:pointer;transition:border-color .15s,transform .15s}
 .svc:hover,.svc:focus-visible{border-color:rgba(37,208,122,.55);transform:translateY(-2px);outline:none}
 .svc-cta{display:block;margin-top:10px;color:#25d07a;font-weight:700;font-size:14px}
@@ -251,7 +254,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="me" style="display:flex;align-items:center;gap:14px;margin:14px 0 12px">
         <img src="master.jpg" alt="Мастер Артур" width="72" height="72" loading="eager" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid rgba(37,208,122,.6);flex:none">
-        <div class="sm"><b>Артур</b>, частный мастер<br><span class="muted">Приезжаю сам — без диспетчеров и посредников</span></div>
+        <div class="sm"><b>Артур</b>, частный мастер<br><span class="muted">Приезжаю сам — без диспетчеров и посредников</span><br><span class="more">Подробнее о мастере →</span></div>
       </div>
       <p class="areas">📍 <b>Весь Санкт-Петербург и Ленобласть</b></p>
 
@@ -699,7 +702,19 @@ document.addEventListener("click", function (e) {
 <script>
 // Глубина прокрутки: сообщаем Метрике, до какого блока дошёл человек (цели scroll_25 / 50 / 75 / 100)
 (function () {
-  // Карточки услуг кликабельны: ведут к форме и подставляют услугу в заявку
+  // Блок мастера в первом экране кликабелен: ведёт к разделу «Кто к вам приедет»
+(function () {
+  var me = document.querySelector(".me");
+  var target = document.getElementById("master");
+  if (!me || !target) return;
+  me.setAttribute("role", "link");
+  me.setAttribute("tabindex", "0");
+  function go() { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  me.addEventListener("click", go);
+  me.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+})();
+
+// Карточки услуг кликабельны: ведут к форме и подставляют услугу в заявку
 (function () {
   document.querySelectorAll(".svc").forEach(function (card) {
     var h = card.querySelector("h3");
