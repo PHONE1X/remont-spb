@@ -165,6 +165,10 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .shop-txt b{font-size:16px}
 .shop-txt p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:5px 0 8px}
 .shop-rating{font-weight:700;color:#25d07a}
+.master-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.master-cta .btn{width:auto;flex:1 1 220px;margin-top:0}
+.rating-line{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid rgba(255,176,32,.35);border-radius:999px;background:rgba(255,176,32,.08);color:#ffd27a;font-size:13.5px;font-weight:700;line-height:1.3}
+.rating-line:hover{background:rgba(255,176,32,.14)}
 @media(max-width:700px){.shop{grid-template-columns:1fr;gap:12px}.shop-imgs img{height:140px}}
 @media(max-width:400px){.quick-form{flex-direction:column}.quick-form .btn{width:100%}}
 .me{cursor:pointer;border-radius:14px;padding:6px;margin-left:-6px;transition:background .15s;text-decoration:none;color:inherit}
@@ -478,7 +482,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <p class="brands"><b>Ремонтирую:</b> ASUS, Acer, Lenovo, HP, Dell, MSI, Samsung, Huawei, Xiaomi, Toshiba, Sony, DEPO, iRU и другие.</p>
     <p class="brands"><b>Работаю с частными лицами, ИП и организациями:</b> договор, акт, счёт для бухгалтерии, оплата по безналу.</p>
     <p class="brands"><b>Гарантия на работу:</b> если что-то сломается по моей вине или я что-то недосмотрю — приеду и исправлю бесплатно.</p>
-    <div class="cta" style="margin-top:16px">
+    <div class="cta master-cta">
       <a class="btn main" href="tel:+79523658031">📞 Позвонить Артуру</a>
       <a class="btn ghost" href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D1%86%D0%B5%D0%BD%D0%B5" target="_blank" rel="noopener">💬 Написать в WhatsApp</a>
     </div>
@@ -501,7 +505,8 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div class="center">
       <h2>Отзывы</h2>
-      <p class="lead-c">Реальные отзывы клиентов мастерской на Бестужевской, 10 — <a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener" style="color:#ffd27a;font-weight:700">4,7 ★ · 39 отзывов на Яндекс Картах</a></p>
+      <p class="lead-c" style="margin-bottom:10px">Реальные отзывы клиентов мастерской на Бестужевской, 10</p>
+      <p style="margin:0 0 26px"><a class="rating-line" href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener">4,7 ★ · 39 отзывов на Яндекс Картах →</a></p>
     </div>
     <div class="rev">
       <div class="card">
