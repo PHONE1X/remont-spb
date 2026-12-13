@@ -3,6 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Emergency: callback forms paused while spam protection is being installed. -->
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
+<style>
+form{display:none!important}
+.emergency-contact{padding:16px;border:1px solid #1e2a38;border-radius:12px;margin:12px 0}
+.emergency-contact p{margin-bottom:10px}
+.emergency-contact a{display:inline-block;margin:4px 12px 4px 0}
+</style>
+<script>
+(function () {
+  document.addEventListener("submit", function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+  function replaceForms() {
+    document.querySelectorAll("form").forEach(function (form) {
+      if (form.dataset.contactPaused) return;
+      form.dataset.contactPaused = "1";
+      var box = document.createElement("div");
+      box.className = "emergency-contact";
+      box.innerHTML = '<p>Обратный звонок временно недоступен. Позвоните или напишите мастеру:</p><a class="btn main" href="tel:+79523658031">Позвонить: +7 952 365-80-31</a><a href="https://t.me/VoidSuperNova" target="_blank" rel="noopener">Telegram</a><a href="https://wa.me/79523658031" target="_blank" rel="noopener">WhatsApp</a>';
+      form.parentNode.insertBefore(box, form);
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    replaceForms();
+    new MutationObserver(replaceForms).observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
+<noscript><p>Обратный звонок временно недоступен. <a href="tel:+79523658031">Позвонить мастеру: +7 952 365-80-31</a></p></noscript>
 <link rel="canonical" href="https://remont-spb-master.ru/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ремонт ноутбуков и ПК в СПб — мастер за 1 час, диагностика 0 ₽">
