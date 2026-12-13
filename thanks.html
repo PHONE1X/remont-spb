@@ -35,6 +35,11 @@ p{color:var(--muted);font-size:16px;line-height:1.6}
   var hm = now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" });
   var until = new Date(now.getTime() + 15 * 60000).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Moscow" });
   el.textContent = "Заявка принята в " + hm + ". Перезвоню до " + until + " (ежедневно 09:00–21:00).";
+  try {
+    if (!/[?&](nocount|form-check)=1/.test(location.search)) {
+      localStorage.setItem("lead_last_at", String(Date.now()));
+    }
+  } catch (e) {}
 })();
 </script>
 <!-- Yandex.Metrika counter -->
@@ -48,10 +53,14 @@ var TEST = /[?&](nocount|form-check)=1/.test(location.search) || /form-check/.te
 if (!TEST) ym(114639802, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true});
 // цель «Заявка дошла»: сюда попадают только после того, как сервис форм принял заявку.
 // Отправляем с задержкой и на load — иначе переход со страницы «спасибо» обрывает запрос.
+var pending = 0;
+try { pending = +sessionStorage.getItem("lead_pending") || 0; } catch (e) {}
+var FRESH = pending > 0 && (Date.now() - pending < 10 * 60 * 1000);
 var leadSent = false;
 function leadGoal() {
-  if (TEST || leadSent) return; leadSent = true;
+  if (TEST || !FRESH || leadSent) return; leadSent = true;
   try { ym(114639802, "reachGoal", "lead_ok"); } catch (e) {}
+  try { sessionStorage.removeItem("lead_pending"); } catch (e) {}
 }
 setTimeout(leadGoal, 400);
 window.addEventListener("load", leadGoal);
