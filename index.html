@@ -318,7 +318,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p class="miniprice">Диагностика — <b>0 ₽</b> · Чистка — <b>от 990 ₽</b> · Windows — <b>от 790 ₽</b> · SSD — <b>от 650 ₽</b> · <a href="#ceny">все цены ↓</a></p>
       <div class="quick">
         <div class="quick-t">Оставьте номер — перезвоню за 15 минут</div>
-        <form action="https://formsubmit.co/3fd9c5fd913fc6ed7b4301824bb22790" method="POST" class="quick-form">
+        <form action="https://script.google.com/macros/s/AKfycbxvo6qGcf1s2AFY6V8HEJy92Jd-KaAPshEdKY5cwNUHZh_GNoi-o8VPjESRCbT2dkm4Jw/exec" method="POST" class="quick-form">
           <input type="hidden" name="_subject" value="Заявка с лендинга (мобильная, первый экран): ремонт ноутбука/ПК">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -381,7 +381,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <img src="master.jpg" alt="Мастер Артур" width="40" height="40">
         <div><b>Артур, частный мастер</b><span><a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener">4,7 ★ · 39 отзывов</a> · «Быстро, чётко, профессионально»</span></div>
       </div>
-      <form action="https://formsubmit.co/3fd9c5fd913fc6ed7b4301824bb22790" method="POST" id="leadform">
+      <form action="https://script.google.com/macros/s/AKfycbxvo6qGcf1s2AFY6V8HEJy92Jd-KaAPshEdKY5cwNUHZh_GNoi-o8VPjESRCbT2dkm4Jw/exec" method="POST" id="leadform">
         <input type="hidden" name="_subject" value="Заявка с лендинга: ремонт ноутбука/ПК">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -458,7 +458,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div class="price-cta">
         <div class="quick-t">Оставьте номер — перезвоню за 15 минут</div>
-        <form action="https://formsubmit.co/3fd9c5fd913fc6ed7b4301824bb22790" method="POST" class="quick-form">
+        <form action="https://script.google.com/macros/s/AKfycbxvo6qGcf1s2AFY6V8HEJy92Jd-KaAPshEdKY5cwNUHZh_GNoi-o8VPjESRCbT2dkm4Jw/exec" method="POST" class="quick-form">
           <input type="hidden" name="_subject" value="Заявка с лендинга (блок цен): ремонт ноутбука/ПК">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -718,7 +718,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="card">
       <h3>Оставьте заявку — перезвоню в течение 15 минут</h3>
       <p class="sub">Или позвоните: <a href="tel:+79523658031">+7 952 365-80-31</a></p>
-      <form action="https://formsubmit.co/3fd9c5fd913fc6ed7b4301824bb22790" method="POST">
+      <form action="https://script.google.com/macros/s/AKfycbxvo6qGcf1s2AFY6V8HEJy92Jd-KaAPshEdKY5cwNUHZh_GNoi-o8VPjESRCbT2dkm4Jw/exec" method="POST">
         <input type="hidden" name="_subject" value="Заявка с лендинга (низ): ремонт ноутбука/ПК">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
@@ -847,6 +847,9 @@ document.addEventListener("click", function (e) {
   telCheck(tel);
   if (!telOk(tel.value)) { e.preventDefault(); showTelHint(tel); }
 }, true);
+var clientIp = "";
+try { fetch("https://api.ipify.org?format=json").then(function (r) { return r.json(); }).then(function (j) { clientIp = (j && j.ip) || ""; }).catch(function () {}); } catch (e) {}
+var LEAD_SECRET = "2eb7f4dfa321cc0160f52e20f4d57099";
 document.addEventListener("submit", function (e) {
   var f = e.target, b = f.querySelector('button[type="submit"]');
   var tel = f.querySelector('input[type="tel"]');
@@ -854,10 +857,8 @@ document.addEventListener("submit", function (e) {
     telCheck(tel);
     if (!telOk(tel.value)) { e.preventDefault(); showTelHint(tel); return; }
   }
-  // honeypot: если скрытое поле заполнено — это бот
   var honey = f.querySelector('input[name="_honey"]');
   if (honey && honey.value) { e.preventDefault(); return; }
-  // кулдаун от случайных повторных отправок (сбрасывается на «Спасибо»)
   try {
     var last = +localStorage.getItem("lead_last_at") || 0;
     if (Date.now() - last < 10 * 60 * 1000) {
@@ -866,9 +867,6 @@ document.addEventListener("submit", function (e) {
       return;
     }
   } catch (err) {}
-  e.preventDefault();
-  if (f.dataset.sent) return;
-  f.dataset.sent = "1";
   function setHidden(name, val) {
     var i = f.querySelector('input[name="' + name + '"]');
     if (!i) { i = document.createElement("input"); i.type = "hidden"; i.name = name; f.appendChild(i); }
@@ -883,26 +881,19 @@ document.addEventListener("submit", function (e) {
   setHidden("form_ts", String(Date.now()));
   setHidden("lid", Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
   setHidden("page", location.href);
+  setHidden("ua", navigator.userAgent);
+  setHidden("client_ip", clientIp);
+  setHidden("secret", LEAD_SECRET);
+  setHidden("nocount", /[?&]nocount=1/.test(location.search) ? "1" : "");
+  var nameEl = f.querySelector('[name="Имя"]');
+  var phoneEl = f.querySelector('input[type="tel"]');
+  var problemEl = f.querySelector('[name="Что случилось"]') || f.querySelector('[name="Проблема"]');
+  setHidden("name", nameEl ? nameEl.value : "");
+  setHidden("phone", phoneEl ? phoneEl.value : "");
+  setHidden("problem", problemEl ? problemEl.value : "");
   try { sessionStorage.setItem("lead_pending", String(Date.now())); } catch (err) {}
   if (b) { b.disabled = true; b.textContent = "Отправляю…"; }
-  var fd = new FormData(f);
-  var ajax = f.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
-  fetch(ajax, { method: "POST", body: new URLSearchParams(fd), headers: { Accept: "application/json" } })
-    .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
-    .then(function (j) {
-      if (j && (j.success === "true" || j.success === true)) {
-        location.href = "/thanks.html" + (/[?&]nocount=1/.test(location.search) ? "?nocount=1" : "");
-        return;
-      }
-      throw new Error("submit failed");
-    })
-    .catch(function () {
-      // запасной путь: обычная отправка формы (без AJAX)
-      try { f.submit(); } catch (err) {
-        if (b) { b.disabled = false; b.textContent = "Перезвоните мне"; }
-        slowBox("Не получилось отправить заявку", "Пожалуйста, позвоните мастеру — отвечу сам, без диспетчеров:");
-      }
-    });
+  // дальше — обычная отправка на Apps Script: он проверит лимит по IP и переведёт на «Спасибо»
 }, true);
 </script>
 <script>
@@ -934,7 +925,7 @@ document.addEventListener("click", function (e) {
     var wrap = document.createElement("div");
     wrap.className = "svc-form";
     var form = document.createElement("form");
-    form.action = "https://formsubmit.co/3fd9c5fd913fc6ed7b4301824bb22790";
+    form.action = "https://script.google.com/macros/s/AKfycbxvo6qGcf1s2AFY6V8HEJy92Jd-KaAPshEdKY5cwNUHZh_GNoi-o8VPjESRCbT2dkm4Jw/exec";
     form.method = "POST";
     function hidden(name, value) {
       var i = document.createElement("input");
