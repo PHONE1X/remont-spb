@@ -48,7 +48,9 @@ p{color:var(--muted);font-size:15px;line-height:1.5;text-wrap:pretty}
     el.textContent = "Перезвоню в течение 15 минут, до " + time.format(now.getTime() + 15 * 60000) + ".";
   }
   try {
-    if (!/[?&](nocount|form-check)=1/.test(location.search)) {
+    // Ставим 10-минутную отметку ТОЛЬКО после настоящей заявки (со шлюза с lead=1),
+    // а не при любом открытии/обновлении страницы «Спасибо».
+    if (/[?&]lead=1/.test(location.search) && !/[?&](nocount|form-check)=1/.test(location.search)) {
       localStorage.setItem("lead_last_at", String(Date.now()));
     }
   } catch (e) {}
@@ -71,6 +73,7 @@ var FRESH = /[?&]lead=1/.test(location.search) || (pending > 0 && (Date.now() - 
 var leadSent = false;
 function leadGoal() {
   if (TEST || !FRESH || leadSent) return; leadSent = true;
+  try { if (sessionStorage.getItem("lead_ok_sent") === "1") return; sessionStorage.setItem("lead_ok_sent", "1"); } catch (e) {}
   try { ym(114639802, "reachGoal", "lead_ok"); } catch (e) {}
   try { sessionStorage.removeItem("lead_pending"); } catch (e) {}
 }

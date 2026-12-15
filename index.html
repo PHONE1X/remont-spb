@@ -864,33 +864,71 @@ document.querySelectorAll('input[type="tel"]').forEach(function (el) {
   el.setAttribute("autocomplete", "tel");
   el.addEventListener("invalid", function () { telCheck(el); });
 });
-// Липкая кнопка «Отправить»: появляется, как только в поле телефона валидный номер.
+// Липкая кнопка «Отправить заявку»: только на мобильном, когда телефон в активной форме валиден,
+// а собственная кнопка формы вне экрана. Привязана строго к той форме, в которой сейчас работает человек.
 (function () {
   var bar = document.getElementById("sendbar"), btn = document.getElementById("sendbtn");
   if (!bar || !btn) return;
-  var form = null, hide = function () { form = null; bar.classList.remove("on"); document.body.classList.remove("sendbar-on"); };
-  function refresh(el) {
-    var f = el && el.form;
-    if (f && telOk(el.value)) { form = f; bar.classList.add("on"); document.body.classList.add("sendbar-on"); }
-    else if (form && !telOk((form.querySelector('input[type="tel"]') || {}).value || "")) hide();
+  var active = null, pending = false, ownVisible = false, io = null;
+  function telOf(f) { return f ? f.querySelector('input[type="tel"]') : null; }
+  function isValid(f) { var t = telOf(f); return !!(f && f.isConnected && t && telOk(t.value)); }
+  function hide() { bar.classList.remove("on"); document.body.classList.remove("sendbar-on"); }
+  function reset() { active = null; ownVisible = false; if (io) { io.disconnect(); io = null; } hide(); }
+  function ownBtnVisible(f) {
+    var b = f && f.querySelector('button[type="submit"]');
+    if (!b) return false;
+    var r = b.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
+    return r.width > 0 && r.bottom > 0 && r.top < h;
   }
-  document.addEventListener("input", function (e) { if (e.target && e.target.type === "tel") refresh(e.target); }, true);
-  document.addEventListener("focusin", function (e) { if (e.target && e.target.type === "tel") refresh(e.target); });
+  function update() {
+    if (pending) return;
+    if (!isValid(active)) { hide(); return; }
+    if (window.innerWidth > 820 || ownVisible || ownBtnVisible(active)) { hide(); return; }
+    bar.classList.add("on"); document.body.classList.add("sendbar-on");
+  }
+  function bind(f) {
+    if (f === active) { update(); return; }
+    active = f;
+    if (io) { io.disconnect(); io = null; }
+    ownVisible = false;
+    if (f && "IntersectionObserver" in window) {
+      var sb = f.querySelector('button[type="submit"]');
+      if (sb) {
+        io = new IntersectionObserver(function (es) { ownVisible = es[0].isIntersecting; update(); }, { threshold: 0.01 });
+        io.observe(sb);
+      }
+    }
+    update();
+  }
+  window.__leadReset = reset;
+  function fromEvent(e) { var f = e.target && e.target.form; return f && telOf(f) ? f : null; }
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.type === "tel") { bind(e.target.form); return; }
+    var f = fromEvent(e); if (f && f !== active) bind(f);
+  }, true);
+  document.addEventListener("focusin", function (e) { var f = fromEvent(e); if (f && f !== active) bind(f); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && e.target && e.target.type === "tel" && e.target.form) { e.preventDefault(); e.target.form.requestSubmit(); }
+    if (e.key === "Enter" && e.target && e.target.type === "tel" && e.target.form && isValid(e.target.form)) { e.preventDefault(); e.target.form.requestSubmit(); }
   });
+  document.addEventListener("submit", function (e) {
+    if (e.target !== active) return;
+    pending = true; hide(); btn.disabled = true; btn.textContent = "Отправляю…";
+    setTimeout(function () { if (e.defaultPrevented) { pending = false; btn.disabled = false; btn.textContent = "Отправить заявку"; update(); } }, 0);
+  }, true);
   btn.addEventListener("click", function () {
-    if (!form) return;
-    btn.disabled = true; btn.textContent = "Отправляю…";
-    try { form.requestSubmit(); } catch (err) { form.submit(); }
-    setTimeout(function () { btn.disabled = false; btn.textContent = "Отправить заявку"; }, 8000);
+    if (pending || !isValid(active)) { reset(); return; }
+    try { active.requestSubmit(); } catch (err) { active.submit(); }
   });
+  window.addEventListener("resize", update);
+  window.addEventListener("scroll", update, { passive: true });
   window.addEventListener("pagehide", hide);
 })();
 function slowBox(title, text) {
   var d = document.getElementById("slowbox");
   if (!d) { d = document.createElement("div"); d.id = "slowbox"; document.body.appendChild(d); }
-  d.innerHTML = '<div class="slowcard"><b>' + title + '</b><p>' + text + '</p><a class="btn main" href="tel:+79523658031">📞 +7 952 365-80-31</a></div>';
+  d.innerHTML = '<div class="slowcard"><b>' + title + '</b><p>' + text + '</p><a class="btn main" href="tel:+79523658031">📞 +7 952 365-80-31</a><button type="button" class="btn ghost" id="slowclose" style="width:100%;margin-top:10px">Понятно, закрыть</button></div>';
+  var c = document.getElementById("slowclose");
+  if (c) c.addEventListener("click", function () { d.remove(); });
 }
 // Отправка заявки: ждём подтверждения от сервиса форм и только потом открываем «Спасибо»
 // (там цель Метрики lead_ok — оплата только за дошедшие заявки). Если сервис медлит — предлагаем позвонить.
@@ -1055,6 +1093,7 @@ document.addEventListener("click", function (e) {
     if (open && (!same || !show)) {
       setExpanded(open.parentElement, false);
       open.remove();
+      if (window.__leadReset) window.__leadReset();
     }
     chips.forEach(function (c) { c.classList.toggle("is-active", c === chip); });
     if (!show) return;
