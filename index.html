@@ -305,6 +305,29 @@ body.sendbar-on .float{display:none}
   .quick{margin-top:12px;padding:10px}
   .quick-t{font-size:14px;margin-bottom:7px}
 }
+/* ПК: окно звонка вместо мёртвого tel:; телефон: плашка после возврата из звонилки */
+#telmodal{position:fixed;inset:0;z-index:95;background:rgba(5,8,12,.78);display:none;place-items:center;padding:18px}
+#telmodal.on{display:grid}
+#telmodal .tcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:400px;width:100%;position:relative;text-align:center}
+#telmodal h3{font-size:20px;margin-bottom:6px}
+#telmodal .tsub{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:8px}
+#telmodal .tnumber{font-size:26px;font-weight:800;color:#fff;letter-spacing:.01em;margin:4px 0 8px}
+#telmodal .trow{display:flex;gap:8px;margin:8px 0}
+#telmodal .trow .btn{flex:1;width:auto;margin:0;padding:12px 13px;font-size:14px}
+#telmodal .field{margin:10px 0 8px;text-align:left}
+#telmodal .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+#telmodal .field input{width:100%;background:#0d131b;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px 14px;font-size:16px;font-family:inherit;outline:none}
+#telmodal .card-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
+#telmodal .tclose{position:absolute;right:10px;top:8px;background:transparent;border:0;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
+#telmodal .btn.copy{padding:12px 14px;font-size:14px}
+.telhelp{position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:80;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:none}
+.telhelp.on{display:block;animation:sendbarIn .18s ease-out}
+.telhelp b{font-size:14.5px;display:block;margin-bottom:4px;padding-right:22px}
+.telhelp p{font-size:13px;color:var(--muted);margin-bottom:9px;line-height:1.4}
+.telhelp .trow{display:flex;gap:8px}
+.telhelp .trow .btn{flex:1;padding:11px 9px;font-size:13px;width:auto;margin:0;min-height:42px}
+.telhelp .tx{position:absolute;top:6px;right:8px;background:transparent;border:0;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px;cursor:pointer}
+@media(min-width:861px){.telhelp{display:none!important}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
@@ -809,6 +832,40 @@ body.sendbar-on .float{display:none}
 <div class="sendbar" id="sendbar" role="region" aria-label="Отправка заявки"><button type="button" class="btn main" id="sendbtn">Отправить заявку</button></div>
 <div class="float"><a class="btn main call" href="tel:+79523658031">📞 Позвонить</a><a class="btn ghost" href="https://wa.me/79523658031" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn ghost" href="https://t.me/VoidSuperNova" target="_blank" rel="noopener">✈️ Telegram</a></div>
 
+<div id="telmodal" role="dialog" aria-modal="true" aria-labelledby="telmodalTitle">
+  <div class="tcard">
+    <button type="button" class="tclose" id="telmodalClose" aria-label="Закрыть">×</button>
+    <h3 id="telmodalTitle">Позвонить Артуру</h3>
+    <p class="tsub">На компьютере звонок по ссылке не откроется. Оставьте номер — перезвоню за 15 минут в рабочее время (09:00–21:00).</p>
+    <div class="tnumber" id="telmodalNum">+7 952 365-80-31</div>
+    <div class="trow"><button type="button" class="btn ghost copy" id="telmodalCopy">Скопировать номер</button></div>
+    <form action="https://script.google.com/macros/s/AKfycbz0hF2FH1Zg6RiwxNvn_q80ziJ4K-MoEXolpvaweCXbJ8IvChJ54m5gOu44W2UOsden2w/exec" method="POST" id="telmodalForm">
+      <input type="hidden" name="_subject" value="Заявка с лендинга (ПК-окно звонка): ремонт ноутбука/ПК">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
+      <input type="text" name="_honey" style="display:none">
+      <input type="hidden" name="Услуга" value="">
+      <div class="field">
+        <label for="tmTel">Телефон</label>
+        <input id="tmTel" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер целиком: 10–12 цифр" required autocomplete="tel" inputmode="tel">
+      </div>
+      <button class="btn main" type="submit" style="width:100%">Перезвоните мне</button>
+    </form>
+    <p class="card-note">Или напишите в <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0" target="_blank" rel="noopener">WhatsApp</a> или <a href="https://t.me/VoidSuperNova" target="_blank" rel="noopener">Telegram</a>.</p>
+  </div>
+</div>
+
+<div class="telhelp" id="telhelp" role="region" aria-label="Не дозвонились?">
+  <button type="button" class="tx" id="telhelpClose" aria-label="Закрыть">×</button>
+  <b>Не дозвонились?</b>
+  <p>Напишите в WhatsApp — отвечу за пару минут. Или оставьте номер, перезвоню.</p>
+  <div class="trow">
+    <a class="btn main" href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D0%B5%20%D0%B4%D0%BE%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D0%BB%D1%81%D1%8F%20%D0%BF%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D1%83%2C%20%D0%BD%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82" target="_blank" rel="noopener">Написать в WhatsApp</a>
+    <button type="button" class="btn ghost" id="telhelpCb">Перезвоните мне</button>
+  </div>
+</div>
+
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Частный мастер Артур — ремонт ноутбуков и ПК","description":"Ремонт ноутбуков, компьютеров и моноблоков с выездом на дом по Санкт-Петербургу и ближайшим районам Ленинградской области. Частный мастер, опыт больше 10 лет.","url":"https://remont-spb-master.ru/","telephone":"+7-952-365-80-31","sameAs":["https://t.me/VoidSuperNova","https://wa.me/79523658031"],"priceRange":"от 650 ₽","areaServed":[{"@type":"City","name":"Санкт-Петербург"},{"@type":"AdministrativeArea","name":"Ленинградская область"}],"address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","addressCountry":"RU"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"21:00"}],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Чистка ноутбука от пыли и замена термопасты"},"price":"990","priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Установка Windows"},"price":"790","priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Замена матрицы ноутбука"},"price":"1890","priceCurrency":"RUB"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Замена SSD с переносом системы"},"price":"650","priceCurrency":"RUB"}]}
 </script>
@@ -1168,6 +1225,119 @@ document.addEventListener("click", function (e) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
     else init();
   })();
+})();
+</script>
+<script>
+// ПК: клик по номеру открывает окно с копированием/формой вместо мёртвого tel:.
+// Телефон: после возврата из звонилки — плашка «Не дозвонились?».
+// Плюс события для Метрики: wa_click, tg_click, price_anchor, form_start, form_submit, tel_*.
+(function () {
+  var PHONE = "+79523658031";
+  function goal(name) {
+    try { if (window.ym) window.ym(114639802, "reachGoal", name); } catch (e) {}
+  }
+  function isDesktop() {
+    try { return !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches); } catch (e) { return window.innerWidth > 860; }
+  }
+  var modal = document.getElementById("telmodal");
+  var help = document.getElementById("telhelp");
+  var lastFocus = null;
+  function openModal(from) {
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.classList.add("on");
+    try { document.body.style.overflow = "hidden"; } catch (e) {}
+    if (from === "desktop") goal("tel_desktop_modal");
+    if (from === "help") goal("telhelp_callback");
+    var inp = document.getElementById("tmTel");
+    if (inp) setTimeout(function () {
+      try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (_) {} }
+    }, 80);
+  }
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove("on");
+    try { document.body.style.overflow = ""; } catch (e) {}
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  if (modal) {
+    var mc = document.getElementById("telmodalClose");
+    if (mc) mc.addEventListener("click", closeModal);
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("on")) closeModal(); });
+    var copyBtn = document.getElementById("telmodalCopy");
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      goal("telcopy");
+      function done() {
+        copyBtn.textContent = "Номер скопирован ✓";
+        setTimeout(function () { copyBtn.textContent = "Скопировать номер"; }, 1800);
+      }
+      function fallback() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = PHONE; ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+        } catch (e) {}
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PHONE).then(done, fallback);
+        else fallback();
+      } catch (e) { fallback(); }
+    });
+  }
+  var helpTimer = null;
+  function hideHelp() { if (help) help.classList.remove("on"); }
+  function showHelp() {
+    if (!help || isDesktop()) return;
+    help.classList.add("on");
+    goal("tel_return");
+    clearTimeout(helpTimer);
+    helpTimer = setTimeout(hideHelp, 30000);
+  }
+  if (help) {
+    var hc = document.getElementById("telhelpClose"); if (hc) hc.addEventListener("click", hideHelp);
+    var hb = document.getElementById("telhelpCb"); if (hb) hb.addEventListener("click", function () { hideHelp(); openModal("help"); });
+  }
+  var formStarted = false;
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var tel = t.closest('a[href^="tel:"]');
+    if (tel) {
+      if (isDesktop()) {
+        e.preventDefault();
+        openModal("desktop");
+      } else {
+        try { sessionStorage.setItem("tel_tap_at", String(Date.now())); } catch (err) {}
+      }
+      return;
+    }
+    if (t.closest('a[href*="wa.me"]')) goal("wa_click");
+    if (t.closest('a[href*="t.me/"]')) goal("tg_click");
+    if (t.closest('a[href="#ceny"]')) goal("price_anchor");
+  }, true);
+  document.addEventListener("focusin", function (e) {
+    if (formStarted) return;
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) {
+      formStarted = true;
+      goal("form_start");
+    }
+  });
+  document.addEventListener("submit", function (e) {
+    if (e.target && e.target.querySelector && e.target.querySelector('input[type="tel"]')) goal("form_submit");
+  }, true);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState !== "visible" || isDesktop()) return;
+    var at = 0;
+    try { at = +sessionStorage.getItem("tel_tap_at") || 0; } catch (e) {}
+    if (!at) return;
+    var dt = Date.now() - at;
+    if (dt > 1800 && dt < 300000) {
+      try { sessionStorage.removeItem("tel_tap_at"); sessionStorage.setItem("telhelp_shown", "1"); } catch (e) {}
+      showHelp();
+    }
+  });
 })();
 </script>
 </body>
