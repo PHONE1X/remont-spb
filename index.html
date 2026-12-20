@@ -919,9 +919,15 @@ function telNorm(s) {
   if (d.length === 10 && (d[0] === "9" || d.indexOf("812") === 0)) return "7" + d;
   return "";
 }
-function telOk(s) { return !!telNorm(s); }
+// Свои номера (мастера) в заявке не принимаем — иначе заявка без клиента.
+var OWN_PHONES = { "79311193203": 1, "79523658031": 1 };
+function telIsOwn(s) { return !!OWN_PHONES[telNorm(s)]; }
+function telOk(s) { var n = telNorm(s); return !!n && !OWN_PHONES[n]; }
 function telCheck(el) {
-  el.setCustomValidity(telOk(el.value) ? "" : "Укажите номер полностью: например +7 921 123-45-67 (11 цифр)");
+  var n = telNorm(el.value);
+  var msg = !n ? "Укажите номер полностью: например +7 921 123-45-67 (11 цифр)"
+          : (OWN_PHONES[n] ? "Это телефон мастера — укажите свой номер для связи" : "");
+  el.setCustomValidity(msg);
 }
 document.addEventListener("input", function (e) {
   if (e.target && e.target.type === "tel") {
@@ -1014,7 +1020,9 @@ function showTelHint(tel) {
     hint.setAttribute("role", "alert");
     tel.after(hint);
   }
-  hint.textContent = "Укажите номер полностью: +7 921 123-45-67 — перезвоню и всё уточню";
+  hint.textContent = telIsOwn(tel.value)
+    ? "Это телефон мастера — укажите свой номер для связи"
+    : "Укажите номер полностью: +7 921 123-45-67 — перезвоню и всё уточню";
   tel.classList.add("tel-bad");
   tel.focus({ preventScroll: true });
   tel.scrollIntoView({ block: "center" });
