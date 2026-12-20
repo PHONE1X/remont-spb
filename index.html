@@ -426,7 +426,7 @@ body.sendbar-on .float{display:none}
         <input type="hidden" name="Услуга" value="">
         <div class="field">
           <label for="t">Телефон</label>
-          <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер целиком: 10–12 цифр" required autocomplete="tel" inputmode="tel">
+          <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel">
         </div>
         <div class="field">
           <label for="what">Услуга или проблема (необязательно)</label>
@@ -801,7 +801,7 @@ body.sendbar-on .float{display:none}
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
         <input type="text" name="_honey" style="display:none">
-        <div class="field"><label for="t2">Телефон</label><input id="t2" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" title="Введите номер целиком: 10–12 цифр" required autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><label for="t2">Телефон</label><input id="t2" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel"></div>
         <div class="field"><label for="n2">Имя <span class="muted">(необязательно)</span></label><input id="n2" name="Имя" type="text" placeholder="Как к вам обращаться"></div>
         <div class="field"><label for="d2">Описание (необязательно)</label><textarea id="d2" name="Проблема" placeholder="Модель техники и что нужно сделать"></textarea></div>
         <button class="btn main" type="submit">Перезвоните мне</button>
@@ -848,7 +848,7 @@ body.sendbar-on .float{display:none}
       <input type="hidden" name="Услуга" value="">
       <div class="field">
         <label for="tmTel">Телефон</label>
-        <input id="tmTel" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер целиком: 10–12 цифр" required autocomplete="tel" inputmode="tel">
+        <input id="tmTel" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel">
       </div>
       <button class="btn main" type="submit" style="width:100%">Перезвоните мне</button>
     </form>
@@ -911,9 +911,17 @@ if (!/[?&](nocount|form-check)=1/.test(location.search)) {
 <script>
 // Форма: номер проверяется до отправки, иначе не будет оплаченной «пустой» заявки (цель Метрики «Отправка формы»)
 function telDigits(s) { return String(s || "").replace(/\D/g, ""); }
-function telOk(s) { var d = telDigits(s); return d.length >= 10 && d.length <= 12; }
+// Полный российский номер: 11 цифр с 7/8 или 10 цифр с 9 (мобильный) / 812 (СПб).
+// Неполный номер вида +7925664781 (10 цифр с 7) не принимаем.
+function telNorm(s) {
+  var d = telDigits(s);
+  if (d.length === 11 && (d[0] === "7" || d[0] === "8")) return "7" + d.slice(1);
+  if (d.length === 10 && (d[0] === "9" || d.indexOf("812") === 0)) return "7" + d;
+  return "";
+}
+function telOk(s) { return !!telNorm(s); }
 function telCheck(el) {
-  el.setCustomValidity(telOk(el.value) ? "" : "Без телефона заявку не примем: укажите номер целиком, например +7 921 123-45-67");
+  el.setCustomValidity(telOk(el.value) ? "" : "Укажите номер полностью: например +7 921 123-45-67 (11 цифр)");
 }
 document.addEventListener("input", function (e) {
   if (e.target && e.target.type === "tel") {
@@ -1006,7 +1014,7 @@ function showTelHint(tel) {
     hint.setAttribute("role", "alert");
     tel.after(hint);
   }
-  hint.textContent = "Введите номер целиком — перезвоню и всё уточню";
+  hint.textContent = "Укажите номер полностью: +7 921 123-45-67 — перезвоню и всё уточню";
   tel.classList.add("tel-bad");
   tel.focus({ preventScroll: true });
   tel.scrollIntoView({ block: "center" });
@@ -1063,7 +1071,7 @@ document.addEventListener("submit", function (e) {
   var phoneEl = f.querySelector('input[type="tel"]');
   var problemEl = f.querySelector('[name="Что случилось"]') || f.querySelector('[name="Проблема"]');
   setHidden("name", nameEl ? nameEl.value : "");
-  setHidden("phone", phoneEl ? phoneEl.value : "");
+  setHidden("phone", phoneEl ? (telNorm(phoneEl.value) ? "+" + telNorm(phoneEl.value) : phoneEl.value) : "");
   // Шлюзу нужно описание от 3 символов; для клиента достаточно телефона.
   var problem = problemEl ? problemEl.value.trim() : "";
   setHidden("problem", problem.length >= 3 ? problem : "Уточню по телефону" + (problem ? ": " + problem : ""));
