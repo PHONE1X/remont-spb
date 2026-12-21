@@ -58,23 +58,30 @@ header{position:sticky;top:0;z-index:50;background:rgba(11,15,20,.92);backdrop-f
 .hd small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:2px}
 
 /* hero */
-.hero{padding:42px 0 38px;background:radial-gradient(1000px 460px at 18% -10%,rgba(62,166,255,.16),transparent 65%)}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:40px;align-items:start}
+.hero{padding:34px 0 30px;background:radial-gradient(1000px 460px at 18% -10%,rgba(62,166,255,.16),transparent 65%)}
 .area{display:flex;align-items:center;gap:6px;color:#a6d6ff;font-size:15px;font-weight:600;margin-bottom:12px}
-.rates{display:grid;gap:8px;margin:22px 0;font-size:17px}
-.rates div{display:flex;align-items:baseline;gap:8px}
-.rates div:before{content:"";border-bottom:1px dotted #476078;flex:1;order:1}
-.rates dd{order:2;color:var(--acc2);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.lead{font-size:17px;line-height:1.5;color:#c3d2e4;margin-bottom:18px;max-width:51ch}
-.hero-sc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.hero-sc a{display:inline-block;padding:7px 11px;border:1px solid var(--line);border-radius:99px;color:#c3d2e4;text-decoration:none;font-size:13.5px;line-height:1.25;background:rgba(255,255,255,.02)}
+.lead{font-size:17px;line-height:1.5;color:#c3d2e4;margin:14px 0 16px;max-width:74ch}
+.hero-free{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:0 0 16px;font-size:15px;color:#c3d2e4}
+.hero-free b{color:#25d07a;font-weight:800}
+.hero-free a{color:#ffd27a;font-weight:700}
+.hero-sc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px}
+.hero-sc a{display:inline-block;padding:8px 13px;border:1px solid var(--line);border-radius:99px;color:#dfe9f5;text-decoration:none;font-size:14px;line-height:1.25;background:rgba(255,255,255,.03);transition:border-color .15s,color .15s}
 .hero-sc a:hover,.hero-sc a:focus{border-color:var(--acc);color:#fff}
-.call-row{display:flex;gap:10px}
-.call-row .main{flex:1}
-.service-intro{font-size:15px;line-height:1.5;color:#c3d2e4;margin:20px 0 14px}
-.service-intro a{white-space:nowrap}
-.byline{font-size:14px;color:var(--muted);margin-top:12px}
-.byline a{color:#ffd27a;font-weight:700}
+.call-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.call-row .main{flex:1 1 320px}
+.call-main span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+.call-main small{font-size:13.5px;font-weight:700;opacity:.9;letter-spacing:.01em}
+.copy-btn{padding:12px 16px;font-size:14px;flex:0 0 auto}
+.copy-note{display:none;margin:8px 0 0;font-size:13.5px;color:#25d07a;font-weight:700}
+.copy-note.on{display:block}
+.hero-msgr{margin-top:2px}
+.hero-msgr .btn.msg{padding:9px 13px;font-size:13px}
+/* главная форма под первым экраном */
+.lead-sec{padding:0 0 34px;border-top:0}
+.lead-card{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:24px;align-items:start;border-color:rgba(37,208,122,.28);background:linear-gradient(135deg,rgba(37,208,122,.05),var(--panel) 45%)}
+.lead-card h2{font-size:clamp(20px,2.35vw,28px);margin-bottom:8px}
+.lead-card .sub{margin-bottom:14px}
+.lead-card .form-trust{margin:0 0 10px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 24px;border-radius:12px;font:800 16px/1.3 var(--font);border:0;cursor:pointer;transition:.15s;text-align:center}
 .btn.main{background:linear-gradient(135deg,#2bd67b,#1aa860);color:#04120a}
@@ -161,25 +168,13 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 #slowbox p{color:var(--muted);margin:10px 0 16px;line-height:1.55}
 #slowbox .btn{width:100%}
 
-.quick{display:none}
-.quick-t{font-size:15px;line-height:1.4;font-weight:700;margin-bottom:10px}
-.quick-form{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.quick-form input[type=tel],.quick-form select{width:100%;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f1620;color:var(--text);font:16px var(--font)}
-.quick-form .btn{padding:13px 14px;font-size:15px}
-@media(max-width:860px){
-  .quick{display:block;margin:18px 0 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-  #uslugi #zayavka{margin:24px auto 0;max-width:540px}
-}
-.quick-alt{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
-.quick-alt a{color:#25d07a;font-weight:600}
+.price-cta-title{font-size:15px;line-height:1.4;font-weight:700;margin-bottom:10px}
 .form-trust{display:flex;align-items:center;gap:9px;margin:10px 0 12px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
 .form-trust img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid rgba(37,208,122,.5);flex:none}
 .form-trust b{display:block;font-size:13.5px}
 .form-trust span{display:block;font-size:11.8px;color:var(--muted);line-height:1.35}
 .form-trust a{color:#ffd27a;font-weight:700}
 .form-note{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
-.send-status{margin:8px 0 0;font-size:12.5px;color:#ffd27a;line-height:1.45}
-.send-status a{color:#25d07a;font-weight:700;text-decoration:underline}
 .shop{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
 .shop-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .shop-imgs img{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
@@ -191,34 +186,22 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .rating-line{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid rgba(255,176,32,.35);border-radius:999px;background:rgba(255,176,32,.08);color:#ffd27a;font-size:13.5px;font-weight:700;line-height:1.3}
 .rating-line:hover{background:rgba(255,176,32,.14)}
 @media(max-width:700px){.shop{grid-template-columns:1fr;gap:12px}.shop-imgs img{height:140px}}
-.svc{cursor:pointer;transition:border-color .15s,transform .15s}
-.svc:hover,.svc:focus-within{border-color:rgba(37,208,122,.55)}
-.svc-cta{display:block;margin-top:10px;color:#25d07a;font:700 14px/1.4 var(--font);border:0;background:none;cursor:pointer;text-align:left}
-.svc-form{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
-.svc-form form{display:flex;flex-direction:column;gap:8px}
-.svc-form input[type=tel]{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1620;color:#eaf3ff;font-size:16px}
-.svc-form .btn{width:100%}
-.svc-form .policy{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
-.svc-alt{margin:0;font-size:12.5px;color:var(--muted);line-height:1.45}
-.svc-alt a{color:#25d07a;font-weight:600}
+.svc-links{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);font-size:14px;font-weight:700;line-height:1.3}
+.svc-links a{display:inline-flex;align-items:center;gap:5px}
+.svc-links .svc-call{color:#25d07a}
+.svc-links .svc-call:hover{text-decoration:underline}
+.svc-links .svc-more{color:var(--acc)}
+.svc-links .svc-more:hover{text-decoration:underline}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600;font-family:inherit;line-height:1.2}
-.chips-faults .chip{cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s,transform .15s}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:rgba(37,208,122,.08);border:1px solid rgba(37,208,122,.28);color:#cfe3f5;font-size:13.5px;font-weight:600;font-family:inherit;line-height:1.2;text-decoration:none}
+.chips-faults{justify-content:center;margin:10px 0 22px}
+.chips-faults .chip{transition:background .15s,border-color .15s,transform .15s}
 .chips-faults .chip:hover,.chips-faults .chip:focus-visible{background:rgba(37,208,122,.17);border-color:rgba(37,208,122,.6);transform:translateY(-1px);outline:none}
 .chips-faults .chip:active{transform:translateY(0)}
-.chips-faults .chip.is-active{background:rgba(37,208,122,.22);border-color:#25d07a;color:#fff}
-.chips-faults{justify-content:center;margin:10px 0 22px}
-.svc.flash{border-color:rgba(37,208,122,.7);box-shadow:0 0 0 3px rgba(37,208,122,.16)}
 @media(max-width:430px){.chip{font-size:11.8px;padding:7px 10px;gap:5px}.chip b{white-space:nowrap}.chips-faults{margin:8px 0 18px}}
 .chip b{color:#fff}
-.bigtel{display:block;font-size:26px;font-weight:800;color:#fff;text-decoration:none;letter-spacing:.01em}
-.float .btn.call{flex:2.6;font-weight:800}
-.float .btn.ghost{flex:1;font-size:12.5px;opacity:.9}
-.sendbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(11,15,20,.88),#0b0f14 45%);border-top:1px solid var(--line)}
-.sendbar.on{display:block;animation:sendbarIn .18s ease-out}
-.sendbar .btn{width:100%;padding:14px 10px;font-size:16px;min-height:50px}
-body.sendbar-on .float{display:none}
-@keyframes sendbarIn{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.float .btn.call{flex:1.3;font-weight:800}
+.float .btn.ghost{flex:1;font-size:12.5px;opacity:.92}
 .price{width:100%;border-collapse:collapse;margin-top:6px;font-size:15px}
 .price th,.price td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .price th{color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
@@ -238,8 +221,7 @@ body.sendbar-on .float{display:none}
 .tel-hint{margin:6px 0 0;font-size:13px;color:#ff7b72;line-height:1.4}
 .tel-bad{border-color:#ff7b72 !important}
 .price-cta{margin-top:18px;padding:16px;border-radius:16px;background:rgba(37,208,122,.06);border:1px solid rgba(37,208,122,.25)}
-.price-cta .quick-t{margin-bottom:10px}
-.price-cta .quick-form{gap:10px}
+.price-cta .price-cta-title{margin-bottom:10px}
 .price-cta-note{margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
 .price-cta-note a{color:#25d07a}
 .brands{margin-top:16px;color:var(--muted);font-size:14px;line-height:1.7}
@@ -261,18 +243,25 @@ body.sendbar-on .float{display:none}
 
 @media(max-width:860px){
   html{scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-  .hero .grid{grid-template-columns:minmax(0,1fr);max-width:580px;gap:26px}
-  .hero{padding:22px 0 26px}
+  .hero{padding:18px 0 22px}
   h1{font-size:clamp(24px,6.85vw,38px)}
   .area{font-size:14px;margin-bottom:9px}
-  .rates{font-size:15px;gap:5px;margin:15px 0 12px}
-  .lead{font-size:15px;margin-bottom:15px}
+  .lead{font-size:15px;margin:10px 0 12px}
+  .hero-free{font-size:14px;margin-bottom:12px}
+  .hero-sc{margin:12px 0}
+  .hero-msgr .btn.msg{padding:8px 11px;font-size:12.5px}
+  .copy-btn{display:none}
   .hd{padding-block:9px}
   .logo{font-size:15px;gap:7px}
   .hd .tel{font-size:15px}
   .hd small{font-size:12px}
   .logo img{width:38px;height:38px}
   section{padding:40px 0}
+  .lead-sec{padding:0 0 26px}
+  .lead-card{grid-template-columns:1fr;gap:14px;padding:18px 14px}
+  .lead-card .form-trust{display:none}
+  .lead-card h2{font-size:clamp(19px,5.4vw,24px)}
+  .lead-card .sub{margin-bottom:12px}
   .float{display:flex;gap:8px}
   .float[hidden],body:has(form :is(input,textarea,select):focus) .float{display:none}
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
@@ -285,49 +274,22 @@ body.sendbar-on .float{display:none}
   .float{gap:5px;padding-inline:6px}
   .float .btn{gap:3px}
   .float .btn.call{flex:1.4}
-  .price-cta,.quick{padding:12px}
+  .price-cta{padding:12px}
   .chips-faults .chip{min-height:40px;font-size:13px}
 }
 @media(max-width:360px){
-  .logo,.hd .tel,.rates,.call-row .btn{font-size:14px}
+  .logo,.hd .tel,.call-row .btn{font-size:14px}
   .hd small{font-size:11px}
   .logo img{width:33px;height:33px}
   .call-row .btn{padding-inline:9px;gap:5px}
   .price-cta{margin-inline:-8px}
-  .bigtel{font-size:21px}
   .float .btn.ghost{font-size:12px}
 }
 @media(max-width:360px) and (max-height:600px){
   .hero{padding-top:12px}
   .area{margin-bottom:5px}
-  .rates{margin:10px 0;gap:3px}
   .lead{font-size:14px;line-height:1.4;margin-bottom:10px}
-  .quick{margin-top:12px;padding:10px}
-  .quick-t{font-size:14px;margin-bottom:7px}
 }
-/* ПК: окно звонка вместо мёртвого tel:; телефон: плашка после возврата из звонилки */
-#telmodal{position:fixed;inset:0;z-index:95;background:rgba(5,8,12,.78);display:none;place-items:center;padding:18px}
-#telmodal.on{display:grid}
-#telmodal .tcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:400px;width:100%;position:relative;text-align:center}
-#telmodal h3{font-size:20px;margin-bottom:6px}
-#telmodal .tsub{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:8px}
-#telmodal .tnumber{font-size:26px;font-weight:800;color:#fff;letter-spacing:.01em;margin:4px 0 8px}
-#telmodal .trow{display:flex;gap:8px;margin:8px 0}
-#telmodal .trow .btn{flex:1;width:auto;margin:0;padding:12px 13px;font-size:14px}
-#telmodal .field{margin:10px 0 8px;text-align:left}
-#telmodal .field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
-#telmodal .field input{width:100%;background:#0d131b;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:13px 14px;font-size:16px;font-family:inherit;outline:none}
-#telmodal .card-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.45}
-#telmodal .tclose{position:absolute;right:10px;top:8px;background:transparent;border:0;color:var(--muted);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}
-#telmodal .btn.copy{padding:12px 14px;font-size:14px}
-.telhelp{position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:80;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:none}
-.telhelp.on{display:block;animation:sendbarIn .18s ease-out}
-.telhelp b{font-size:14.5px;display:block;margin-bottom:4px;padding-right:22px}
-.telhelp p{font-size:13px;color:var(--muted);margin-bottom:9px;line-height:1.4}
-.telhelp .trow{display:flex;gap:8px}
-.telhelp .trow .btn{flex:1;padding:11px 9px;font-size:13px;width:auto;margin:0;min-height:42px}
-.telhelp .tx{position:absolute;top:6px;right:8px;background:transparent;border:0;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px;cursor:pointer}
-@media(min-width:861px){.telhelp{display:none!important}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
@@ -344,126 +306,60 @@ body.sendbar-on .float{display:none}
 </header>
 
 <div class="hero">
-  <div class="wrap grid">
-    <div>
+  <div class="wrap">
       <p class="area"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Выезд на дом по СПб и Ленобласти</p>
-      <h1>Ремонт ПК и ноутбуков, установка Windows</h1>
-      <dl class="rates">
-        <div><dt>Windows 10/11 с драйверами</dt><dd>от 790 ₽</dd></div>
-        <div><dt>Чистка и замена термопасты</dt><dd>от 990 ₽</dd></div>
-        <div><dt>Выезд и диагностика</dt><dd>0 ₽</dd></div>
-      </dl>
-      <p class="lead">Перед переустановкой уточню, какие файлы сохранить. Работу начну только после согласования цены.</p>
+      <h1>Компьютерный мастер на дом в Санкт-Петербурге</h1>
+      <p class="lead">Ремонтирую ПК и ноутбуки. Если не включается, тормозит или нужна помощь с Windows, Office, вирусами, SSD или данными — позвоните</p>
+      <p class="hero-free"><b>Выезд и диагностика — 0 ₽</b> <span>· оплата после проверки · гарантия на работу · <a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener">4,7 ★ на Яндекс Картах</a></span></p>
       <div class="call-row">
-        <a class="btn main" href="tel:+79311193203"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4q0 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></svg>Позвонить Артуру</a>
-        <a class="btn ghost" href="#ceny">Все цены</a>
+        <a class="btn main call-main" href="tel:+79311193203"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4q0 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></svg><span>Позвонить Артуру<small>+7 931 119-32-03</small></span></a>
+        <button type="button" class="btn ghost copy-btn" id="copyPhone">Скопировать номер</button>
       </div>
+      <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
       <nav class="hero-sc" aria-label="Частые ситуации">
-        <a href="#svc-windows">Не запускается Windows</a>
-        <a href="#ceny">Переустановка Windows</a>
-        <a href="#svc-slow">Ноутбук тормозит или греется</a>
+        <a href="#svc-slow">Не включается или тормозит</a>
+        <a href="#svc-windows">Windows, Office и вирусы</a>
+        <a href="#svc-ssd">SSD и данные</a>
       </nav>
-      <div class="quick">
-        <div class="quick-t">Перезвоню за 15 минут в рабочее время (09:00–21:00); заявки до 09:00 — после 09:00.</div>
-        <form action="https://script.google.com/macros/s/AKfycbz0hF2FH1Zg6RiwxNvn_q80ziJ4K-MoEXolpvaweCXbJ8IvChJ54m5gOu44W2UOsden2w/exec" method="POST" class="quick-form">
-          <input type="hidden" name="_subject" value="Заявка с лендинга (мобильная, первый экран): ремонт ноутбука/ПК">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
-          <input type="text" name="_honey" style="display:none">
-          <input type="tel" name="Телефон" placeholder="Ваш телефон" pattern="(?:\D*\d){10,12}\D*" required autocomplete="tel" inputmode="tel" aria-label="Телефон">
-          <select name="Что случилось" aria-label="Услуга или проблема (необязательно)">
-            <option value="">Задача (необязательно)</option>
-            <option>Установка Windows</option>
-            <option>Переустановка Windows</option>
-            <option>Удаление вирусов</option>
-            <option>Чистка и ускорение</option>
-            <option>Настройка программ</option>
-            <option>Сохранение данных</option>
-            <option>Перенос данных</option>
-            <option>Не включается</option>
-            <option>Залили жидкостью</option>
-            <option>Перегревается / шумит</option>
-            <option>Тормозит</option>
-            <option>Разбит экран</option>
-            <option>Не заряжается</option>
-            <option>Не работает клавиатура</option>
-            <option>Пропали данные</option>
-            <option>Нет изображения</option>
-            <option>Другое</option>
-          </select>
-          <button class="btn main" type="submit">Перезвоните мне</button>
-        </form>
-        <p class="policy">Номер нужен только для звонка. <a href="#policy">Политика конфиденциальности</a></p>
-        <p class="quick-alt">Не хотите оставлять номер? <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D1%86%D0%B5%D0%BD%D0%B5" target="_blank" rel="noopener">Напишите в WhatsApp</a> — отвечу без звонка.</p>
-      </div>
-
-      <p class="service-intro">Компьютер тормозит, греется или не включается? Найду причину и предложу варианты ремонта. Также удаляю вирусы и настраиваю программы. <a href="#uslugi">Все услуги</a></p>
-      <p class="byline">По Петербургу обычно приезжаю за час. Оплата после проверки, на работу даю гарантию. <a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener">4,7 ★ на Яндекс Картах</a></p>
-      <div class="cta" style="margin-top:10px">
+      <div class="cta hero-msgr">
         <a class="btn msg wa" href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D1%81%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%BE%D0%B9" target="_blank" rel="noopener"><span class="msg-ico">💬</span> WhatsApp</a>
         <a class="btn msg tg" href="https://t.me/VoidSuperNova?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%B8%D1%82%D0%B5%20%D1%81%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D1%81%D1%82%D0%B8%D0%BA%D0%BE%D0%B9" target="_blank" rel="noopener"><span class="msg-ico">✈️</span> Telegram</a>
       </div>
       <p class="sm muted" style="margin-top:8px">В чат можно прислать фото ошибки или модель ноутбука.</p>
-    </div>
-
-    <div class="card" id="zayavka">
-      <a class="bigtel" href="tel:+79311193203">📞 +7 931 119-32-03</a>
-      <p class="sub" style="margin-top:4px">На связи ежедневно с 09:00 до 21:00.</p>
-      <h3>Заказать звонок</h3>
-      <p class="form-note">Перезвоню за 15 минут в рабочее время (09:00–21:00); заявки, оставленные до 09:00, — после 09:00. Заявки до 09:00 — после 09:00.</p>
-      <div class="form-trust">
-        <img src="master.jpg" alt="Мастер Артур" width="40" height="40">
-        <div><b>Артур, частный мастер</b><span><a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener">4,7 ★ · 39 отзывов</a> · <span class="muted">о мастерской на Бестужевской, 10</span></span></div>
-      </div>
-      <p class="sm" style="margin:-2px 0 10px;color:#9fb2c8;line-height:1.45">«Обращалась к мастеру не один раз (с ноутбуками, станцией Алиса) — всё быстро, чётко, профессионально! Цены невысокие. Рекомендую!» <span class="muted">— Альбина Б., Яндекс Карты, 14.04.2025</span></p>
-      <form action="https://script.google.com/macros/s/AKfycbz0hF2FH1Zg6RiwxNvn_q80ziJ4K-MoEXolpvaweCXbJ8IvChJ54m5gOu44W2UOsden2w/exec" method="POST" id="leadform">
-        <input type="hidden" name="_subject" value="Заявка с лендинга: ремонт ноутбука/ПК">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
-        <input type="text" name="_honey" style="display:none">
-        <input type="hidden" name="Услуга" value="">
-        <div class="field">
-          <label for="t">Телефон</label>
-          <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel">
-        </div>
-        <div class="field">
-          <label for="what">Услуга или проблема (необязательно)</label>
-          <select id="what" name="Что случилось">
-            <option value="">Уточню по телефону</option>
-            <option>Установка Windows</option>
-            <option>Переустановка Windows</option>
-            <option>Удаление вирусов</option>
-            <option>Чистка и ускорение</option>
-            <option>Настройка программ</option>
-            <option>Сохранение данных</option>
-            <option>Перенос данных</option>
-            <option>Не включается</option>
-            <option>Залили жидкостью</option>
-            <option>Перегревается / шумит</option>
-            <option>Тормозит</option>
-            <option>Разбит экран</option>
-            <option>Не заряжается</option>
-            <option>Не работает клавиатура</option>
-            <option>Пропали данные</option>
-            <option>Нет изображения</option>
-            <option>Другое</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="n">Имя <span class="muted">(необязательно)</span></label>
-          <input id="n" name="Имя" type="text" placeholder="Как к вам обращаться">
-        </div>
-        <button class="btn main" type="submit">Перезвоните мне</button>
-        <p class="form-note">Можно отказаться от ремонта после диагностики.</p>
-        <p class="sm muted" style="margin:8px 0 0">Не любите звонки? Напишите в <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82" target="_blank" rel="noopener" style="color:#25d07a">WhatsApp</a> или <a href="https://t.me/VoidSuperNova" target="_blank" rel="noopener" style="color:#3ea6ff">Telegram</a> — ответлю тем же.</p>
-        <p class="policy">Нажимая кнопку, вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>. Номер нужен только чтобы перезвонить.</p>
-      </form>
-    </div>
   </div>
 </div>
 
+<section class="lead-sec" aria-labelledby="lead-title">
+  <div class="wrap">
+    <div class="card lead-card" id="lead">
+      <div class="lead-intro">
+        <h2 id="lead-title">Неудобно звонить? Оставьте номер, я перезвоню</h2>
+        <p class="sub">Перезвоню за 15 минут в рабочее время (09:00–21:00); заявки до 09:00 — после 09:00. Можно отказаться от ремонта после диагностики.</p>
+        <div class="form-trust">
+          <img src="master.jpg" alt="Мастер Артур" width="40" height="40">
+          <div><b>Артур, частный мастер</b><span><a href="https://yandex.ru/maps/org/mobilny_tekhservis/30489227380/reviews/" target="_blank" rel="noopener">4,7 ★ · 39 отзывов</a> · <span class="muted">мастерская на Бестужевской, 10</span></span></div>
+        </div>
+        <p class="sm muted" style="margin:0">Нужна помощь прямо сейчас? <a href="tel:+79311193203" style="color:#ffd27a;font-weight:700">Позвоните: +7 931 119-32-03</a></p>
+      </div>
+      <div class="lead-form-col">
+        <form action="https://script.google.com/macros/s/AKfycbz0hF2FH1Zg6RiwxNvn_q80ziJ4K-MoEXolpvaweCXbJ8IvChJ54m5gOu44W2UOsden2w/exec" method="POST" id="leadform">
+          <input type="hidden" name="_subject" value="Заявка с лендинга: ремонт ноутбука/ПК">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
+          <input type="text" name="_honey" style="display:none">
+          <input type="hidden" name="Услуга" value="">
+          <div class="field">
+            <label for="t">Телефон</label>
+            <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel">
+          </div>
+          <button class="btn main" type="submit">Заказать обратный звонок</button>
+          <p class="policy">Нажимая кнопку, вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>. Номер нужен только чтобы перезвонить.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="ceny">
   <div class="wrap">
     <div class="center">
@@ -500,38 +396,12 @@ body.sendbar-on .float{display:none}
         <p>Запчасти — по себестоимости, чек показываю. Точную сумму называю после осмотра и до начала работ.</p>
       </div>
       <div class="price-cta">
-        <div class="quick-t">Уточнить стоимость по телефону</div>
-        <p class="sub">Перезвоню за 15 минут в рабочее время (09:00–21:00); заявки, оставленные до 09:00, — после 09:00.</p>
-        <form action="https://script.google.com/macros/s/AKfycbz0hF2FH1Zg6RiwxNvn_q80ziJ4K-MoEXolpvaweCXbJ8IvChJ54m5gOu44W2UOsden2w/exec" method="POST" class="quick-form">
-          <input type="hidden" name="_subject" value="Заявка с лендинга (блок цен): ремонт ноутбука/ПК">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
-          <input type="text" name="_honey" style="display:none">
-          <input type="tel" name="Телефон" placeholder="Ваш телефон" pattern="(?:\D*\d){10,12}\D*" required autocomplete="tel" inputmode="tel" aria-label="Телефон">
-          <select name="Что случилось" aria-label="Услуга или проблема (необязательно)">
-            <option value="">Задача (необязательно)</option>
-            <option>Установка Windows</option>
-            <option>Переустановка Windows</option>
-            <option>Удаление вирусов</option>
-            <option>Чистка и ускорение</option>
-            <option>Настройка программ</option>
-            <option>Сохранение данных</option>
-            <option>Перенос данных</option>
-            <option>Не включается</option>
-            <option>Залили жидкостью</option>
-            <option>Перегревается / шумит</option>
-            <option>Тормозит</option>
-            <option>Разбит экран</option>
-            <option>Не заряжается</option>
-            <option>Не работает клавиатура</option>
-            <option>Пропали данные</option>
-            <option>Нет изображения</option>
-            <option>Другое</option>
-          </select>
-          <button class="btn main" type="submit">Перезвоните мне</button>
-        </form>
-        <p class="policy">Номер нужен только для звонка. <a href="#policy">Политика конфиденциальности</a></p>
+        <div class="price-cta-title">Уточнить стоимость по телефону</div>
+        <p class="sub">Позвоните мастеру — назову цену по телефону. Или оставьте номер, перезвоню за 15 минут в рабочее время (09:00–21:00).</p>
+        <div class="cta">
+          <a class="btn main" href="tel:+79311193203"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4q0 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></svg>Позвонить Артуру</a>
+          <a class="btn ghost" href="#leadform">Перезвоните мне</a>
+        </div>
         <p class="price-cta-note">Или пришлите фото поломки в <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D1%80%D0%B8%D0%BB%D0%B0%D0%B3%D0%B0%D1%8E%20%D1%84%D0%BE%D1%82%D0%BE" target="_blank" rel="noopener">WhatsApp</a> — назову цену без звонка.</p>
       </div>
       <p class="price-note">Выезд и диагностика — 0 ₽. Если после диагностики вы откажетесь от ремонта или он нецелесообразен — платить за выезд и диагностику не нужно. Запчасти — по себестоимости, чек показываю.</p>
@@ -545,94 +415,110 @@ body.sendbar-on .float{display:none}
   <div class="wrap">
     <div class="center">
       <h2>Помощь с Windows и ремонт компьютеров</h2>
-      <p class="lead-c">Выберите задачу или симптом. Под описанием можно оставить номер для звонка.</p>
+      <p class="lead-c">Выберите задачу или симптом. Можно сразу позвонить или попросить обратный звонок.</p>
       <div class="chips chips-faults">
-        <button type="button" class="chip" data-card="windows">Установить Windows</button>
-        <button type="button" class="chip" data-card="windows">Переустановить Windows</button>
-        <button type="button" class="chip" data-card="virus">Удалить вирусы</button>
-        <button type="button" class="chip" data-card="slow">Чистка и ускорение</button>
-        <button type="button" class="chip" data-card="software">Настроить программы</button>
-        <button type="button" class="chip" data-card="transfer">Сохранить или перенести данные</button>
-        <button type="button" class="chip" data-card="power">Не включается</button>
-        <button type="button" class="chip" data-card="liquid">Залили</button>
-        <button type="button" class="chip" data-card="heat">Перегревается и шумит</button>
-        <button type="button" class="chip" data-card="slow">Тормозит</button>
-        <button type="button" class="chip" data-card="screen">Разбит экран</button>
-        <button type="button" class="chip" data-card="video">Нет изображения</button>
-        <button type="button" class="chip" data-card="screen">Не заряжается</button>
-        <button type="button" class="chip" data-card="screen">Не работает клавиатура</button>
-        <button type="button" class="chip" data-card="data">Пропали данные</button>
+        <a class="chip" href="#svc-windows">Установить Windows</a>
+        <a class="chip" href="#svc-windows">Переустановить Windows</a>
+        <a class="chip" href="#svc-virus">Удалить вирусы</a>
+        <a class="chip" href="#svc-slow">Чистка и ускорение</a>
+        <a class="chip" href="#svc-software">Настроить программы</a>
+        <a class="chip" href="#svc-transfer">Сохранить или перенести данные</a>
+        <a class="chip" href="#svc-power">Не включается</a>
+        <a class="chip" href="#svc-liquid">Залили</a>
+        <a class="chip" href="#svc-heat">Перегревается и шумит</a>
+        <a class="chip" href="#svc-slow">Тормозит</a>
+        <a class="chip" href="#svc-screen">Разбит экран</a>
+        <a class="chip" href="#svc-video">Нет изображения</a>
+        <a class="chip" href="#svc-screen">Не заряжается</a>
+        <a class="chip" href="#svc-screen">Не работает клавиатура</a>
+        <a class="chip" href="#svc-data">Пропали данные</a>
+        <a class="chip" href="#svc-tv">Настроить ТВ и приставку</a>
       </div>
     </div>
     <div class="cards">
-      <div class="svc" data-key="windows" id="svc-windows">
+      <div class="svc" id="svc-windows">
         <span class="ico">🪟</span>
         <h3>Установка и переустановка Windows</h3>
         <p>Установлю Windows 10 или 11 и драйверы. До переустановки обсудим сохранение файлов и проверим лицензию.</p>
         <div class="pr">от 790 ₽ за работу</div>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
-      <div class="svc" data-key="virus">
+      <div class="svc" id="svc-virus">
         <span class="ico">🛡️</span>
         <h3>Удаление вирусов</h3>
         <p>Проверю систему, удалю вредоносные программы и навязчивую рекламу в браузере.</p>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
-      <div class="svc" data-key="slow" id="svc-slow">
+      <div class="svc" id="svc-slow">
         <span class="ico">⚡</span>
         <h3>Чистка и ускорение</h3>
         <p>Если ПК или ноутбук тормозит, проверю диск, память, температуру и автозагрузку. Объясню, что замедляет работу.</p>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
-      <div class="svc" data-key="transfer">
+      <div class="svc" id="svc-transfer">
         <span class="ico">📂</span>
         <h3>Сохранение и перенос данных</h3>
         <p>Помогу скопировать фото, документы и рабочие папки перед переустановкой Windows или переходом на новый ПК.</p>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
-      <div class="svc" data-key="software">
+      <div class="svc" id="svc-software">
         <span class="ico">⚙️</span>
         <h3>Настройка программ</h3>
         <p>Установлю нужные программы, настрою почту и браузер, разберусь с ошибками запуска.</p>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
-      <div class="svc" data-key="power">
+      <div class="svc" id="svc-tv">
+        <span class="ico">📺</span>
+        <h3>Настройка ТВ и приставок</h3>
+        <p>Настрою Smart TV, ТВ-приставку, подключение и параметры — задачу уточню по телефону.</p>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
+      </div>
+      <div class="svc" id="svc-power">
         <span class="ico">💻</span>
         <h3>ПК или ноутбук не включается</h3>
         <p>Проверю питание и найду причину, если компьютер не реагирует на кнопку или выключается при запуске.</p>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
-      <div class="svc" data-key="heat">
+      <div class="svc" id="svc-heat">
         <span class="ico">🌬️</span>
         <h3>Чистка и термопаста</h3>
         <p>Если компьютер греется и шумит, очищу радиатор и вентилятор от пыли, заменю термопасту.</p>
         <div class="pr">от 990 ₽</div>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
-      <div class="svc" data-key="ssd">
+      <div class="svc" id="svc-ssd">
         <span class="ico">💾</span>
         <h3>SSD и апгрейд</h3>
         <p>Замена диска на SSD с переносом системы и данных, добавление памяти.</p>
         <div class="pr">Замена диска от 650 ₽</div>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
-      <div class="svc" data-key="screen">
+      <div class="svc" id="svc-screen">
         <span class="ico">🖥️</span>
         <h3>Экран, клавиатура, разъём</h3>
         <p>Разбита матрица, не работают клавиши, не держит разъём зарядки, вышел из строя контроллер заряда.</p>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
-      <div class="svc" data-key="liquid">
+      <div class="svc" id="svc-liquid">
         <span class="ico">💧</span>
         <h3>Залили жидкостью</h3>
         <p>Осмотр и чистка платы, ремонт после попадания воды, чая или кофе.</p>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
-      <div class="svc" data-key="video"><span class="ico">🖥️</span><h3>Нет изображения</h3><p>Проверю, почему пропадает изображение, появляются полосы или компьютер не видит видеокарту.</p></div>
-      <div class="svc"><span class="ico">🎮</span><h3>Ремонт приставок PS5 и Xbox</h3><p>Не включается, перегревается, шумит, пропал HDMI, нет изображения, отвал чипа. Перепайка и реболл процессора.</p></div>
-      <div class="svc"><span class="ico">🧩</span><h3>Замена корпуса ноутбука</h3><p>Треснул корпус, сломаны петли или крепёж — меняю корпус и петли, аккуратно переставляю всё внутреннее.</p></div>
-      <div class="svc"><span class="ico">🔌</span><h3>Материнская плата и BIOS</h3><p>Не стартует плата, нет питания, слетел BIOS — перепрошивка, ремонт цепи питания, пайка компонентов.</p></div>
-      <div class="svc"><span class="ico">⚙️</span><h3>Блок питания</h3><p>Компьютер выключается под нагрузкой или уходит в защиту — проверю и заменю блок питания.</p></div>
-      <div class="svc" data-key="data">
+      <div class="svc" id="svc-video"><span class="ico">🖥️</span><h3>Нет изображения</h3><p>Проверю, почему пропадает изображение, появляются полосы или компьютер не видит видеокарту.</p><div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div></div>
+      <div class="svc" id="svc-console"><span class="ico">🎮</span><h3>Ремонт приставок PS5 и Xbox</h3><p>Не включается, перегревается, шумит, пропал HDMI, нет изображения, отвал чипа. Перепайка и реболл процессора.</p><div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div></div>
+      <div class="svc" id="svc-case"><span class="ico">🧩</span><h3>Замена корпуса ноутбука</h3><p>Треснул корпус, сломаны петли или крепёж — меняю корпус и петли, аккуратно переставляю всё внутреннее.</p><div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div></div>
+      <div class="svc" id="svc-board"><span class="ico">🔌</span><h3>Материнская плата и BIOS</h3><p>Не стартует плата, нет питания, слетел BIOS — перепрошивка, ремонт цепи питания, пайка компонентов.</p><div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div></div>
+      <div class="svc" id="svc-psu"><span class="ico">⚙️</span><h3>Блок питания</h3><p>Компьютер выключается под нагрузкой или уходит в защиту — проверю и заменю блок питания.</p><div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div></div>
+      <div class="svc" id="svc-data">
         <span class="ico">🗂️</span>
         <h3>Восстановление данных</h3>
         <p>Фото и документы с неработающего жёсткого диска или SSD. Карты памяти и SD-карты не восстанавливаю.</p>
+        <div class="svc-links"><a class="svc-call" href="tel:+79311193203">📞 Позвонить</a><a class="svc-more" href="#leadform">Перезвоните мне</a></div>
       </div>
     </div>
   </div>
 </section>
-
-
 
 <section id="raboty">
   <div class="wrap">
@@ -793,20 +679,12 @@ body.sendbar-on .float{display:none}
 <section class="final">
   <div class="wrap">
     <div class="card">
-      <h3>Оставьте номер для звонка</h3>
-      <p class="sub">Перезвоню за 15 минут в рабочее время (09:00–21:00); заявки, оставленные до 09:00, — после 09:00. Или позвоните: <a href="tel:+79311193203">+7 931 119-32-03</a></p>
-      <form action="https://script.google.com/macros/s/AKfycbz0hF2FH1Zg6RiwxNvn_q80ziJ4K-MoEXolpvaweCXbJ8IvChJ54m5gOu44W2UOsden2w/exec" method="POST">
-        <input type="hidden" name="_subject" value="Заявка с лендинга (низ): ремонт ноутбука/ПК">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
-        <input type="text" name="_honey" style="display:none">
-        <div class="field"><label for="t2">Телефон</label><input id="t2" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="[^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9][^0-9]*[0-9].*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel"></div>
-        <div class="field"><label for="n2">Имя <span class="muted">(необязательно)</span></label><input id="n2" name="Имя" type="text" placeholder="Как к вам обращаться"></div>
-        <div class="field"><label for="d2">Описание (необязательно)</label><textarea id="d2" name="Проблема" placeholder="Модель техники и что нужно сделать"></textarea></div>
-        <button class="btn main" type="submit">Перезвоните мне</button>
-        <p class="policy">Нажимая кнопку, вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>.</p>
-      </form>
+      <h3>Остались вопросы по ремонту?</h3>
+      <p class="sub">Позвоните — отвечу и подскажу по цене: <a href="tel:+79311193203">+7 931 119-32-03</a> (ежедневно 09:00–21:00). Или оставьте номер, перезвоню.</p>
+      <div class="cta">
+        <a class="btn main" href="tel:+79311193203"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4q0 2-2 2C11 21 3 13 3 5q0-2 2-2Z"/></svg>Позвонить Артуру</a>
+        <a class="btn ghost" href="#leadform">Перезвоните мне</a>
+      </div>
     </div>
   </div>
 </section>
@@ -817,11 +695,11 @@ body.sendbar-on .float{display:none}
       <div>
         <b style="color:#c3d2e4">Ремонт ноутбуков и компьютеров в Санкт-Петербурге</b><br>
         Частный мастер · выезд по СПб и ближним районам Ленобласти · ежедневно 09:00–21:00<br>
-        <a href="tel:+79311193203">+7 931 119-32-03</a>
+        <a href="tel:+79311193203">+7 931 119-32-03</a> · <a href="#leadform">Перезвоните мне</a>
       </div>
       <div style="max-width:420px">
         <b style="color:#c3d2e4">Политика конфиденциальности</b><br>
-        Данные из формы (имя, телефон, описание проблемы) используются только для обратной связи по заявке. Не передаются третьим лицам. Удалить данные можно по просьбе: оставьте заявку с пометкой «удалить мои данные».
+        Данные из формы (телефон) используются только для обратной связи по заявке. Не передаются третьим лицам. Удалить данные можно по просьбе: оставьте заявку с пометкой «удалить мои данные».
       </div>
     </div>
     <p class="sm" style="margin-top:18px;opacity:.72">© 2026 Мастер по ремонту ноутбуков и ПК в СПб. Информация на сайте не является публичной офертой.</p>
@@ -829,41 +707,9 @@ body.sendbar-on .float{display:none}
   </div>
 </footer>
 
-<div class="sendbar" id="sendbar" role="region" aria-label="Отправка заявки"><button type="button" class="btn main" id="sendbtn">Отправить заявку</button></div>
-<div class="float"><a class="btn main call" href="tel:+79311193203">📞 Позвонить</a><a class="btn ghost" href="https://wa.me/79523658031" target="_blank" rel="noopener">💬 WhatsApp</a><a class="btn ghost" href="https://t.me/VoidSuperNova" target="_blank" rel="noopener">✈️ Telegram</a></div>
-
-<div id="telmodal" role="dialog" aria-modal="true" aria-labelledby="telmodalTitle">
-  <div class="tcard">
-    <button type="button" class="tclose" id="telmodalClose" aria-label="Закрыть">×</button>
-    <h3 id="telmodalTitle">Позвонить Артуру</h3>
-    <p class="tsub">На компьютере звонок по ссылке не откроется. Оставьте номер — перезвоню за 15 минут в рабочее время (09:00–21:00).</p>
-    <div class="tnumber" id="telmodalNum">+7 931 119-32-03</div>
-    <div class="trow"><button type="button" class="btn ghost copy" id="telmodalCopy">Скопировать номер</button></div>
-    <form action="https://script.google.com/macros/s/AKfycbz0hF2FH1Zg6RiwxNvn_q80ziJ4K-MoEXolpvaweCXbJ8IvChJ54m5gOu44W2UOsden2w/exec" method="POST" id="telmodalForm">
-      <input type="hidden" name="_subject" value="Заявка с лендинга (ПК-окно звонка): ремонт ноутбука/ПК">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://remont-spb-master.ru/thanks.html">
-      <input type="text" name="_honey" style="display:none">
-      <input type="hidden" name="Услуга" value="">
-      <div class="field">
-        <label for="tmTel">Телефон</label>
-        <input id="tmTel" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel">
-      </div>
-      <button class="btn main" type="submit" style="width:100%">Перезвоните мне</button>
-    </form>
-    <p class="card-note">Или напишите в <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0" target="_blank" rel="noopener">WhatsApp</a> или <a href="https://t.me/VoidSuperNova" target="_blank" rel="noopener">Telegram</a>.</p>
-  </div>
-</div>
-
-<div class="telhelp" id="telhelp" role="region" aria-label="Не дозвонились?">
-  <button type="button" class="tx" id="telhelpClose" aria-label="Закрыть">×</button>
-  <b>Не дозвонились?</b>
-  <p>Напишите в WhatsApp — отвечу за пару минут. Или оставьте номер, перезвоню.</p>
-  <div class="trow">
-    <a class="btn main" href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D0%B5%20%D0%B4%D0%BE%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D0%BB%D1%81%D1%8F%20%D0%BF%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D1%83%2C%20%D0%BD%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82" target="_blank" rel="noopener">Написать в WhatsApp</a>
-    <button type="button" class="btn ghost" id="telhelpCb">Перезвоните мне</button>
-  </div>
+<div class="float" hidden>
+  <a class="btn main call" href="tel:+79311193203">📞 Позвонить</a>
+  <a class="btn ghost" href="#leadform">Перезвоните мне</a>
 </div>
 
 <script type="application/ld+json">
@@ -944,67 +790,6 @@ document.querySelectorAll('input[type="tel"]').forEach(function (el) {
   el.setAttribute("autocomplete", "tel");
   el.addEventListener("invalid", function () { telCheck(el); });
 });
-// Липкая кнопка «Отправить заявку»: только на мобильном, когда телефон в активной форме валиден,
-// а собственная кнопка формы вне экрана. Привязана строго к той форме, в которой сейчас работает человек.
-(function () {
-  var bar = document.getElementById("sendbar"), btn = document.getElementById("sendbtn");
-  if (!bar || !btn) return;
-  var active = null, pending = false, ownVisible = false, io = null;
-  function telOf(f) { return f ? f.querySelector('input[type="tel"]') : null; }
-  function isValid(f) { var t = telOf(f); return !!(f && f.isConnected && t && telOk(t.value)); }
-  function hide() { bar.classList.remove("on"); document.body.classList.remove("sendbar-on"); }
-  function reset() { active = null; ownVisible = false; if (io) { io.disconnect(); io = null; } hide(); }
-  function ownBtnVisible(f) {
-    var b = f && f.querySelector('button[type="submit"]');
-    if (!b) return false;
-    var r = b.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight;
-    return r.width > 0 && r.bottom > 0 && r.top < h;
-  }
-  function update() {
-    if (pending) return;
-    if (active && active.getAttribute("data-lead-sending") === "1") { hide(); return; }
-    if (!isValid(active)) { hide(); return; }
-    if (window.innerWidth > 820 || ownVisible || ownBtnVisible(active)) { hide(); return; }
-    bar.classList.add("on"); document.body.classList.add("sendbar-on");
-  }
-  function bind(f) {
-    if (f === active) { update(); return; }
-    active = f;
-    if (io) { io.disconnect(); io = null; }
-    ownVisible = false;
-    if (f && "IntersectionObserver" in window) {
-      var sb = f.querySelector('button[type="submit"]');
-      if (sb) {
-        io = new IntersectionObserver(function (es) { ownVisible = es[0].isIntersecting; update(); }, { threshold: 0.01 });
-        io.observe(sb);
-      }
-    }
-    update();
-  }
-  window.__leadReset = reset;
-  window.__leadRefresh = update;
-  function fromEvent(e) { var f = e.target && e.target.form; return f && telOf(f) ? f : null; }
-  document.addEventListener("input", function (e) {
-    if (e.target && e.target.type === "tel") { bind(e.target.form); return; }
-    var f = fromEvent(e); if (f && f !== active) bind(f);
-  }, true);
-  document.addEventListener("focusin", function (e) { var f = fromEvent(e); if (f && f !== active) bind(f); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && e.target && e.target.type === "tel" && e.target.form && isValid(e.target.form)) { e.preventDefault(); e.target.form.requestSubmit(); }
-  });
-  document.addEventListener("submit", function (e) {
-    if (e.target !== active) return;
-    pending = true; hide(); btn.disabled = true; btn.textContent = "Отправляю…";
-    setTimeout(function () { if (e.defaultPrevented) { pending = false; btn.disabled = false; btn.textContent = "Отправить заявку"; update(); } }, 0);
-  }, true);
-  btn.addEventListener("click", function () {
-    if (pending || !isValid(active)) { reset(); return; }
-    try { active.requestSubmit(); } catch (err) { active.submit(); }
-  });
-  window.addEventListener("resize", update);
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("pagehide", hide);
-})();
 function slowBox(title, text) {
   var d = document.getElementById("slowbox");
   if (!d) { d = document.createElement("div"); d.id = "slowbox"; document.body.appendChild(d); }
@@ -1039,9 +824,8 @@ function leadFail_(f, b, msg) {
   try { sessionStorage.removeItem("lead_pending"); } catch (err) {}
   if (b) {
     b.disabled = false;
-    b.textContent = b.getAttribute("data-lead-label") || "Перезвоните мне";
+    b.textContent = b.getAttribute("data-lead-label") || "Заказать обратный звонок";
   }
-  try { if (window.__leadRefresh) window.__leadRefresh(); } catch (err) {}
   slowBox("Заявка не отправлена", leadEsc_(msg || "Не удалось отправить заявку. Позвоните мастеру: +7 931 119-32-03."));
 }
 // Шлюз подтверждает заявку через JSONP (GET doGet?op=lead): обычный POST script.google.com
@@ -1142,7 +926,7 @@ document.addEventListener("submit", function (e) {
   var nameEl = f.querySelector('[name="Имя"]');
   var phoneEl = f.querySelector('input[type="tel"]');
   var problemEl = f.querySelector('[name="Что случилось"]') || f.querySelector('[name="Проблема"]');
-  setHidden("name", nameEl ? nameEl.value : "");
+  setHidden("name", nameEl && nameEl.value.trim() ? nameEl.value.trim() : "—");
   setHidden("phone", phoneEl ? (telNorm(phoneEl.value) ? "+" + telNorm(phoneEl.value) : phoneEl.value) : "");
   // Шлюзу нужно описание от 3 символов; для клиента достаточно телефона.
   var problem = problemEl ? problemEl.value.trim() : "";
@@ -1150,7 +934,7 @@ document.addEventListener("submit", function (e) {
   try { sessionStorage.setItem("lead_pending", String(Date.now())); } catch (err) {}
   f.setAttribute("data-lead-sending", "1");
   if (b) {
-    if (!b.getAttribute("data-lead-label")) b.setAttribute("data-lead-label", b.textContent.trim() || "Перезвоните мне");
+    if (!b.getAttribute("data-lead-label")) b.setAttribute("data-lead-label", b.textContent.trim() || "Заказать обратный звонок");
     b.disabled = true;
     b.textContent = "Отправляю…";
   }
@@ -1168,23 +952,14 @@ document.addEventListener("submit", function (e) {
 }, true);
 </script>
 <script>
-// На телефоне наверху уже есть короткая форма. Полную показываем после услуг.
+// Нижняя мобильная панель показывается после прокрутки первого экрана.
 (function () {
-  var small = window.matchMedia("(max-width:860px)");
-  var formCard = document.getElementById("zayavka");
-  var hero = formCard.parentElement;
-  var services = document.querySelector("#uslugi .wrap");
-  function placeForm() { (small.matches ? services : hero).appendChild(formCard); }
-  placeForm();
-  small.addEventListener("change", placeForm);
-
-  // Не дублируем большую кнопку звонка нижней панелью на первом экране.
-  if ("IntersectionObserver" in window) {
-    var bar = document.querySelector(".float");
-    new IntersectionObserver(function (entries) {
-      bar.hidden = entries[0].isIntersecting;
-    }, {rootMargin: "-60px 0px 0px"}).observe(document.querySelector(".call-row"));
-  }
+  var bar = document.querySelector(".float");
+  if (!bar) return;
+  if (!("IntersectionObserver" in window)) { bar.hidden = false; return; }
+  new IntersectionObserver(function (entries) {
+    bar.hidden = entries[0].isIntersecting;
+  }, {rootMargin: "-60px 0px 0px"}).observe(document.querySelector(".call-row"));
 })();
 // Плавный переход по якорям без «#ceny» в адресной строке: скопированная ссылка ведёт на начало страницы
 document.addEventListener("click", function (e) {
@@ -1202,94 +977,6 @@ document.addEventListener("click", function (e) {
 <script>
 // Глубина прокрутки: сообщаем Метрике, до какого блока дошёл человек (цели scroll_25 / 50 / 75 / 100)
 (function () {
-  // Карточки услуг кликабельны: раскрывают маленькую форму прямо под карточкой,
-// чтобы человек не терял место на странице и не прыгал к форме наверху.
-(function () {
-  var chips = document.querySelectorAll(".chips-faults .chip");
-  function setExpanded(card, expanded) {
-    var cta = card.querySelector(".svc-cta");
-    cta.setAttribute("aria-expanded", String(expanded));
-    cta.textContent = expanded ? "Скрыть форму" : "Заказать звонок";
-    cta.setAttribute("aria-label", cta.textContent + ": " + card.querySelector("h3").textContent);
-  }
-  function buildForm(title) {
-    var wrap = document.createElement("div");
-    wrap.className = "svc-form";
-    var form = document.createElement("form");
-    form.action = "https://script.google.com/macros/s/AKfycbz0hF2FH1Zg6RiwxNvn_q80ziJ4K-MoEXolpvaweCXbJ8IvChJ54m5gOu44W2UOsden2w/exec";
-    form.method = "POST";
-    function hidden(name, value) {
-      var i = document.createElement("input");
-      i.type = "hidden"; i.name = name; i.value = value; form.appendChild(i);
-    }
-    hidden("_subject", "Заявка с лендинга (карточка услуги)");
-    hidden("_template", "table");
-    hidden("_captcha", "false");
-    hidden("_honey", "");
-    hidden("_next", document.querySelector('input[name="_next"]').value);
-    hidden("Услуга", title);
-    hidden("Что случилось", title);
-    var tel = document.createElement("input");
-    tel.type = "tel"; tel.name = "Телефон"; tel.placeholder = "+7 ___ ___-__-__";
-    tel.required = true; tel.autocomplete = "tel"; tel.inputMode = "tel";
-    tel.setAttribute("aria-label", "Телефон");
-    var btn = document.createElement("button");
-    btn.type = "submit"; btn.className = "btn main"; btn.textContent = "Перезвоните мне";
-    form.appendChild(tel); form.appendChild(btn);
-    var note = document.createElement("p");
-    note.className = "policy";
-    note.innerHTML = 'Перезвоню за 15 минут в рабочее время (09:00–21:00); заявки, оставленные до 09:00, — после 09:00. <a href="#policy">Политика конфиденциальности</a>';
-    form.appendChild(note);
-    var alt = document.createElement("p");
-    alt.className = "svc-alt";
-    alt.innerHTML = 'Не хотите оставлять номер? <a href="https://wa.me/79523658031?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D1%86%D0%B5%D0%BD%D0%B5" target="_blank" rel="noopener">Напишите в WhatsApp</a> — отвечу без звонка.';
-    form.appendChild(alt);
-    wrap.appendChild(form);
-    return wrap;
-  }
-  function toggleCard(card, chip) {
-    var open = document.querySelector(".svc-form");
-    var same = open && open.parentElement === card;
-    var show = !same || !!chip;
-    if (open && (!same || !show)) {
-      setExpanded(open.parentElement, false);
-      open.remove();
-      if (window.__leadReset) window.__leadReset();
-    }
-    chips.forEach(function (c) { c.classList.toggle("is-active", c === chip); });
-    if (!show) return;
-    var title = card.querySelector("h3").textContent.trim();
-    if (!same) {
-      open = buildForm(title);
-      card.appendChild(open);
-      setExpanded(card, true);
-    }
-    open.querySelector('[name="Что случилось"]').value = chip ? chip.textContent.trim() : title;
-    open.querySelector('input[type="tel"]').focus({ preventScroll: true });
-    (chip ? card : open).scrollIntoView({ block: chip ? "center" : "nearest" });
-  }
-  document.querySelectorAll(".svc").forEach(function (card) {
-    var cta = document.createElement("button");
-    cta.type = "button";
-    cta.className = "svc-cta";
-    card.appendChild(cta);
-    setExpanded(card, false);
-    card.addEventListener("click", function (e) {
-      if (e.target.closest(".svc-form")) return;
-      toggleCard(card);
-    });
-  });
-  chips.forEach(function (chip) {
-    chip.addEventListener("click", function () {
-      var card = document.querySelector('.svc[data-key="' + chip.getAttribute("data-card") + '"]');
-      if (!card) return;
-      toggleCard(card, chip);
-      card.classList.add("flash");
-      setTimeout(function () { card.classList.remove("flash"); }, 1600);
-    });
-  });
-})();
-
 // Глубина по смысловым блокам, а не по пикселям: 25 — услуги, 50 — цены,
   // 75 — отзывы, 100 — форма/подвал. Так видно, дошёл ли человек до цены.
   (function () {
@@ -1323,94 +1010,60 @@ document.addEventListener("click", function (e) {
 })();
 </script>
 <script>
-// ПК: клик по номеру открывает окно с копированием/формой вместо мёртвого tel:.
-// Телефон: после возврата из звонилки — плашка «Не дозвонились?».
-// Плюс события для Метрики: wa_click, tg_click, price_anchor, form_start, form_submit, tel_*.
+// События для Метрики: wa_click, tg_click, price_anchor, form_start, form_submit, telcopy.
 (function () {
-  var PHONE = "+79311193203";
+  var PHONE_TEXT = "+7 931 119-32-03";
   function goal(name) {
     try { if (window.ym) window.ym(114639802, "reachGoal", name); } catch (e) {}
   }
-  function isDesktop() {
-    try { return !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches); } catch (e) { return window.innerWidth > 860; }
-  }
-  var modal = document.getElementById("telmodal");
-  var help = document.getElementById("telhelp");
-  var lastFocus = null;
-  function openModal(from) {
-    if (!modal) return;
-    lastFocus = document.activeElement;
-    modal.classList.add("on");
-    try { document.body.style.overflow = "hidden"; } catch (e) {}
-    if (from === "desktop") goal("tel_desktop_modal");
-    if (from === "help") goal("telhelp_callback");
-    var inp = document.getElementById("tmTel");
-    if (inp) setTimeout(function () {
-      try { inp.focus({ preventScroll: true }); } catch (e) { try { inp.focus(); } catch (_) {} }
-    }, 80);
-  }
-  function closeModal() {
-    if (!modal) return;
-    modal.classList.remove("on");
-    try { document.body.style.overflow = ""; } catch (e) {}
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
-  }
-  if (modal) {
-    var mc = document.getElementById("telmodalClose");
-    if (mc) mc.addEventListener("click", closeModal);
-    modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("on")) closeModal(); });
-    var copyBtn = document.getElementById("telmodalCopy");
-    if (copyBtn) copyBtn.addEventListener("click", function () {
-      goal("telcopy");
-      function done() {
-        copyBtn.textContent = "Номер скопирован ✓";
-        setTimeout(function () { copyBtn.textContent = "Скопировать номер"; }, 1800);
-      }
-      function fallback() {
-        try {
-          var ta = document.createElement("textarea");
-          ta.value = PHONE; ta.style.position = "fixed"; ta.style.opacity = "0";
-          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
-        } catch (e) {}
-      }
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(PHONE).then(done, fallback);
-        else fallback();
-      } catch (e) { fallback(); }
-    });
-  }
-  var helpTimer = null;
-  function hideHelp() { if (help) help.classList.remove("on"); }
-  function showHelp() {
-    if (!help || isDesktop()) return;
-    help.classList.add("on");
-    goal("tel_return");
-    clearTimeout(helpTimer);
-    helpTimer = setTimeout(hideHelp, 30000);
-  }
-  if (help) {
-    var hc = document.getElementById("telhelpClose"); if (hc) hc.addEventListener("click", hideHelp);
-    var hb = document.getElementById("telhelpCb"); if (hb) hb.addEventListener("click", function () { hideHelp(); openModal("help"); });
-  }
-  var formStarted = false;
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
-    var tel = t.closest('a[href^="tel:"]');
-    if (tel) {
-      if (isDesktop()) {
-        e.preventDefault();
-        openModal("desktop");
-      } else {
-        try { sessionStorage.setItem("tel_tap_at", String(Date.now())); } catch (err) {}
-      }
-      return;
-    }
     if (t.closest('a[href*="wa.me"]')) goal("wa_click");
     if (t.closest('a[href*="t.me/"]')) goal("tg_click");
     if (t.closest('a[href="#ceny"]')) goal("price_anchor");
   }, true);
+
+  // Копирование номера на первом экране (десктоп): без модалки, с подписью.
+  var copyBtn = document.getElementById("copyPhone");
+  var copyNote = document.getElementById("copyNote");
+  if (copyBtn && copyNote) {
+    var copyTimer = null;
+    function showCopied() {
+      copyNote.textContent = "Номер скопирован";
+      copyNote.classList.add("on");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () {
+        copyNote.classList.remove("on");
+        copyNote.textContent = "";
+      }, 2500);
+    }
+    function fallbackCopy() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = PHONE_TEXT; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) showCopied();
+        else { copyNote.textContent = "Скопируйте номер: " + PHONE_TEXT; copyNote.classList.add("on"); }
+      } catch (e) {
+        copyNote.textContent = "Скопируйте номер: " + PHONE_TEXT;
+        copyNote.classList.add("on");
+      }
+    }
+    copyBtn.addEventListener("click", function () {
+      goal("telcopy");
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(PHONE_TEXT).then(showCopied, fallbackCopy);
+        } else fallbackCopy();
+      } catch (e) { fallbackCopy(); }
+    });
+  }
+
+  var formStarted = false;
   document.addEventListener("focusin", function (e) {
     if (formStarted) return;
     var t = e.target;
@@ -1422,17 +1075,6 @@ document.addEventListener("click", function (e) {
   document.addEventListener("submit", function (e) {
     if (e.target && e.target.querySelector && e.target.querySelector('input[type="tel"]')) goal("form_submit");
   }, true);
-  document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState !== "visible" || isDesktop()) return;
-    var at = 0;
-    try { at = +sessionStorage.getItem("tel_tap_at") || 0; } catch (e) {}
-    if (!at) return;
-    var dt = Date.now() - at;
-    if (dt > 1800 && dt < 300000) {
-      try { sessionStorage.removeItem("tel_tap_at"); sessionStorage.setItem("telhelp_shown", "1"); } catch (e) {}
-      showHelp();
-    }
-  });
 })();
 </script>
 </body>
