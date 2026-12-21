@@ -962,6 +962,7 @@ document.querySelectorAll('input[type="tel"]').forEach(function (el) {
   }
   function update() {
     if (pending) return;
+    if (active && active.getAttribute("data-lead-sending") === "1") { hide(); return; }
     if (!isValid(active)) { hide(); return; }
     if (window.innerWidth > 820 || ownVisible || ownBtnVisible(active)) { hide(); return; }
     bar.classList.add("on"); document.body.classList.add("sendbar-on");
@@ -981,6 +982,7 @@ document.querySelectorAll('input[type="tel"]').forEach(function (el) {
     update();
   }
   window.__leadReset = reset;
+  window.__leadRefresh = update;
   function fromEvent(e) { var f = e.target && e.target.form; return f && telOf(f) ? f : null; }
   document.addEventListener("input", function (e) {
     if (e.target && e.target.type === "tel") { bind(e.target.form); return; }
@@ -1027,6 +1029,67 @@ function showTelHint(tel) {
   tel.focus({ preventScroll: true });
   tel.scrollIntoView({ block: "center" });
 }
+function leadEsc_(s) {
+  return String(s || "").replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function leadFail_(f, b, msg) {
+  f.removeAttribute("data-lead-sending");
+  try { sessionStorage.removeItem("lead_pending"); } catch (err) {}
+  if (b) {
+    b.disabled = false;
+    b.textContent = b.getAttribute("data-lead-label") || "Перезвоните мне";
+  }
+  try { if (window.__leadRefresh) window.__leadRefresh(); } catch (err) {}
+  slowBox("Заявка не отправлена", leadEsc_(msg || "Не удалось отправить заявку. Позвоните мастеру: +7 931 119-32-03."));
+}
+// Шлюз подтверждает заявку через JSONP (GET doGet?op=lead): обычный POST script.google.com
+// не отдаёт CORS, а его HTML-страница открывается внутри sandbox-iframe и не уводит с него сайт.
+function sendLeadJsonp_(f, b) {
+  var action = f.getAttribute("action") || f.action || "";
+  var cb = "__lead_cb_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+  var ended = false, script = document.createElement("script"), timer = null;
+  function cleanup() {
+    if (timer) { clearTimeout(timer); timer = null; }
+    try { delete window[cb]; } catch (err) { window[cb] = undefined; }
+    if (script.parentNode) script.parentNode.removeChild(script);
+  }
+  function fail(msg) {
+    if (ended) return;
+    ended = true;
+    cleanup();
+    leadFail_(f, b, msg);
+  }
+  window[cb] = function (res) {
+    if (ended) return;
+    if (res && res.ok === true) {
+      ended = true;
+      cleanup();
+      try { localStorage.setItem("lead_last_at", String(Date.now())); } catch (err) {}
+      var isTest = /[?&](nocount|form-check)=1/.test(location.search);
+      location.href = "/thanks.html?lead=1" + (isTest ? "&nocount=1" : "");
+      return;
+    }
+    fail((res && typeof res.msg === "string" && res.msg) || "Не удалось отправить заявку. Позвоните мастеру: +7 931 119-32-03.");
+  };
+  function field(name) {
+    var el = f.querySelector('[name="' + name + '"]');
+    return el ? String(el.value || "") : "";
+  }
+  var query = [
+    ["op", "lead"], ["callback", cb], ["secret", field("secret")], ["_honey", field("_honey")],
+    ["name", field("name")], ["phone", field("phone")], ["problem", field("problem")],
+    ["page", field("page")], ["ua", field("ua")], ["client_ip", field("client_ip")],
+    ["visitor_id", field("visitor_id")], ["nocount", field("nocount")]
+  ].map(function (kv) { return encodeURIComponent(kv[0]) + "=" + encodeURIComponent(kv[1]); }).join("&");
+  script.async = true;
+  script.src = action + (action.indexOf("?") < 0 ? "?" : "&") + query;
+  script.onerror = function () { fail("Не удалось связаться с сервисом. Проверьте интернет и попробуйте ещё раз или позвоните мастеру."); };
+  script.onload = function () { if (!ended) fail("Сервис не подтвердил заявку. Попробуйте ещё раз или позвоните мастеру."); };
+  timer = setTimeout(function () { fail("Сервис долго не отвечает. Попробуйте ещё раз через минуту или позвоните мастеру."); }, 25000);
+  document.head.appendChild(script);
+}
 // Клик по кнопке проверяем раньше встроенной валидации браузера:
 // иначе пузырь «заполните поле» перекрывает нашу подсказку.
 document.addEventListener("click", function (e) {
@@ -1042,6 +1105,7 @@ try { fetch("https://api.ipify.org?format=json").then(function (r) { return r.js
 var LEAD_SECRET = "2eb7f4dfa321cc0160f52e20f4d57099";
 document.addEventListener("submit", function (e) {
   var f = e.target, b = f.querySelector('button[type="submit"]');
+  if (f.getAttribute("data-lead-sending") === "1") { e.preventDefault(); return; }
   var tel = f.querySelector('input[type="tel"]');
   if (tel) {
     telCheck(tel);
@@ -1084,8 +1148,23 @@ document.addEventListener("submit", function (e) {
   var problem = problemEl ? problemEl.value.trim() : "";
   setHidden("problem", problem.length >= 3 ? problem : "Уточню по телефону" + (problem ? ": " + problem : ""));
   try { sessionStorage.setItem("lead_pending", String(Date.now())); } catch (err) {}
-  if (b) { b.disabled = true; b.textContent = "Отправляю…"; }
-  // дальше — обычная отправка на Apps Script: он проверит лимит по IP и переведёт на «Спасибо»
+  f.setAttribute("data-lead-sending", "1");
+  if (b) {
+    if (!b.getAttribute("data-lead-label")) b.setAttribute("data-lead-label", b.textContent.trim() || "Перезвоните мне");
+    b.disabled = true;
+    b.textContent = "Отправляю…";
+  }
+  // Apps Script подтверждает заявку через JSONP: только после {ok:true} уходим на «Спасибо».
+  var action = f.action || "";
+  if (/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:[?#]|$)/.test(action)) {
+    e.preventDefault();
+    try {
+      sendLeadJsonp_(f, b);
+    } catch (err) {
+      leadFail_(f, b, "Не удалось отправить заявку. Позвоните мастеру: +7 931 119-32-03.");
+    }
+  }
+  // Остальные адреса (и режим без JS) отправляются обычным POST.
 }, true);
 </script>
 <script>
