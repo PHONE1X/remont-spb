@@ -737,6 +737,7 @@ window.__loadMetrika = function () {
   // тестовые прогоны агента (?form-check=1 или ?nocount=1) не считаем в статистике
   if (!/[?&](nocount|form-check)=1/.test(location.search)) {
     ym(114639802, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+    try { ym(114639802, "getClientID", function (id) { window.__ymClientId = id || ""; }); } catch (e) {}
   }
 };
 // тестовые прогоны агента: тащим nocount в редирект на «Спасибо»
@@ -862,6 +863,8 @@ function sendLeadJsonp_(f, b, _fb, _act) {
     ["op", "lead"], ["callback", cb], ["secret", field("secret")], ["_honey", field("_honey")],
     ["name", field("name")], ["phone", field("phone")], ["problem", field("problem")],
     ["page", field("page")], ["ua", field("ua")],
+    ["yclid", field("yclid")], ["client_id", field("client_id")], ["ym_uid", field("ym_uid")],
+    ["utm", field("utm")], ["etext", field("etext")], ["ref", field("ref")],
     ["visitor_id", field("visitor_id")], ["nocount", field("nocount")]
   ].map(function (kv) { return encodeURIComponent(kv[0]) + "=" + encodeURIComponent(kv[1]); }).join("&");
   script.async = true;
@@ -919,6 +922,16 @@ document.addEventListener("submit", function (e) {
 
   setHidden("secret", LEAD_SECRET);
   setHidden("nocount", /[?&]nocount=1/.test(location.search) ? "1" : "");
+  try {
+    var qs = location.search || "";
+    function qp(k) { var m = qs.match(new RegExp("[?&]" + k + "=([^&]*)")); return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : ""; }
+    setHidden("yclid", qp("yclid"));
+    setHidden("etext", qp("etext"));
+    setHidden("utm", ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].map(function (k) { var v = qp(k); return v ? k + "=" + v : ""; }).filter(Boolean).join("&"));
+    setHidden("ref", document.referrer || "");
+    setHidden("ym_uid", (document.cookie.match(/(?:^|;\s*)_ym_uid=([^;]+)/) || [])[1] || "");
+    setHidden("client_id", window.__ymClientId || "");
+  } catch (e) {}
   var nameEl = f.querySelector('[name="Имя"]');
   var phoneEl = f.querySelector('input[type="tel"]');
   var problemEl = f.querySelector('[name="Что случилось"]') || f.querySelector('[name="Проблема"]');
