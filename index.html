@@ -341,7 +341,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <p class="sm muted" style="margin:0">Нужна помощь прямо сейчас? <a href="tel:+79311193203" style="color:#ffd27a;font-weight:700">Позвоните: +7 931 119-32-03</a></p>
       </div>
       <div class="lead-form-col">
-        <form action="https://script.google.com/macros/s/AKfycbz0hF2FH1Zg6RiwxNvn_q80ziJ4K-MoEXolpvaweCXbJ8IvChJ54m5gOu44W2UOsden2w/exec" method="POST" id="leadform">
+        <form action="https://remont-spb-master.ru/lead.php" method="POST" id="leadform">
           <input type="hidden" name="_subject" value="Заявка с лендинга: ремонт ноутбука/ПК">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -699,7 +699,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div style="max-width:420px">
         <b style="color:#c3d2e4">Политика конфиденциальности</b><br>
-        Данные из формы (телефон) используются для обратной связи по заявке; технические данные (IP, примерный регион, устройство, источник перехода) — для аналитики Яндекс.Метрики (включая Вебвизор) и защиты от фрода. Заявки обрабатываются через Google Apps Script и Telegram; аналитика — Яндекс.Метрика (РФ). Удалить данные можно по просьбе: оставьте заявку с пометкой «удалить мои данные».
+        Данные из формы (телефон) используются для обратной связи по заявке; технические данные (IP, примерный регион, устройство, источник перехода) — для аналитики Яндекс.Метрики (включая Вебвизор) и защиты от фрода. Заявки обрабатываются на сервере сайта (РФ); уведомление о новой заявке — в Telegram без персональных данных; аналитика — Яндекс.Метрика (РФ). Удалить данные можно по просьбе: оставьте заявку с пометкой «удалить мои данные».
       </div>
     </div>
     <p class="sm" style="margin-top:18px;opacity:.72">© 2026 Мастер по ремонту ноутбуков и ПК в СПб. Информация на сайте не является публичной офертой.</p>
@@ -932,7 +932,7 @@ document.addEventListener("submit", function (e) {
   }
   // Apps Script подтверждает заявку через JSONP: только после {ok:true} уходим на «Спасибо».
   var action = f.action || "";
-  if (/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:[?#]|$)/.test(action)) {
+  if (/^(https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec|https:\/\/remont-spb-master\.ru\/lead\.php)(?:[?#]|$)/.test(action)) {
     e.preventDefault();
     try {
       sendLeadJsonp_(f, b);
