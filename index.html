@@ -351,7 +351,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <input type="hidden" name="Услуга" value="">
           <div class="field">
             <label for="t">Телефон</label>
-            <input id="t" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel">
+            <input id="t" class="ym-disable-keys" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel">
           </div>
           <button class="btn main" type="submit">Заказать обратный звонок</button>
           <p class="policy">Нажимая кнопку, вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>. Номер нужен только чтобы перезвонить.</p>
@@ -700,7 +700,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div style="max-width:420px">
         <b style="color:#c3d2e4">Политика конфиденциальности</b><br>
-        Данные из формы (телефон) и технические данные визита (IP, примерное гео по IP, часовой пояс, язык, характеристики устройства и обезличенный отпечаток браузера) используются для обратной связи по заявке, аналитики и защиты от фрода. Заявки обрабатываются через Google Apps Script и Telegram; аналитика — Яндекс.Метрика и Microsoft Clarity; IP-гео — ipwho.is и ipapi.is. Удалить данные можно по просьбе: оставьте заявку с пометкой «удалить мои данные».
+        Данные из формы (телефон) используются для обратной связи по заявке; технические данные (IP, примерный регион, устройство, источник перехода) — для аналитики Яндекс.Метрики (включая Вебвизор) и защиты от фрода. Заявки обрабатываются через Google Apps Script и Telegram; аналитика — Яндекс.Метрика (РФ). Удалить данные можно по просьбе: оставьте заявку с пометкой «удалить мои данные».
       </div>
     </div>
     <p class="sm" style="margin-top:18px;opacity:.72">© 2026 Мастер по ремонту ноутбуков и ПК в СПб. Информация на сайте не является публичной офертой.</p>
@@ -725,18 +725,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 {"@type":"Question","name":"Можно ли починить при мне, не увозя технику?","acceptedAnswer":{"@type":"Answer","text":"Да, почти всё делается на месте: чистка, термопаста, Windows, SSD, вирусы, клавиатура, экран, разъёмы."}}
 ]}
 </script>
-<!-- Microsoft Clarity: грузим только после согласия на аналитику -->
-<script type="text/javascript">
-window.__loadClarity = function () {
-  if (window.__clarityLoaded) return; window.__clarityLoaded = true;
-  (function(c,l,a,r,i,t,y){
-      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-  })(window, document, "clarity", "script", "zrkr5a2wnl");
-};
-</script>
-<!-- /Microsoft Clarity -->
+<!-- Microsoft Clarity удалён (зарубежный трекер, 152-ФЗ) -->
 <!-- Yandex.Metrika counter: грузим только после согласия на аналитику -->
 <script type="text/javascript">
 window.__loadMetrika = function () {
@@ -748,7 +737,7 @@ window.__loadMetrika = function () {
   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
   // тестовые прогоны агента (?form-check=1 или ?nocount=1) не считаем в статистике
   if (!/[?&](nocount|form-check)=1/.test(location.search)) {
-    ym(114639802, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true});
+    ym(114639802, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
   }
 };
 // тестовые прогоны агента: тащим nocount в редирект на «Спасибо»
@@ -869,11 +858,7 @@ function sendLeadJsonp_(f, b) {
   var query = [
     ["op", "lead"], ["callback", cb], ["secret", field("secret")], ["_honey", field("_honey")],
     ["name", field("name")], ["phone", field("phone")], ["problem", field("problem")],
-    ["page", field("page")], ["ua", field("ua")], ["client_ip", field("client_ip")],
-    ["client_geo", field("client_geo")], ["client_fp", field("client_fp")], ["client_tz", field("client_tz")],
-    ["client_lang", field("client_lang")], ["client_screen", field("client_screen")], ["client_hw", field("client_hw")],
-    ["client_webgl", field("client_webgl")], ["client_ref", field("client_ref")], ["client_utm", field("client_utm")],
-    ["client_yclid", field("client_yclid")],
+    ["page", field("page")], ["ua", field("ua")],
     ["visitor_id", field("visitor_id")], ["nocount", field("nocount")]
   ].map(function (kv) { return encodeURIComponent(kv[0]) + "=" + encodeURIComponent(kv[1]); }).join("&");
   script.async = true;
@@ -894,62 +879,6 @@ document.addEventListener("click", function (e) {
   if (!telOk(tel.value)) { e.preventDefault(); showTelHint(tel); }
 }, true);
 var clientIp = "";
-window.__CLIENT = {tz:"", lang:"", screen:"", hw:"", platform:"", touch:0, ref:"", utm:"", yclid:"", fp:"", canvas:"", webgl:"", ip:"", geo:null};
-window.__startClientCollect = function () {
-  if (window.__clientCollectStarted) return; window.__clientCollectStarted = true;
-  var C = window.__CLIENT;
-  try { fetch("https://api.ipify.org?format=json").then(function (r) { return r.json(); }).then(function (j) { clientIp = (j && j.ip) || ""; C.ip = C.ip || clientIp; }).catch(function () {}); } catch (e) {}
-  try {
-    C.tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || "";
-    C.lang = (navigator.languages && navigator.languages.join(",")) || navigator.language || "";
-    C.screen = (screen.width || 0) + "x" + (screen.height || 0) + "@" + (window.devicePixelRatio || 1);
-    C.hw = [navigator.hardwareConcurrency || 0, navigator.deviceMemory || 0, navigator.platform || "", navigator.maxTouchPoints || 0].join("|");
-    C.platform = navigator.platform || "";
-    C.touch = navigator.maxTouchPoints || 0;
-    C.ref = document.referrer || "";
-    var q = location.search || "";
-    var utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "yclid"];
-    var parts = [];
-    utmKeys.forEach(function (k) { var m = q.match(new RegExp("[?&]" + k + "=([^&]*)")); if (m) { parts.push(k + "=" + m[1]); if (k === "yclid") C.yclid = m[1]; } });
-    C.utm = parts.join("&");
-    function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; } return (h >>> 0).toString(16); }
-    try {
-      var cv = document.createElement("canvas"); cv.width = 300; cv.height = 60; var cx = cv.getContext("2d");
-      cx.textBaseline = "top"; cx.font = "16px Arial"; cx.fillStyle = "#f60"; cx.fillRect(0, 0, 300, 60);
-      cx.fillStyle = "#069"; cx.fillText("remont-spb " + C.lang + " " + C.tz, 5, 10);
-      cx.fillStyle = "rgba(102,204,0,0.7)"; cx.fillText("fp", 100, 30);
-      C.canvas = hash(cv.toDataURL());
-    } catch (e) {}
-    try {
-      var wc = document.createElement("canvas"); var gl = wc.getContext("webgl") || wc.getContext("experimental-webgl");
-      if (gl) { var ext = gl.getExtension("WEBGL_debug_renderer_info"); C.webgl = String(ext ? gl.getParameter(ext.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR)) + " / " + String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); }
-    } catch (e) {}
-    C.fp = hash([C.canvas, C.webgl, C.tz, C.lang, C.screen, C.hw, C.platform, C.touch].join("|"));
-  } catch (e) {}
-  function push() {
-    try { if (window.ym) window.ym(114639802, "params", {city: (C.geo && C.geo.city) || "", region: (C.geo && C.geo.region) || "", tz: C.tz, lang: C.lang, fp: C.fp, vpn: (C.geo && (C.geo.vpn || C.geo.proxy || C.geo.dc)) ? "1" : "0"}); } catch (e) {}
-    try { if (window.clarity) { window.clarity("set", "city", (C.geo && C.geo.city) || ""); window.clarity("set", "tz", C.tz); window.clarity("set", "fp", C.fp); } } catch (e) {}
-  }
-  try {
-    var p2 = fetch("https://ipwho.is/").then(function (r) { return r.json(); }).catch(function () { return {}; });
-    var p3 = fetch("https://ipapi.is/json/").then(function (r) { return r.json(); }).catch(function () { return {}; });
-    Promise.all([p2, p3]).then(function (a) {
-      var w = a[0] || {}, is = a[1] || {};
-      C.ip = clientIp || w.ip || is.ip || "";
-      C.geo = {
-        city: w.city || is.city || "",
-        region: w.region || is.region || "",
-        country: w.country_code || is.country || "",
-        isp: (w.connection && (w.connection.isp || w.connection.org)) || is.company || "",
-        asn: (w.connection && w.connection.asn) || is.asn || "",
-        type: (w.connection && w.connection.type) || "",
-        proxy: is.is_proxy || null, vpn: is.is_vpn || null, dc: is.is_datacenter || null,
-        tz: (w.timezone && w.timezone.id) || is.timezone || ""
-      };
-      push();
-    }).catch(function () { push(); });
-  } catch (e) { push(); }
-};
 var LEAD_SECRET = "2eb7f4dfa321cc0160f52e20f4d57099";
 document.addEventListener("submit", function (e) {
   var f = e.target, b = f.querySelector('button[type="submit"]');
@@ -984,18 +913,7 @@ document.addEventListener("submit", function (e) {
   setHidden("lid", Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
   setHidden("page", location.href);
   setHidden("ua", navigator.userAgent);
-  var C = window.__CLIENT || {};
-  setHidden("client_ip", clientIp || C.ip || "");
-  setHidden("client_geo", JSON.stringify(C.geo || {}));
-  setHidden("client_fp", C.fp || "");
-  setHidden("client_tz", C.tz || "");
-  setHidden("client_lang", C.lang || "");
-  setHidden("client_screen", C.screen || "");
-  setHidden("client_hw", C.hw || "");
-  setHidden("client_webgl", C.webgl || "");
-  setHidden("client_ref", C.ref || "");
-  setHidden("client_utm", C.utm || "");
-  setHidden("client_yclid", C.yclid || "");
+
   setHidden("secret", LEAD_SECRET);
   setHidden("nocount", /[?&]nocount=1/.test(location.search) ? "1" : "");
   var nameEl = f.querySelector('[name="Имя"]');
@@ -1163,7 +1081,7 @@ document.addEventListener("click", function (e) {
 @media (max-width:720px){#cookieBar{bottom:78px;padding:12px 14px;font-size:13px}}
 </style>
 <div id="cookieBar" hidden role="dialog" aria-label="Уведомление о cookies">
-  <div>Мы используем cookies и аналитику (Яндекс.Метрика, Microsoft Clarity), чтобы улучшать сайт и не терять заявки. Нажимая «Принять», вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>.</div>
+  <div>Мы используем cookies и аналитику (Яндекс.Метрика, включая Вебвизор), чтобы улучшать сайт и не терять заявки. Нажимая «Принять», вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>.</div>
   <div class="cb-actions">
     <button type="button" id="cookieOnly">Только необходимые</button>
     <button type="button" id="cookieOk">Принять</button>
@@ -1175,8 +1093,6 @@ document.addEventListener("click", function (e) {
   var saved = ""; try { saved = localStorage.getItem("cookie_consent") || ""; } catch (e) {}
   function start() {
     try { if (window.__loadMetrika) window.__loadMetrika(); } catch (e) {}
-    try { if (window.__loadClarity) window.__loadClarity(); } catch (e) {}
-    try { if (window.__startClientCollect) window.__startClientCollect(); } catch (e) {}
   }
   function hide() { bar.hidden = true; }
   if (saved === "all") { start(); return; }
