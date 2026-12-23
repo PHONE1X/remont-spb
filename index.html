@@ -823,8 +823,9 @@ function leadFail_(f, b, msg) {
 }
 // Шлюз подтверждает заявку через JSONP (GET doGet?op=lead): обычный POST script.google.com
 // не отдаёт CORS, а его HTML-страница открывается внутри sandbox-iframe и не уводит с него сайт.
-function sendLeadJsonp_(f, b) {
-  var action = f.getAttribute("action") || f.action || "";
+function sendLeadJsonp_(f, b, _fb, _act) {
+  var APPS_FALLBACK = "https://script.google.com/macros/s/AKfycbz0hF2FH1Zg6RiwxNvn_q80ziJ4K-MoEXolpvaweCXbJ8IvChJ54m5gOu44W2UOsden2w/exec";
+  var action = _act || f.getAttribute("action") || f.action || "";
   var cb = "__lead_cb_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
   var ended = false, script = document.createElement("script"), timer = null;
   function cleanup() {
@@ -836,6 +837,9 @@ function sendLeadJsonp_(f, b) {
     if (ended) return;
     ended = true;
     cleanup();
+    if (!_fb && /lead\.php/.test(action)) {
+      try { sendLeadJsonp_(f, b, true, APPS_FALLBACK); return; } catch (e) {}
+    }
     leadFail_(f, b, msg);
   }
   window[cb] = function (res) {
