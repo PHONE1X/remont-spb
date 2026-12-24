@@ -56,18 +56,15 @@ p{color:var(--muted);font-size:15px;line-height:1.5;text-wrap:pretty}
   } catch (e) {}
 })();
 </script>
-<!-- Yandex.Metrika counter: только после согласия на аналитику -->
+<!-- Yandex.Metrika counter: грузим сразу -->
 <script type="text/javascript">
-var __consent = ""; try { __consent = localStorage.getItem("cookie_consent") || ""; } catch (e) {}
-if (__consent === "all") {
-  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-  m[i].l=1*new Date();
-  for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-  k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-  (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-}
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+m[i].l=1*new Date();
+for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 var TEST = /[?&](nocount|form-check)=1/.test(location.search) || /form-check/.test(document.referrer || "");
-if (__consent === "all" && !TEST) { try { ym(114639802, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true}); } catch (e) {} }
+if (!TEST) { try { ym(114639802, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true}); } catch (e) {} }
 // цель «Заявка дошла»: сюда попадают только после того, как сервис форм принял заявку.
 // Отправляем с задержкой и на load — иначе переход со страницы «спасибо» обрывает запрос.
 var pending = 0;

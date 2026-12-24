@@ -699,7 +699,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <div style="max-width:420px">
         <b style="color:#c3d2e4">Политика конфиденциальности</b><br>
-        Данные из формы (телефон) используются для обратной связи по заявке; технические данные (IP, примерный регион, устройство, источник перехода) — для аналитики Яндекс.Метрики (включая Вебвизор) и защиты от фрода. Заявки обрабатываются на сервере сайта (РФ); уведомление о новой заявке — в Telegram без персональных данных; аналитика — Яндекс.Метрика (РФ). Удалить данные можно по просьбе: оставьте заявку с пометкой «удалить мои данные».
+        Данные из формы (телефон) используются для обратной связи по заявке; технические данные (IP, примерный регион, устройство, источник перехода) — для аналитики Яндекс.Метрики (включая Вебвизор) и защиты от фрода. Заявки обрабатываются на сервере сайта (РФ); уведомление о новой заявке — в Telegram без персональных данных; аналитика — Яндекс.Метрика (РФ); cookies и Вебвизор можно отключить в настройках браузера или Блокировщиком Яндекс.Метрики. Удалить данные можно по просьбе: оставьте заявку с пометкой «удалить мои данные».
       </div>
     </div>
     <p class="sm" style="margin-top:18px;opacity:.72">© 2026 Мастер по ремонту ноутбуков и ПК в СПб. Информация на сайте не является публичной офертой.</p>
@@ -725,7 +725,7 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 ]}
 </script>
 <!-- Microsoft Clarity удалён (зарубежный трекер, 152-ФЗ) -->
-<!-- Yandex.Metrika counter: грузим только после согласия на аналитику -->
+<!-- Yandex.Metrika counter: грузим сразу, без ожидания согласия -->
 <script type="text/javascript">
 window.__loadMetrika = function () {
   if (window.__metrikaLoaded) return; window.__metrikaLoaded = true;
@@ -740,6 +740,7 @@ window.__loadMetrika = function () {
     try { ym(114639802, "getClientID", function (id) { window.__ymClientId = id || ""; }); } catch (e) {}
   }
 };
+window.__loadMetrika();
 // тестовые прогоны агента: тащим nocount в редирект на «Спасибо»
 if (/[?&](nocount|form-check)=1/.test(location.search)) {
   document.querySelectorAll('input[name="_next"]').forEach(function (i) {
@@ -1087,37 +1088,5 @@ document.addEventListener("click", function (e) {
 })();
 </script>
 
-<style>
-#cookieBar{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;max-width:560px;margin:0 auto;background:#15171c;color:#e9e9e9;border:1px solid #34363d;border-radius:14px;padding:14px 16px;box-shadow:0 10px 34px rgba(0,0,0,.45);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-#cookieBar[hidden]{display:none}
-#cookieBar a{color:#ffd27a;text-decoration:underline}
-#cookieBar .cb-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
-#cookieOk{background:#ffd27a;color:#111;border:0;border-radius:9px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:14px}
-#cookieOnly{background:transparent;color:#b9b9b9;border:1px solid #4a4c55;border-radius:9px;padding:8px 12px;cursor:pointer;font-size:13px}
-@media (max-width:720px){#cookieBar{bottom:78px;padding:12px 14px;font-size:13px}}
-</style>
-<div id="cookieBar" hidden role="dialog" aria-label="Уведомление о cookies">
-  <div>Мы используем cookies и аналитику (Яндекс.Метрика, включая Вебвизор), чтобы улучшать сайт и не терять заявки. Нажимая «Принять», вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>.</div>
-  <div class="cb-actions">
-    <button type="button" id="cookieOnly">Только необходимые</button>
-    <button type="button" id="cookieOk">Принять</button>
-  </div>
-</div>
-<script>
-(function () {
-  var bar = document.getElementById("cookieBar"); if (!bar) return;
-  var saved = ""; try { saved = localStorage.getItem("cookie_consent") || ""; } catch (e) {}
-  function start() {
-    try { if (window.__loadMetrika) window.__loadMetrika(); } catch (e) {}
-  }
-  function hide() { bar.hidden = true; }
-  if (saved === "all") { start(); return; }
-  if (saved === "necessary") return;
-  bar.hidden = false;
-  var ok = document.getElementById("cookieOk"), only = document.getElementById("cookieOnly");
-  if (ok) ok.addEventListener("click", function () { try { localStorage.setItem("cookie_consent", "all"); } catch (e) {} hide(); start(); });
-  if (only) only.addEventListener("click", function () { try { localStorage.setItem("cookie_consent", "necessary"); } catch (e) {} hide(); });
-})();
-</script>
 </body>
 </html>
