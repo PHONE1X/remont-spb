@@ -410,6 +410,12 @@ img{border-color:#D9DEE5}
 @media(max-width:420px){
   .float .btn{padding:12px 8px}
 }
+
+/* 26.12.2026: отправка формы с мобильной клавиатуры и защита от случайного свайпа по кнопке */
+#leadform{scroll-margin-top:96px;padding-bottom:8px}
+#leadform .field{margin-bottom:12px}
+#leadform .btn.main{min-height:56px;margin-top:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:860px){#leadform .btn.main{font-size:17px;padding:16px 14px;min-height:56px}}
 </style>
 </head>
 <body>
@@ -467,7 +473,7 @@ img{border-color:#D9DEE5}
           <input type="hidden" name="Услуга" value="">
           <div class="field">
             <label for="t">Телефон</label>
-            <input id="t" class="ym-disable-keys" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel">
+            <input id="t" class="ym-disable-keys" name="Телефон" type="tel" placeholder="+7 ___ ___-__-__" pattern="(?:\D*\d){10,12}\D*" title="Введите номер полностью, например +7 921 123-45-67" required autocomplete="tel" inputmode="tel" enterkeyhint="send" autocapitalize="off" spellcheck="false">
           </div>
           <button class="btn main" type="submit">Заказать обратный звонок</button>
           <p class="policy">Нажимая кнопку, вы соглашаетесь с <a href="#policy">политикой конфиденциальности</a>. Номер нужен только чтобы перезвонить.</p>
@@ -1202,6 +1208,35 @@ document.addEventListener("click", function (e) {
   document.addEventListener("submit", function (e) {
     if (e.target && e.target.querySelector && e.target.querySelector('input[type="tel"]')) goal("form_submit");
   }, true);
+
+  /* 26.12.2026: Enter/кнопка «Отправить» на клавиатуре + автоскролл, чтобы кнопка не пряталась под клавиатурой */
+  (function () {
+    var f = document.getElementById("leadform");
+    if (!f) return;
+    var tel = f.querySelector('input[type="tel"]');
+    if (!tel) return;
+    var t = null, rv = null;
+    function reveal() {
+      if (document.activeElement !== tel) return;
+      try { f.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      catch (e) { try { f.scrollIntoView(); } catch (e2) {} }
+    }
+    function schedule(delay) { clearTimeout(t); t = setTimeout(reveal, delay); }
+    tel.addEventListener("focus", function () { schedule(350); });
+    tel.addEventListener("blur", function () { clearTimeout(t); clearTimeout(rv); });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", function () {
+        if (document.activeElement !== tel) return;
+        clearTimeout(rv); rv = setTimeout(reveal, 120);
+      }, { passive: true });
+    }
+    tel.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault();
+      if (typeof f.requestSubmit === "function") f.requestSubmit();
+      else { var b = f.querySelector('button[type="submit"]'); if (b) b.click(); }
+    });
+  })();
 })();
 </script>
 
