@@ -887,11 +887,24 @@ function telNorm(s) {
 var OWN_PHONES = { "79311193203": 1, "79523658031": 1 };
 function telIsOwn(s) { return !!OWN_PHONES[telNorm(s)]; }
 function telOk(s) { var n = telNorm(s); return !!n && !OWN_PHONES[n]; }
+// Короткий необратимый ключ номера для проверки повторной заявки в этом браузере
+// (сам телефон в localStorage не храним).
+function leadPhoneHash_(s) {
+  var d = telNorm(s) || telDigits(s), h = 5381;
+  for (var i = 0; i < d.length; i++) h = ((h << 5) + h + d.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+function telErr(s) {
+  var d = telDigits(s);
+  var n = telNorm(s);
+  if (n) return OWN_PHONES[n] ? "Это телефон мастера — укажите свой номер для связи" : "";
+  if (d.length > 11) return "Сейчас " + d.length + " цифр — лишние. Проверьте, не задвоились ли +7 или 8. Нужно 11 цифр, например +7 921 123-45-67";
+  if (d.length === 11) return "Номер должен начинаться с +7 или 8. Например: +7 921 123-45-67";
+  if (d.length === 10 && d.charAt(0) === "7") return "Не хватает одной цифры: после 7 должно быть ещё 10 цифр. Например: +7 921 123-45-67";
+  return "Укажите номер полностью: например +7 921 123-45-67 (11 цифр)";
+}
 function telCheck(el) {
-  var n = telNorm(el.value);
-  var msg = !n ? "Укажите номер полностью: например +7 921 123-45-67 (11 цифр)"
-          : (OWN_PHONES[n] ? "Это телефон мастера — укажите свой номер для связи" : "");
-  el.setCustomValidity(msg);
+  el.setCustomValidity(telErr(el.value));
 }
 document.addEventListener("input", function (e) {
   if (e.target && e.target.type === "tel") {
@@ -906,7 +919,11 @@ document.addEventListener("input", function (e) {
 document.querySelectorAll('input[type="tel"]').forEach(function (el) {
   el.setAttribute("inputmode", "tel");
   el.setAttribute("autocomplete", "tel");
-  el.addEventListener("invalid", function () { telCheck(el); });
+  el.addEventListener("invalid", function (e) {
+    telCheck(el);
+    if (e.preventDefault) e.preventDefault();
+    if (typeof showTelHint === "function") showTelHint(el);
+  });
 });
 function slowBox(title, text) {
   var d = document.getElementById("slowbox");
@@ -918,19 +935,27 @@ function slowBox(title, text) {
 // Отправка заявки: ждём подтверждения от сервиса форм и только потом открываем «Спасибо»
 // (там цель Метрики lead_ok — оплата только за дошедшие заявки). Если сервис медлит — предлагаем позвонить.
 function showTelHint(tel) {
+  telCheck(tel);
   var hint = tel.parentElement.querySelector(".tel-hint");
   if (!hint) {
     hint = document.createElement("p");
     hint.className = "tel-hint";
+    hint.id = "telHint";
     hint.setAttribute("role", "alert");
     tel.after(hint);
   }
-  hint.textContent = telIsOwn(tel.value)
-    ? "Это телефон мастера — укажите свой номер для связи"
-    : "Укажите номер полностью: +7 921 123-45-67 — перезвоню и всё уточню";
+  hint.textContent = tel.validationMessage || telErr(tel.value);
+  tel.setAttribute("aria-describedby", hint.id);
   tel.classList.add("tel-bad");
   tel.focus({ preventScroll: true });
-  tel.scrollIntoView({ block: "center" });
+  var r = tel.getBoundingClientRect();
+  var vv = window.visualViewport;
+  var top = vv ? vv.offsetTop : 0;
+  var bottom = top + (vv ? vv.height : window.innerHeight);
+  if (r.top < top + 8 || r.bottom > bottom - 8) {
+    try { tel.scrollIntoView({ behavior: "instant", block: "center" }); }
+    catch (e) { try { tel.scrollIntoView(); } catch (e2) {} }
+  }
 }
 function leadEsc_(s) {
   return String(s || "").replace(/[&<>"']/g, function (c) {
@@ -962,9 +987,8 @@ function sendLeadJsonp_(f, b, _fb, _act) {
     if (ended) return;
     ended = true;
     cleanup();
-    if (!_fb && /lead\.php/.test(action)) {
-      try { sendLeadJsonp_(f, b, true, APPS_FALLBACK); return; } catch (e) {}
-    }
+    // Никакого автоматического повтора через Apps Script: при явном отказе или
+    // неоднозначном ответе он мог бы создать дубль заявки. Показываем ошибку честно.
     leadFail_(f, b, msg);
   }
   window[cb] = function (res) {
@@ -972,9 +996,13 @@ function sendLeadJsonp_(f, b, _fb, _act) {
     if (res && res.ok === true) {
       ended = true;
       cleanup();
-      try { localStorage.setItem("lead_last_at", String(Date.now())); } catch (err) {}
+      try {
+        localStorage.setItem("lead_last_at", String(Date.now()));
+        localStorage.setItem("lead_last_hash", leadPhoneHash_(field("phone")));
+      } catch (err) {}
       var isTest = /[?&](nocount|form-check)=1/.test(location.search);
-      location.href = "/thanks.html?lead=1" + (isTest ? "&nocount=1" : "");
+      var lid = field("lid");
+      location.href = "/thanks.html?lead=1" + (lid ? "&lid=" + encodeURIComponent(lid) : "") + (isTest ? "&nocount=1" : "");
       return;
     }
     fail((res && typeof res.msg === "string" && res.msg) || "Не удалось отправить заявку. Позвоните мастеру: +7 931 119-32-03.");
@@ -989,7 +1017,8 @@ function sendLeadJsonp_(f, b, _fb, _act) {
     ["page", field("page")], ["ua", field("ua")],
     ["yclid", field("yclid")], ["client_id", field("client_id")], ["ym_uid", field("ym_uid")],
     ["utm", field("utm")], ["etext", field("etext")], ["ref", field("ref")],
-    ["visitor_id", field("visitor_id")], ["nocount", field("nocount")]
+    ["visitor_id", field("visitor_id")], ["nocount", field("nocount")],
+    ["lid", field("lid")], ["form_ts", field("form_ts")]
   ].map(function (kv) { return encodeURIComponent(kv[0]) + "=" + encodeURIComponent(kv[1]); }).join("&");
   script.async = true;
   script.src = action + (action.indexOf("?") < 0 ? "?" : "&") + query;
@@ -1022,9 +1051,12 @@ document.addEventListener("submit", function (e) {
   if (honey && honey.value) { e.preventDefault(); return; }
   try {
     var last = +localStorage.getItem("lead_last_at") || 0;
-    if (Date.now() - last < 10 * 60 * 1000) {
+    var lastHash = localStorage.getItem("lead_last_hash") || "";
+    var phoneKey = leadPhoneHash_(tel ? tel.value : "");
+    // Блокируем только повтор с тем же номером за 10 минут. Исправленный номер проходит.
+    if (last && Date.now() - last < 10 * 60 * 1000 && phoneKey && lastHash === phoneKey) {
       e.preventDefault();
-      slowBox("Заявка уже отправлена", "Мы получили вашу заявку. Если нужно срочно — позвоните мастеру:");
+      slowBox("Заявка с этим номером уже отправлена", "Мы получили её недавно и перезвоним в рабочее время. Если номер неверный — исправьте его в поле и отправьте снова или позвоните мастеру:");
       return;
     }
   } catch (err) {}
@@ -1075,6 +1107,9 @@ document.addEventListener("submit", function (e) {
   var action = f.action || "";
   if (/^(https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec|https:\/\/remont-spb-master\.ru\/lead\.php)(?:[?#]|$)/.test(action)) {
     e.preventDefault();
+    // Цель «Отправка формы» — только при реальной попытке отправки после всех проверок,
+    // а не при заблокированной валидации/повторе.
+    try { if (window.ym) window.ym(114639802, "reachGoal", "form_submit"); } catch (err) {}
     try {
       sendLeadJsonp_(f, b);
     } catch (err) {
@@ -1205,36 +1240,74 @@ document.addEventListener("click", function (e) {
       goal("form_start");
     }
   });
-  document.addEventListener("submit", function (e) {
-    if (e.target && e.target.querySelector && e.target.querySelector('input[type="tel"]')) goal("form_submit");
-  }, true);
+  // form_submit теперь вызывается из обработчика формы только при реальной отправке после проверок.
 
-  /* 26.12.2026: Enter/кнопка «Отправить» на клавиатуре + автоскролл, чтобы кнопка не пряталась под клавиатурой */
+  /* 26.12.2026: Enter/кнопка «Отправить» с клавиатуры + безопасная докрутка.
+     Один таймер, мгновенный скролл и только если поле или кнопка реально скрыты;
+     во время касания не двигаем страницу, чтобы кнопка не ушла из-под пальца. */
   (function () {
     var f = document.getElementById("leadform");
     if (!f) return;
     var tel = f.querySelector('input[type="tel"]');
     if (!tel) return;
-    var t = null, rv = null;
-    function reveal() {
-      if (document.activeElement !== tel) return;
-      try { f.scrollIntoView({ behavior: "smooth", block: "center" }); }
-      catch (e) { try { f.scrollIntoView(); } catch (e2) {} }
+    var btn = f.querySelector('button[type="submit"]');
+    var timer = null, touching = false, touchTimer = null;
+    function vpBounds() {
+      var vv = window.visualViewport;
+      var top = vv ? vv.offsetTop : 0;
+      return { top: top, bottom: top + (vv ? vv.height : window.innerHeight) };
     }
-    function schedule(delay) { clearTimeout(t); t = setTimeout(reveal, delay); }
-    tel.addEventListener("focus", function () { schedule(350); });
-    tel.addEventListener("blur", function () { clearTimeout(t); clearTimeout(rv); });
+    function revealSoon(delay) {
+      clearTimeout(timer);
+      timer = setTimeout(reveal, delay);
+    }
+    function reveal() {
+      if (document.activeElement !== tel || touching) return;
+      var vp = vpBounds(), edge = 10, dy = 0;
+      function need(el, gap) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom > vp.bottom - edge) return r.bottom - (vp.bottom - edge) + (gap || 0);
+        if (r.top < vp.top + edge) return r.top - (vp.top + edge) - (gap || 0);
+        return 0;
+      }
+      var d1 = need(tel, 0);
+      if (d1) dy = d1;
+      else if (btn) { var d2 = need(btn, 8); if (d2) dy = d2; }
+      if (!dy) return;
+      try { window.scrollBy({ top: dy, behavior: "instant" }); }
+      catch (e) { try { window.scrollBy(0, dy); } catch (e2) {} }
+    }
+    function startTouch() {
+      touching = true;
+      clearTimeout(timer);
+      clearTimeout(touchTimer);
+      touchTimer = null;
+    }
+    function endTouch() {
+      clearTimeout(touchTimer);
+      // после касания/появления клавиатуры один раз проверяем, не скрыто ли поле/кнопка
+      touchTimer = setTimeout(function () {
+        touching = false;
+        if (document.activeElement === tel) revealSoon(320);
+      }, 350);
+    }
+    document.addEventListener("touchstart", startTouch, { passive: true, capture: true });
+    document.addEventListener("touchend", endTouch, { passive: true, capture: true });
+    document.addEventListener("touchcancel", endTouch, { passive: true, capture: true });
+    tel.addEventListener("focus", function () { revealSoon(420); });
+    tel.addEventListener("blur", function () { clearTimeout(timer); });
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", function () {
         if (document.activeElement !== tel) return;
-        clearTimeout(rv); rv = setTimeout(reveal, 120);
+        revealSoon(380);
       }, { passive: true });
     }
     tel.addEventListener("keydown", function (e) {
       if (e.key !== "Enter" || e.isComposing) return;
       e.preventDefault();
+      if (!telOk(tel.value)) { telCheck(tel); showTelHint(tel); return; }
       if (typeof f.requestSubmit === "function") f.requestSubmit();
-      else { var b = f.querySelector('button[type="submit"]'); if (b) b.click(); }
+      else if (btn) btn.click();
     });
   })();
 })();

@@ -69,11 +69,16 @@ if (!TEST) { try { ym(114639802, "init", {clickmap:true, trackLinks:true, accura
 // Отправляем с задержкой и на load — иначе переход со страницы «спасибо» обрывает запрос.
 var pending = 0;
 try { pending = +sessionStorage.getItem("lead_pending") || 0; } catch (e) {}
-var FRESH = /[?&]lead=1/.test(location.search) || (pending > 0 && (Date.now() - pending < 10 * 60 * 1000));
+var lidMatch = (location.search || "").match(/[?&]lid=([^&]+)/);
+var leadId = lidMatch ? decodeURIComponent(lidMatch[1]) : "";
+// Засчитываем «Заявка дошла» только на подтверждённом переходе с lead=1 (и/или id заявки),
+// а не просто потому, что в sessionStorage когда-то был флаг отправки.
+var FRESH = /[?&]lead=1/.test(location.search) || !!leadId;
 var leadSent = false;
 function leadGoal() {
   if (TEST || !FRESH || leadSent) return; leadSent = true;
-  try { if (sessionStorage.getItem("lead_ok_sent") === "1") return; sessionStorage.setItem("lead_ok_sent", "1"); } catch (e) {}
+  var okKey = "lead_ok_sent_" + (leadId || "x");
+  try { if (sessionStorage.getItem(okKey) === "1") return; sessionStorage.setItem(okKey, "1"); } catch (e) {}
   try { if (window.ym) ym(114639802, "reachGoal", "lead_ok"); } catch (e) {}
   try { sessionStorage.removeItem("lead_pending"); } catch (e) {}
 }
